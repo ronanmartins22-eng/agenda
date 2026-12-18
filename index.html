@@ -480,7 +480,7 @@ const K='minha-agenda.v1',KU='minha-agenda.ui';
 const DEF=()=>({v:1,tasks:[],habits:[],ideas:[],wish:[],market:[],pays:[],notified:{},set:{habTime:'21:00',payDays:1,defRemind:'30'},sample:false});
 let S,ui,started=false;
 function load(){
- try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.tasks)){const d=DEF();return Object.assign(d,s,{set:Object.assign(d.set,s.set||{})})}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.tasks)){const d=DEF();(s.pays||[]).forEach(p=>{if(!p.since)p.since=ym(today())});return Object.assign(d,s,{set:Object.assign(d.set,s.set||{})})}}catch(e){}
  return seed();
 }
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(K,j)}catch(e){}clearTimeout(save.t);save.t=setTimeout(()=>idb('readwrite',st=>st.put(j,'state')).catch(()=>{}),400)}
@@ -735,16 +735,20 @@ function vMarket(){
 }
 
 /* ---------- payments ---------- */
+function payDue(p,M){
+ if(p.kind==='unico')return p.date&&ym(p.date)===M?{due:p.date,lab:''}:null;
+ if(!p.start||M<p.start)return null;
+ const idx=(+M.slice(0,4)-+p.start.slice(0,4))*12+(+M.slice(5)-+p.start.slice(5));
+ if(p.kind==='parcelado'&&idx>=(+p.n||1))return null;
+ return {due:`${M}-${pad(Math.min(+p.day||1,dim(M)))}`,lab:p.kind==='parcelado'?`${idx+1}/${p.n}`:''};
+}
 function payMonth(M){
  const t=today(),out=[];
+ // contas de meses anteriores que não foram pagas continuam aparecendo no mês atual, como atrasadas
+ if(M===ym(t))for(const p of S.pays)for(let k=24;k>=1;k--){const pm=addM(M,-k),o=payDue(p,pm);if(!o||(p.paid&&p.paid[pm]))continue;if(p.kind!=='unico'&&pm<(p.since||M))continue;
+  out.push({p,due:o.due,lab:o.lab,paid:false,st:'late',M:pm,prev:true,amount:+p.amount||0,name:p.name,area:p.area})}
  for(const p of S.pays){
-  let due=null,lab='';
-  if(p.kind==='unico'){if(p.date&&ym(p.date)===M)due=p.date}
-  else{if(!p.start||M<p.start)continue;
-   const idx=(+M.slice(0,4)-+p.start.slice(0,4))*12+(+M.slice(5)-+p.start.slice(5));
-   if(p.kind==='parcelado'){if(idx>=(+p.n||1))continue;lab=`${idx+1}/${p.n}`}
-   due=`${M}-${pad(Math.min(+p.day||1,dim(M)))}`}
-  if(!due)continue;
+  const o=payDue(p,M);if(!o)continue;const {due,lab}=o;
   const paid=!!(p.paid&&p.paid[M]);
   const st=paid?'paid':due<t?'late':due===t?'today':diff(t,due)<=3?'soon':'open';
   out.push({p,due,lab,paid,st,M,amount:+p.amount||0,name:p.name,area:p.area});
@@ -757,11 +761,11 @@ function vPays(){
  const d=pd(M+'-01');
  const ST={paid:'Pago',late:'Atrasado',today:'Vence hoje',soon:'Vence em breve',open:'Em aberto'};
  return `<div class="vbar"><h2>Pagamentos</h2><div class="nav"><button class="ib" data-act="pm" data-v="-1" aria-label="Mês anterior">${ic('l')}</button><span style="font-weight:700;padding:0 8px;min-width:130px;text-align:center">${cap(MO[d.getMonth()])} ${d.getFullYear()}</span><button class="ib" data-act="pm" data-v="1" aria-label="Próximo mês">${ic('r')}</button></div><button class="btn" data-act="newPay">${ic('plus')}Nova conta</button></div>
- <div class="sum"><div><span>Total do mês</span><b>${brl(tot)}</b><div class="bar"><i style="width:${tot?pg/tot*100:0}%"></i></div></div><div><span>Já pago</span><b>${brl(pg)}</b></div><div><span>Falta pagar</span><b>${brl(tot-pg)}</b></div><div><span>Atrasados</span><b style="${late.length?'color:#d2452a':''}">${late.length}</b></div></div>
- <div class="plist">${l.map(x=>`<div class="prow${x.paid?' paid':''}" data-id="${x.p.id}" data-m="${M}"><button class="chk" data-act="ptog" aria-label="Marcar ${esc(x.name)} como pago">${x.paid?ic('check'):''}</button>
-  <div class="nm" data-act="pedit">${esc(x.name)}<small>Vence ${dm(x.due)} · ${AREA[x.area]||'Pessoal'}${x.lab?` · parcela ${x.lab}`:x.p.kind==='mensal'?' · mensal':''}</small></div>
+ <div class="sum"><div><span>Total ${l.some(x=>x.prev)?'(com atrasados)':'do mês'}</span><b>${brl(tot)}</b><div class="bar"><i style="width:${tot?pg/tot*100:0}%"></i></div></div><div><span>Já pago</span><b>${brl(pg)}</b></div><div><span>Falta pagar</span><b>${brl(tot-pg)}</b></div><div><span>Atrasados</span><b style="${late.length?'color:#d2452a':''}">${late.length}</b></div></div>
+ <div class="plist">${l.map(x=>`<div class="prow${x.paid?' paid':''}" data-id="${x.p.id}" data-m="${x.M}"><button class="chk" data-act="ptog" aria-label="Marcar ${esc(x.name)} como pago">${x.paid?ic('check'):''}</button>
+  <div class="nm" data-act="pedit">${esc(x.name)}<small>${x.prev?`<b style="color:#d2452a">Do mês de ${MO[pd(x.due).getMonth()]}</b> · `:''}Vence ${dm(x.due)} · ${AREA[x.area]||'Pessoal'}${x.lab?` · parcela ${x.lab}`:x.p.kind==='mensal'?' · mensal':''}</small></div>
   <span class="st ${x.st}">${ST[x.st]}</span><span class="val">${brl(x.amount)}</span></div>`).join('')||'<p class="empty">Nenhuma conta neste mês. Adicione suas contas fixas, parceladas ou avulsas.</p>'}</div>
- <p class="empty" style="margin-top:14px">Contas mensais e parceladas se repetem sozinhas todo mês. Toque no nome para editar.</p>`;
+ <p class="empty" style="margin-top:14px">Contas mensais e parceladas se repetem sozinhas todo mês. Conta vencida e não paga continua aparecendo no mês atual até você marcar como paga. Toque no nome para editar.</p>`;
 }
 
 /* ---------- done ---------- */
@@ -852,18 +856,22 @@ function payForm(p){
  modal(`<form><h2>${isNew?'Nova conta':'Editar conta'}<button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></h2>
  <div class="row2"><div class="fl"><label for="p-n">Nome</label><input id="p-n" name="name" value="${esc(p.name)}" placeholder="Ex.: Aluguel" required></div><div class="fl"><label for="p-a">Valor (R$)</label><input id="p-a" name="amount" inputmode="decimal" value="${esc(p.amount)}" placeholder="0,00" required></div></div>
  <div class="fl"><span>Tipo</span>${chips('kind',[{v:'mensal',n:'Todo mês'},{v:'parcelado',n:'Parcelado'},{v:'unico',n:'Uma vez só'}],p.kind)}</div>
- <div class="row2" data-show="mensal parcelado"><div class="fl"><label for="p-d">Dia do vencimento</label><input id="p-d" type="number" min="1" max="31" name="day" value="${esc(p.day)}"></div><div class="fl"><label for="p-s">A partir de</label><input id="p-s" type="month" name="start" value="${esc(p.start||ym(today()))}"></div></div>
+ <div class="fl"><label for="p-dt"><span data-show="unico">Data do vencimento</span><span data-show="mensal parcelado">Primeiro vencimento</span></label><input id="p-dt" type="date" name="date" value="${esc(p.kind==='unico'?(p.date||today()):`${p.start||ym(today())}-${pad(Math.min(+p.day||1,dim(p.start||ym(today()))))}`)}" required><span class="hint" data-show="mensal parcelado">Nos meses seguintes, vence sempre nesse mesmo dia.</span><span class="hint" data-show="unico">Pode ser uma data que já passou: ela fica como atrasada até você marcar como paga.</span></div>
  <div class="fl" data-show="parcelado"><label for="p-k">Número de parcelas</label><input id="p-k" type="number" min="1" max="120" name="n" value="${esc(p.n||2)}"></div>
- <div class="fl" data-show="unico"><label for="p-dt">Data de vencimento</label><input id="p-dt" type="date" name="date" value="${esc(p.date||today())}"></div>
  <div class="fl"><span>Área</span>${chips('area',[{v:'pessoal',n:'Pessoal'},{v:'trabalho',n:'Trabalho'}],p.area)}</div>
  <div class="fl"><label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-weight:600"><input type="checkbox" name="remind" ${p.remind?'checked':''} style="width:20px;height:20px"> Lembrar antes do vencimento</label></div>
  <div class="mact">${isNew?'':`<button type="button" class="btn danger" id="pdel">${ic('trash')}Apagar</button>`}<span class="sp"></span><button class="btn">${ic('check')}Salvar</button></div></form>`,md=>{
   const sh=k=>md.querySelectorAll('[data-show]').forEach(el=>el.style.display=el.dataset.show.split(' ').includes(k)?'':'none');
   sh(p.kind);wireChips(md,(n,v)=>{if(n==='kind')sh(v)});
   md.querySelector('form').onsubmit=e=>{e.preventDefault();
-   const v={name:fv(md,'name'),amount:parseFloat(fv(md,'amount').replace(/\./g,'').replace(',','.'))||parseFloat(fv(md,'amount'))||0,kind:fv(md,'kind'),day:+fv(md,'day')||1,start:fv(md,'start')||ym(today()),n:+fv(md,'n')||1,date:fv(md,'date'),area:fv(md,'area'),remind:md.querySelector('[name=remind]').checked};
+   const v={name:fv(md,'name'),amount:parseFloat(fv(md,'amount').replace(/\./g,'').replace(',','.'))||parseFloat(fv(md,'amount'))||0,kind:fv(md,'kind'),n:+fv(md,'n')||1,date:fv(md,'date')||today(),area:fv(md,'area'),remind:md.querySelector('[name=remind]').checked};
    if(/^\d+\.\d{1,2}$/.test(fv(md,'amount')))v.amount=parseFloat(fv(md,'amount'));
-   if(!v.name)return;if(isNew)S.pays.push({id:uid(),paid:{},...v});else Object.assign(p,v);save();close();render()};
+   v.day=pd(v.date).getDate();v.start=ym(v.date);
+   // conta recorrente: atrasos só contam a partir de quando foi cadastrada (ou do mês anterior, se a 1ª parcela já venceu)
+   if(isNew||p.date!==v.date){const m0=ym(today()),m1=addM(m0,-1);v.since=v.start>=m1?(v.start<m0?v.start:m0):m0}
+   if(!v.name)return;if(isNew)S.pays.push({id:uid(),paid:{},...v});else Object.assign(p,v);
+   if(ym(v.date)>ym(today()))ui.pm=ym(v.date);else ui.pm=ym(today());
+   save();close();render();toast(v.date<today()?`Salvo — aparece como atrasada até você marcar como paga`:`Salvo — vence ${dm(v.date)}`)};
   if(!isNew)md.querySelector('#pdel').onclick=()=>confirmBox(`Apagar a conta “${p.name}”?`,()=>{S.pays=S.pays.filter(x=>x!==p);save();render()});
  });
 }
