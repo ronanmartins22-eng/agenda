@@ -232,7 +232,10 @@ main{max-width:1360px;margin:auto;padding:20px 20px 110px}
 .mi[data-drag]{cursor:grab}
 .more.m3{display:none}
 .more{font-size:calc(11px*var(--fs));color:var(--mute);font-weight:700;padding-left:6px}
-.month.wk .cell{min-height:170px}
+.month.wk .cell{min-height:clamp(300px,44vh,440px);padding:10px 8px}
+.month.wk .cell .n{margin-bottom:6px}
+.month.wk .cell .list{gap:5px}
+.month.wk .mi{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3;overflow-wrap:anywhere}
 .keys{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:calc(13px*var(--fs));color:var(--mute)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:10px;height:10px;border-radius:3px;background:var(--tc)}
@@ -687,7 +690,7 @@ function cellHTML(d,m,max){const t=today(),os=occ(d);
 function vWeekPhone(){
  const s=mon(ui.cur),e=add(s,6),t=today();
  if(ui.sel<s||ui.sel>e)ui.sel=t>=s&&t<=e?t:s;
- return `<div class="mhead">${[0,1,2,3,4,5,6].map(i=>`<div>${WD[pd(add(s,i)).getDay()]}</div>`).join('')}</div><div class="month wk">${[0,1,2,3,4,5,6].map(i=>cellHTML(add(s,i),'',6)).join('')}</div>${selDay()}`;
+ return `<div class="mhead">${[0,1,2,3,4,5,6].map(i=>`<div>${WD[pd(add(s,i)).getDay()]}</div>`).join('')}</div><div class="month wk">${[0,1,2,3,4,5,6].map(i=>cellHTML(add(s,i),'',9)).join('')}</div>${selDay()}`;
 }
 function vWeek(){
  if(compactWeek())return vWeekPhone();
