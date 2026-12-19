@@ -280,7 +280,11 @@ main{max-width:1360px;margin:auto;padding:20px 20px 110px}
 @supports not (grid-template-columns:subgrid){.hdrag{grid-template-columns:minmax(170px,1.5fr) repeat(7,minmax(40px,1fr)) 70px;gap:6px}}
 .hdrag{position:relative}
 .hl{display:contents}
-.hlist{display:grid;grid-column:1/-1;grid-template-columns:subgrid}
+.hlist{display:grid;grid-column:1/-1;grid-template-columns:subgrid;min-height:36px}
+.hgrp{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:800;font-size:calc(14px*var(--fs));padding:14px 4px 4px}
+.hgrp i{width:10px;height:10px;border-radius:99px;background:var(--c)}
+.hgrp small{margin-left:auto;color:var(--mute);font-weight:600;font-size:calc(12px*var(--fs))}
+.hnone{grid-column:1/-1;margin:4px 4px 8px;font-size:calc(13px*var(--fs))}
 .score{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 .score div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;flex:1 1 150px}
 .score b{display:block;font-size:calc(30px*var(--fs));font-weight:800;line-height:1.1}
@@ -656,25 +660,27 @@ function vAgenda(){
 }
 function hero(){
  const t=today(),d=pd(t),all=occ(t,true),os=all.filter(o=>pass(o.t)),dn=os.filter(o=>o.done).length;
- const hd=S.habits.filter(h=>h.log[t]).length;
+ const HS=habs(),hd=HS.filter(h=>h.log[t]).length;
  const ar=a=>{const l=all.filter(o=>o.t.area===a);return [l.length,l.filter(o=>!o.done).length]};
  const [pn,po]=ar('pessoal'),[wn,wo]=ar('trabalho');
  const pct=os.length?Math.round(dn/os.length*100):0;
  return `<div class="hero"><div class="lbl">Hoje</div>
   <div class="dt"><div class="big">${d.getDate()}</div><div><div class="wd">${WDL[d.getDay()]}</div><div class="mo">${cap(MO[d.getMonth()])} de ${d.getFullYear()}</div></div></div>
   <div><p style="margin-bottom:8px"><b>${dn}</b> de ${os.length} concluídos</p><div class="bar"><i style="width:${pct}%"></i></div></div>
-  <p>Hábitos hoje: <b>${hd} de ${S.habits.length}</b></p>
+  <p>Hábitos hoje: <b>${hd} de ${HS.length}</b></p>
   <div class="minis">
    <button class="mini" data-act="filterDay" data-v="pessoal" style="--c:var(--pers)"><span><i></i>Pessoal</span><b>${pn}</b><em>${po} em aberto</em></button>
    <button class="mini" data-act="filterDay" data-v="trabalho" style="--c:#a59dbd"><span><i></i>Trabalho</span><b>${wn}</b><em>${wo} em aberto</em></button>
   </div></div>`;
 }
+const hArea=h=>h.area==='trabalho'?'trabalho':'pessoal';
+const habs=()=>ui.filter==='todos'?S.habits:S.habits.filter(h=>hArea(h)===ui.filter);
 function habMini(){
  const s=mon(today());
- const met=S.habits.filter(h=>weekCount(h,s)>=h.target).length;
- const rows=S.habits.map(h=>{const n=weekCount(h,s);return `<div class="mh" style="--hc:${h.color}"><span>${esc(h.name)}</span><span class="dots">${[0,1,2,3,4,5,6].map(i=>`<i class="${h.log[add(s,i)]?'on':''}"></i>`).join('')}</span><em class="${n>=h.target?'ok':''}">${n}/${h.target}</em></div>`}).join('');
+ const HS=habs(),met=HS.filter(h=>weekCount(h,s)>=h.target).length;
+ const rows=HS.map(h=>{const n=weekCount(h,s);return `<div class="mh" style="--hc:${h.color}"><span>${esc(h.name)}</span><span class="dots">${[0,1,2,3,4,5,6].map(i=>`<i class="${h.log[add(s,i)]?'on':''}"></i>`).join('')}</span><em class="${n>=h.target?'ok':''}">${n}/${h.target}</em></div>`}).join('');
  const due=payMonth(ym(today())).filter(p=>!p.paid&&p.due<=add(today(),7)).slice(0,4);
- return `<div class="panel"><div class="ph2"><h3>Hábitos da semana</h3><span>${met}/${S.habits.length} metas</span></div>${rows||'<p class="empty">Crie seus hábitos na aba Hábitos.</p>'}
+ return `<div class="panel"><div class="ph2"><h3>Hábitos da semana</h3><span>${met}/${HS.length} metas</span></div>${rows||'<p class="empty">Crie seus hábitos na aba Hábitos.</p>'}
  ${due.length?`<div class="ph2" style="margin:16px 0 8px"><h3>Pagamentos próximos</h3><a href="#pagamentos" style="font-size:13px">ver</a></div><div class="pays-mini">${due.map(p=>`<div class="${p.due<today()?'late':''}"><span>${esc(p.name)} · ${dm(p.due)}</span><b>${brl(p.amount)}</b></div>`).join('')}</div>`:''}</div>`;
 }
 function card(o,opt={}){
@@ -739,16 +745,18 @@ const weekCount=(h,s)=>[0,1,2,3,4,5,6].filter(i=>h.log[add(s,i)]).length;
 const freq=n=>n>=7?'Todo dia':`${n}x por semana`;
 function vHabits(){
  const s=add(mon(today()),ui.hw*7),t=today(),e=add(s,6);
- const met=S.habits.filter(h=>weekCount(h,s)>=h.target).length;
- const tot=S.habits.reduce((a,h)=>a+Math.min(weekCount(h,s),h.target),0),goal=S.habits.reduce((a,h)=>a+h.target,0);
+ const HS=habs(),met=HS.filter(h=>weekCount(h,s)>=h.target).length;
+ const tot=HS.reduce((a,h)=>a+Math.min(weekCount(h,s),h.target),0),goal=HS.reduce((a,h)=>a+h.target,0);
  const lbl=ui.hw===0?'Esta semana':ui.hw===-1?'Semana passada':`${dm(s)} – ${dm(e)}`;
  return `<div class="vbar"><h2>Hábitos</h2><div class="nav"><button class="ib" data-act="hw" data-v="-1" aria-label="Semana anterior">${ic('l')}</button><span style="font-weight:700;padding:0 8px">${lbl}</span><button class="ib" data-act="hw" data-v="1" aria-label="Próxima semana" ${ui.hw>=0?'disabled style="opacity:.3"':''}>${ic('r')}</button></div><button class="btn" data-act="newHabit">${ic('plus')}Novo hábito</button></div>
- <div class="score"><div><b>${met}/${S.habits.length}</b><span>metas da semana batidas</span></div><div><b>${goal?Math.round(tot/goal*100):0}%</b><span>do total de check-ins</span></div><div><b>${S.habits.filter(h=>h.log[t]).length}/${S.habits.length}</b><span>feitos hoje</span></div></div>
+ <div class="score"><div><b>${met}/${HS.length}</b><span>metas da semana batidas</span></div><div><b>${goal?Math.round(tot/goal*100):0}%</b><span>do total de check-ins</span></div><div><b>${HS.filter(h=>h.log[t]).length}/${HS.length}</b><span>feitos hoje</span></div></div>
  <div class="panel hwrap"><div class="hgrid"><div class="hd hd0"></div>${[0,1,2,3,4,5,6].map(i=>{const d=add(s,i);return `<div class="hd${d===t?' today':''}">${WD[pd(d).getDay()]}<b>${pd(d).getDate()}</b></div>`}).join('')}<div class="hd">Meta</div>
- <div class="hlist" data-drop="habits" data-kind="h">${S.habits.map(h=>{const n=weekCount(h,s);
+ ${(ui.filter==='todos'?['pessoal','trabalho']:[ui.filter]).map(a=>{const L=HS.filter(h=>hArea(h)===a);
+ return `${ui.filter==='todos'?`<div class="hgrp" style="--c:${areaC(a)}"><i></i>${AREA[a]}<small>${L.length?`${L.filter(h=>weekCount(h,s)>=h.target).length}/${L.length} metas`:''}</small></div>`:''}
+ <div class="hlist" data-drop="habits" data-area="${a}" data-kind="h">${L.map(h=>{const n=weekCount(h,s);
   return `<div class="hdrag" data-drag="h:${h.id}" data-id="${h.id}" style="--hc:${h.color};--hf:${hfg(h.color)}"><button class="hname" data-act="editHabit"><span class="hi">${ic(h.icon)}</span><span><b>${esc(h.name)}</b><small>${freq(h.target)}</small></span><span class="grip" style="margin-left:auto">${ic('grip')}</span></button>
   ${[0,1,2,3,4,5,6].map(i=>{const d=add(s,i);return `<button class="hb${h.log[d]?' on':''}${d===t?' today':''}${d>t?' fut':''}" data-act="hab" data-d="${d}" aria-pressed="${!!h.log[d]}" aria-label="${esc(h.name)} em ${dm(d)}">${ic(h.icon)}</button>`}).join('')}
-  <div class="hp${n>=h.target?' ok':''}">${n}/${h.target}<small>${n>=h.target?'meta batida':'na semana'}</small></div></div>`}).join('')}</div></div>
+  <div class="hp${n>=h.target?' ok':''}">${n}/${h.target}<small>${n>=h.target?'meta batida':'na semana'}</small></div></div>`}).join('')||`<p class="empty hnone">Nenhum hábito ${a==='trabalho'?'de trabalho':'pessoal'} ainda.</p>`}</div>`}).join('')}</div>
  ${S.habits.length?'':'<p class="empty">Nenhum hábito ainda. Crie o primeiro — ex.: Ler, todo dia.</p>'}</div>
  <p class="empty" style="margin-top:12px">Toque nos ícones para marcar o que você fez. Arraste pelos pontinhos para reordenar.</p>`;
 }
@@ -899,15 +907,16 @@ function taskForm(t,preset={}){
  });
 }
 function habitForm(h){
- const isNew=!h;h=h||{name:'',icon:'book',color:'#FFC857',target:7};
+ const isNew=!h;h=h||{name:'',icon:'book',color:'#FFC857',target:7,area:ui.filter==='trabalho'?'trabalho':'pessoal'};
  modal(`<form><h2>${isNew?'Novo hábito':'Editar hábito'}<button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></h2>
  <div class="fl"><label for="h-n">Nome</label><input id="h-n" name="name" value="${esc(h.name)}" placeholder="Ex.: Ler 10 páginas" required></div>
+ <div class="fl"><span>Área</span>${chips('area',[{v:'pessoal',n:'Pessoal',c:'var(--pers)',html:'<i></i>Pessoal'},{v:'trabalho',n:'Trabalho',c:'var(--work)',html:'<i></i>Trabalho'}],hArea(h))}</div>
  <div class="fl"><span>Frequência</span>${chips('target',[1,2,3,4,5,6,7].map(n=>({v:n,n:n===7?'Todo dia':n+'x/sem'})),h.target)}</div>
  <div class="fl"><span>Ícone</span>${chips('icon',HICONS.map(i=>({v:i,html:ic(i),title:i})),h.icon,'ico')}</div>
  <div class="fl"><span>Cor</span>${chips('color',HCOLORS.map(c=>({v:c[0],c:c[0],html:'',title:c[0]})),h.color,'col')}</div>
  <div class="mact">${isNew?'':`<button type="button" class="btn danger" id="hdel">${ic('trash')}Apagar</button>`}<span class="sp"></span><button class="btn">${ic('check')}Salvar</button></div></form>`,md=>{
   wireChips(md);
-  md.querySelector('form').onsubmit=e=>{e.preventDefault();const v={name:fv(md,'name'),icon:fv(md,'icon'),color:fv(md,'color'),target:+fv(md,'target')||7};if(!v.name)return;
+  md.querySelector('form').onsubmit=e=>{e.preventDefault();const v={name:fv(md,'name'),area:fv(md,'area')==='trabalho'?'trabalho':'pessoal',icon:fv(md,'icon'),color:fv(md,'color'),target:+fv(md,'target')||7};if(!v.name)return;
    if(isNew)S.habits.push({id:uid(),log:{},...v});else Object.assign(h,v);save();close();render()};
   if(!isNew)md.querySelector('#hdel').onclick=()=>confirmBox(`Apagar o hábito “${h.name}” e todo o histórico?`,()=>{S.habits=S.habits.filter(x=>x!==h);save();render()});
  });
@@ -1086,7 +1095,9 @@ function moveDrag(x,y){
 function endDrag(){
  drag.g.remove();document.body.classList.remove('dragging');drag.el.classList.remove('ph');
  const z=drag.el.closest('[data-drop]');if(!z){render();return}
- if(drag.id[0]==='h'){const ids=$$('[data-drag^="h:"]',z).map(n=>n.dataset.id);S.habits.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));save();render();return}
+ if(drag.id[0]==='h'){const h=S.habits.find(x=>x.id===drag.el.dataset.id);if(h&&z.dataset.area)h.area=z.dataset.area;
+  const ids=$$('[data-drag^="h:"]').map(n=>n.dataset.id),shown=S.habits.filter(x=>ids.includes(x.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));let k=0;
+  S.habits=S.habits.map(x=>ids.includes(x.id)?shown[k++]:x);save();render();return}
  const [,id,od]=drag.id.split(':'),nd=z.dataset.drop,na=z.dataset.area;
  let t=S.tasks.find(x=>x.id===id);if(!t){render();return}
  if(nd!==od){
