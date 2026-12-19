@@ -898,10 +898,10 @@ function habitForm(h){
  });
 }
 function payForm(p){
- const isNew=!p;p=p||{name:'',amount:'',kind:'mensal',day:pd(today()).getDate(),start:ym(today()),n:2,date:today(),area:ui.filter==='trabalho'?'trabalho':'pessoal',remind:true,paid:{}};
+ const isNew=!p;p=p||{name:'',amount:'',kind:'unico',day:pd(today()).getDate(),start:ym(today()),n:2,date:today(),area:ui.filter==='trabalho'?'trabalho':'pessoal',remind:true,paid:{}};
  modal(`<form><h2>${isNew?'Nova conta':'Editar conta'}<button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></h2>
  <div class="row2"><div class="fl"><label for="p-n">Nome</label><input id="p-n" name="name" value="${esc(p.name)}" placeholder="Ex.: Aluguel" required></div><div class="fl"><label for="p-a">Valor (R$)</label><input id="p-a" name="amount" inputmode="decimal" value="${esc(p.amount)}" placeholder="0,00" required></div></div>
- <div class="fl"><span>Tipo</span>${chips('kind',[{v:'mensal',n:'Todo mês'},{v:'parcelado',n:'Parcelado'},{v:'unico',n:'Uma vez só'}],p.kind)}</div>
+ <div class="fl"><span>Tipo</span>${chips('kind',[{v:'unico',n:'Somente uma vez'},{v:'parcelado',n:'Parcelado'},{v:'mensal',n:'Todo mês'}],p.kind)}</div>
  <div class="fl"><label for="p-dt"><span data-show="unico">Data do vencimento</span><span data-show="mensal parcelado">Primeiro vencimento</span></label><input id="p-dt" type="date" name="date" value="${esc(p.kind==='unico'?(p.date||today()):`${p.start||ym(today())}-${pad(Math.min(+p.day||1,dim(p.start||ym(today()))))}`)}" required><span class="hint" data-show="mensal parcelado">Nos meses seguintes, vence sempre nesse mesmo dia.</span><span class="hint" data-show="unico">Pode ser uma data que já passou: ela fica como atrasada até você marcar como paga.</span></div>
  <div class="fl" data-show="parcelado"><label for="p-k">Número de parcelas</label><input id="p-k" type="number" min="1" max="120" name="n" value="${esc(p.n||2)}"></div>
  <div class="fl"><span>Área</span>${chips('area',[{v:'pessoal',n:'Pessoal'},{v:'trabalho',n:'Trabalho'}],p.area)}</div>
