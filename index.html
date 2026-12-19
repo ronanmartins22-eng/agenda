@@ -629,8 +629,14 @@ function render(){
  const sample=S.sample?`<div class="sample">${ic('idea')}<span>Você está vendo dados de exemplo para conhecer o app.</span><button data-act="clearSample">Começar do zero</button></div>`:'';
  const V={agenda:vAgenda,habitos:vHabits,ideias:vIdeas,wishlist:vWish,mercado:vMarket,pagamentos:vPays,concluidas:vDone}[tab];
  const keep=document.activeElement&&document.activeElement.closest('main form')?document.activeElement.closest('form').dataset.key:null;
+ // guarda a posição da tela antes de redesenhar, para nada "pular lá pra cima" (Safari do iPhone/iPad)
+ const y=scrollY,wk=$('.week'),wl=wk?wk.scrollLeft:0,mh=$('#main').offsetHeight;
+ $('#main').style.minHeight=mh+'px';
  $('#main').innerHTML=sample+V();
- if(keep){const f=$(`form[data-key="${keep}"] input, form[data-key="${keep}"] textarea`);if(f)f.focus()}
+ if(keep){const f=$(`form[data-key="${keep}"] input, form[data-key="${keep}"] textarea`);if(f)f.focus({preventScroll:true})}
+ const wk2=$('.week');if(wk2&&wl)wk2.scrollLeft=wl;
+ if(scrollY!==y)scrollTo(0,y);
+ requestAnimationFrame(()=>{$('#main').style.minHeight='';if(Math.abs(scrollY-y)>2&&!render.free)scrollTo(0,y);render.free=0});
  saveUI();
 }
 
@@ -681,7 +687,7 @@ function card(o,opt={}){
 }
 const isPhone=()=>matchMedia('(max-width:700px)').matches;
 // no celular, a semana abre já rolada até o dia de hoje
-function toToday(){if(tab!=='agenda'||ui.view!=='semana'||!isPhone())return;requestAnimationFrame(()=>{const c=$('.week .col.today'),h=$('.top');if(c)scrollTo(0,c.getBoundingClientRect().top+scrollY-(h?h.getBoundingClientRect().bottom:0)-10);else scrollTo(0,0)})}
+function toToday(){if(tab!=='agenda'||ui.view!=='semana'||!isPhone())return;render.free=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{const c=$('.week .col.today'),h=$('.top');if(c)scrollTo(0,c.getBoundingClientRect().top+scrollY-(h?h.getBoundingClientRect().bottom:0)-10);else scrollTo(0,0)}))}
 // semana em cartões só quando cada dia tem pelo menos ~150px; senão, fileira de 7 dias com os nomes + lista do dia
 function compactWeek(){if(isPhone())return false;const m=$('#main');if(!m)return false;let w=m.clientWidth-40;if(innerWidth>=1760)w-=320;return w/7<150}
 function cellHTML(d,m,max){const t=today(),os=occ(d);
@@ -1101,7 +1107,7 @@ const A={
  view:b=>{ui.view=b.dataset.v;if(ui.view==='mes')ui.sel=ui.cur;render();toToday()},
  step:b=>{const n=+b.dataset.v;if(ui.view==='dia')ui.cur=add(ui.cur,n);else if(ui.view==='semana'){ui.cur=add(ui.cur,7*n);ui.sel=add(ui.sel,7*n)}else{ui.cur=addM(ym(ui.cur),n)+'-01';ui.sel=ui.cur}render()},
  goToday:()=>{ui.cur=today();ui.sel=today();render();toToday()},
- pick:b=>{ui.sel=b.dataset.d;ui.cur=b.dataset.d;render();setTimeout(()=>{const s=$('.seldays');if(s&&s.getBoundingClientRect().top>innerHeight-120)s.scrollIntoView({behavior:'smooth',block:'nearest'})},0)},
+ pick:b=>{ui.sel=b.dataset.d;ui.cur=b.dataset.d;render.free=1;render();setTimeout(()=>{const s=$('.seldays');if(s&&s.getBoundingClientRect().top>innerHeight-120)s.scrollIntoView({behavior:'smooth',block:'nearest'})},0)},
  tog:b=>{const h=b.closest('[data-id]'),t=S.tasks.find(x=>x.id===h.dataset.id);if(!t)return;toggle(t,h.dataset.d);save();render()},
  edit:b=>{const h=b.closest('[data-id]'),t=S.tasks.find(x=>x.id===h.dataset.id);t&&taskForm(t,{occ:h.dataset.d})},
  newOn:b=>taskForm(null,{date:b.dataset.d,area:b.dataset.area}),
@@ -1161,7 +1167,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='iq'){ui.iq=e.target.value;const p=e.target.selectionStart;render();const i=$('#iq');i.focus();i.setSelectionRange(p,p)}});
 document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-idea]');if(!el)return;const i=S.ideas.find(x=>x.id===el.dataset.idea);if(!i)return;const v=el.innerText.trim();if(!v){keepUndo();S.ideas=S.ideas.filter(x=>x!==i);save();render();toast('Ideia apagada',undo)}else if(v!==i.text){i.text=v;save()}});
 
-function route(){if(!started)return;const h=location.hash.slice(1);tab=TABS.some(t=>t[0]===h)?h:'agenda';close();render();scrollTo(0,0);toToday()}
+function route(){if(!started)return;const h=location.hash.slice(1);tab=TABS.some(t=>t[0]===h)?h:'agenda';close();render.free=1;render();scrollTo(0,0);toToday()}
 function toggleMenu(){if(matchMedia('(max-width:999px)').matches)document.body.classList.toggle('sb-open');else{document.body.classList.toggle('sb-closed');ui.sbClosed=document.body.classList.contains('sb-closed');saveUI();if(tab==='agenda'&&ui.view==='semana')setTimeout(render,300)}}
 addEventListener('hashchange',route);
 let wasCompact=null;addEventListener('resize',()=>{const c=compactWeek();if(c!==wasCompact){wasCompact=c;if(started&&tab==='agenda'&&ui.view==='semana')render()}});
