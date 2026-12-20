@@ -221,6 +221,14 @@ main{max-width:1360px;margin:auto;padding:20px 20px 110px}
 .cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:122px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .cell .list{gap:3px;min-height:0}
 .cell.out{background:var(--bg)}
+.cell.we{background:color-mix(in srgb,var(--work) 13%,var(--card))}
+.cell.we.out{background:color-mix(in srgb,var(--work) 13%,var(--bg))}
+.mhead div:nth-child(n+6){color:var(--work)}
+.week .col.we{background:color-mix(in srgb,var(--work) 13%,var(--card))}
+.cell.sel{position:relative}
+.cell.sel::after{content:"+";position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:800;font-size:13px;line-height:16px;text-align:center;pointer-events:none}
+.mi,.task{-webkit-touch-callout:none}
+body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .cell.out .n{color:var(--mute)}
 .cell .n{font-weight:700;font-size:calc(13px*var(--fs));align-self:flex-start;padding:1px 7px;border-radius:99px}
 .cell.today .n{background:var(--mus);color:#1C1C1C}
@@ -742,7 +750,7 @@ function toToday(){if(tab!=='agenda'||ui.view!=='semana'||!isPhone())return;rend
 function compactWeek(){if(isPhone())return false;const m=$('#main');if(!m)return false;let w=m.clientWidth-40;if(innerWidth>=1760)w-=320;return w/7<150}
 function cellHTML(d,m,max){const t=today(),os=occ(d);
  const items=[...os.filter(o=>!o.t.time),...os.filter(o=>o.t.time).sort((a,b)=>a.t.time.localeCompare(b.t.time))];
- return `<div class="cell${m&&ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="list">${items.slice(0,max).map(mi).join('')}</div>${items.length>max?`<span class="more" style="display:block">+${items.length-max}</span>`:''}</div>`}
+ return `<div class="cell${[0,6].includes(pd(d).getDay())?' we':''}${m&&ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="list">${items.slice(0,max).map(mi).join('')}</div>${items.length>max?`<span class="more" style="display:block">+${items.length-max}</span>`:''}</div>`}
 function vWeekPhone(){
  const s=mon(ui.cur),e=add(s,6),t=today();
  if(ui.sel<s||ui.sel>e)ui.sel=t>=s&&t<=e?t:s;
@@ -752,7 +760,7 @@ function vWeek(){
  if(compactWeek())return vWeekPhone();
  const s=mon(ui.cur),t=today();
  return `<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=add(s,i),os=occ(d),dd=pd(d);
-  return `<section class="col${d===t?' today':''}" data-drop="${d}"><div class="dh"><span>${WD[dd.getDay()]}</span><b>${dd.getDate()}</b><em>${os.length?`${os.filter(o=>o.done).length}/${os.length}`:''}</em><button class="ib" data-act="newOn" data-d="${d}" aria-label="Novo item detalhado">${ic('plus')}</button></div>
+  return `<section class="col${d===t?' today':''}${[0,6].includes(dd.getDay())?' we':''}" data-drop="${d}"><div class="dh"><span>${WD[dd.getDay()]}</span><b>${dd.getDate()}</b><em>${os.length?`${os.filter(o=>o.done).length}/${os.length}`:''}</em><button class="ib" data-act="newOn" data-d="${d}" aria-label="Novo item detalhado">${ic('plus')}</button></div>
   <div class="list">${os.map(o=>card(o)).join('')}</div>
   <form class="qa" data-qa="${d}" data-key="w${d}"><input placeholder="+ adicionar" aria-label="Adicionar em ${dm(d)}" enterkeyhint="done" autocomplete="off"></form></section>`}).join('')}</div>`;
 }
@@ -770,7 +778,7 @@ function vMonth(){
  for(let i=0;i<weeks*7;i++){
   const d=add(start,i),os=occ(d);
   const items=[...os.filter(o=>!o.t.time),...os.filter(o=>o.t.time).sort((a,b)=>a.t.time.localeCompare(b.t.time))];
-  cells+=`<div class="cell${ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="list">${items.slice(0,4).map(mi).join('')}</div>${items.length>4?`<span class="more m4">+${items.length-4}</span>`:''}${items.length>3?`<span class="more m3">+${items.length-3}</span>`:''}</div>`;
+  cells+=`<div class="cell${[0,6].includes(pd(d).getDay())?' we':''}${ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="list">${items.slice(0,4).map(mi).join('')}</div>${items.length>4?`<span class="more m4">+${items.length-4}</span>`:''}${items.length>3?`<span class="more m3">+${items.length-3}</span>`:''}</div>`;
  }
  return `<div class="mhead">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<div>${x}</div>`).join('')}</div><div class="month">${cells}</div>
  <div class="keys">${Object.entries(TYPES).map(([k,v])=>`<span style="--tc:${v.c||'var(--pers)'}"><i></i>${k==='tarefa'?'Tarefa pessoal':v.n}</span>`).join('')}<span style="--tc:var(--work)"><i></i>Tarefa de trabalho</span></div>
@@ -778,7 +786,7 @@ function vMonth(){
 }
 function selDay(){const sd=pd(ui.sel),so=occ(ui.sel);
  return `<div class="seldays"><section class="col" data-drop="${ui.sel}" style="min-height:0"><div class="dh"><span>${WD[sd.getDay()]}</span><b>${sd.getDate()} de ${MO[sd.getMonth()]}</b><em>${so.length?`${so.filter(o=>o.done).length}/${so.length}`:''}</em><button class="ib" data-act="newOn" data-d="${ui.sel}" aria-label="Novo item detalhado">${ic('plus')}</button></div>
- <div class="list">${so.map(o=>card(o)).join('')||'<p class="empty">Dia livre. Toque em um dia do calendário para ver ou adicionar.</p>'}</div>
+ <div class="list">${so.map(o=>card(o)).join('')||'<p class="empty">Dia livre. Toque de novo no dia marcado no calendário (no “+”) para adicionar.</p>'}</div>
  <form class="qa" data-qa="${ui.sel}" data-key="m${ui.sel}"><input placeholder="+ adicionar neste dia" aria-label="Adicionar no dia selecionado" enterkeyhint="done" autocomplete="off"></form></section></div>`;
 }
 function mi(o){const t=o.t,multi=t.end&&t.end!==t.date;
@@ -1203,16 +1211,19 @@ document.addEventListener('pointerdown',e=>{
  const el=e.target.closest('[data-drag]');if(!el||e.button>0)return;
  if(e.target.closest('.chk,.hb,input,textarea,a,[contenteditable]'))return;
  const onGrip=!!e.target.closest('.grip');
- if(e.pointerType!=='mouse'&&!onGrip)return;
  drag={el,id:el.dataset.drag,sx:e.clientX,sy:e.clientY,on:false,home:el.parentElement,next:el.nextSibling};
+ // no toque: pela alcinha arrasta na hora; no resto, segure ~0,35s e arraste
+ if(e.pointerType!=='mouse'&&!onGrip){drag.wait=true;const d0=drag;d0.tm=setTimeout(()=>{if(drag!==d0)return;d0.wait=false;startDrag({clientX:d0.sx,clientY:d0.sy});document.body.classList.add('lift');moveDrag(d0.sx,d0.sy);navigator.vibrate&&navigator.vibrate(15)},350)}
 });
+const dropWait=()=>{if(drag&&drag.wait){clearTimeout(drag.tm);drag=null}};
 document.addEventListener('pointermove',e=>{
  if(!drag)return;
+ if(drag.wait){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>8)dropWait();return}
  if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;startDrag(e)}
  e.preventDefault();moveDrag(e.clientX,e.clientY);
 },{passive:false});
-document.addEventListener('pointerup',()=>{if(drag&&drag.on){endDrag();suppress=true;setTimeout(()=>suppress=false,50)}drag=null});
-document.addEventListener('pointercancel',()=>{if(drag&&drag.on){drag.g.remove();render()}drag=null;document.body.classList.remove('dragging')});
+document.addEventListener('pointerup',()=>{dropWait();if(drag&&drag.on){endDrag();suppress=true;setTimeout(()=>suppress=false,50)}drag=null});
+document.addEventListener('pointercancel',()=>{dropWait();if(drag&&drag.on){drag.g.remove();render()}drag=null;document.body.classList.remove('dragging')});
 document.addEventListener('touchmove',e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
 function startDrag(e){
  const r=drag.el.getBoundingClientRect(),g=drag.el.cloneNode(true);
@@ -1234,7 +1245,7 @@ function moveDrag(x,y){
  const w=drag.el.closest('.week')||$('.week');if(w&&w.scrollWidth>w.clientWidth){const r=w.getBoundingClientRect();if(x<r.left+50)w.scrollLeft-=14;else if(x>r.right-50)w.scrollLeft+=14}
 }
 function endDrag(){
- drag.g.remove();document.body.classList.remove('dragging');drag.el.classList.remove('ph');
+ drag.g.remove();document.body.classList.remove('dragging','lift');drag.el.classList.remove('ph');
  const z=drag.el.closest('[data-drop]');if(!z){render();return}
  if(drag.id[0]==='h'){const h=S.habits.find(x=>x.id===drag.el.dataset.id);if(h&&z.dataset.area)h.area=z.dataset.area;
   const ids=$$('[data-drag^="h:"]').map(n=>n.dataset.id),shown=S.habits.filter(x=>ids.includes(x.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));let k=0;
@@ -1259,7 +1270,7 @@ const A={
  view:b=>{ui.view=b.dataset.v;if(ui.view==='mes')ui.sel=ui.cur;render();toToday()},
  step:b=>{const n=+b.dataset.v;if(ui.view==='dia')ui.cur=add(ui.cur,n);else if(ui.view==='semana'){ui.cur=add(ui.cur,7*n);ui.sel=add(ui.sel,7*n)}else{ui.cur=addM(ym(ui.cur),n)+'-01';ui.sel=ui.cur}render()},
  goToday:()=>{ui.cur=today();ui.sel=today();render();toToday()},
- pick:b=>{ui.sel=b.dataset.d;ui.cur=b.dataset.d;render.free=1;render();setTimeout(()=>{const s=$('.seldays');if(s&&s.getBoundingClientRect().top>innerHeight-120)s.scrollIntoView({behavior:'smooth',block:'nearest'})},0)},
+ pick:b=>{if(b.dataset.d===ui.sel&&b.classList.contains('cell')){taskForm(null,{date:b.dataset.d});return}ui.sel=b.dataset.d;ui.cur=b.dataset.d;render.free=1;render();setTimeout(()=>{const s=$('.seldays');if(s&&s.getBoundingClientRect().top>innerHeight-120)s.scrollIntoView({behavior:'smooth',block:'nearest'})},0)},
  tog:b=>{const h=b.closest('[data-id]'),t=S.tasks.find(x=>x.id===h.dataset.id);if(!t)return;toggle(t,h.dataset.d);save();render()},
  edit:b=>{const h=b.closest('[data-id]'),t=S.tasks.find(x=>x.id===h.dataset.id);t&&taskForm(t,{occ:h.dataset.d})},
  newOn:b=>taskForm(null,{date:b.dataset.d,area:b.dataset.area}),
