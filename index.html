@@ -568,7 +568,7 @@ const K='minha-agenda.v1',KU='minha-agenda.ui';
 const DEF=()=>({v:1,tasks:[],habits:[],ideas:[],wish:[],market:[],pays:[],wallet:{accts:[],goals:[]},notified:{},set:{habTime:'21:00',payDays:1,defRemind:'30'},sample:false});
 let S,ui,started=false;
 function load(){
- try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.tasks)){const d=DEF();(s.pays||[]).forEach(p=>{if(!p.since)p.since=ym(today())});s.wallet=Object.assign({accts:[],goals:[]},s.wallet||{});return Object.assign(d,s,{set:Object.assign(d.set,s.set||{})})}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.tasks)){const d=DEF();(s.pays||[]).forEach(p=>{if(!p.since)p.since=ym(today())});s.wallet=Object.assign({accts:[],goals:[]},s.wallet||{});(s.ideas||[]).forEach(i=>{if(i.area==='trabalho')i.area='faculdade'});return Object.assign(d,s,{set:Object.assign(d.set,s.set||{})})}}catch(e){}
  return seed();
 }
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(K,j)}catch(e){}clearTimeout(save.t);save.t=setTimeout(()=>idb('readwrite',st=>st.put(j,'state')).catch(()=>{}),400)}
@@ -607,7 +607,7 @@ function seed(){
  s.ideas=[
   {id:uid(),text:'Montar um cantinho de estudos perto da janela, com luminária quente.',color:'mus',pin:true,area:'pessoal',at:now-864e5*2},
   {id:uid(),text:'Ideia de pauta: o que eu aprendi em um ano usando planner digital.',color:'card',pin:false,area:'pessoal',at:now-864e5},
-  {id:uid(),text:'Propor checklist de onboarding para o time.\nPerguntar para a gestão na próxima reunião.',color:'tau',pin:false,area:'trabalho',at:now-36e5*5},
+  {id:uid(),text:'Resumo de Bioquímica em mapas mentais.\nMontar grupo de estudo antes da prova.',color:'tau',pin:false,area:'faculdade',at:now-36e5*5},
   {id:uid(),text:'Viagem curta em fevereiro? Pesquisar pousadas.',color:'card',pin:false,area:'pessoal',at:now-36e5}
  ];
  s.wish=[
@@ -668,7 +668,7 @@ function quick(text,d,area){
 }
 
 /* ---------- render: shell ---------- */
-const TABS=[['agenda','Agenda','agenda'],['pagamentos','Pagamentos','money'],['carteira','Carteira','wallet'],['habitos','Hábitos','habit'],['ideias','Ideias','idea'],['mercado','Mercado','cart'],['concluidas','Concluídas','done'],['wishlist','Wishlist','heart']];
+const TABS=[['agenda','Agenda','agenda'],['pagamentos','Pagamentos','money'],['carteira','Carteira','wallet'],['habitos','Hábitos','habit'],['ideias','Ideias','idea'],['wishlist','Wishlist','heart'],['mercado','Mercado','cart'],['concluidas','Concluídas','done']];
 let tab='agenda';
 function counts(){
  const t=today();
@@ -680,6 +680,7 @@ function render(){
  const c=counts();
  $('#tabs').innerHTML=TABS.map(([k,n,i])=>`<a href="#${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${n}${c[k]!==undefined&&c[k]!==''&&c[k]!==0?`<small>${c[k]}</small>`:''}</a>`).join('');
  $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ui.filter));
+ {const b3=$('#filter [data-v=trabalho]');if(b3)b3.textContent=tab==='ideias'?'Faculdade':'Trabalho'}
  const d=pd(today()),ds=`${WDL[d.getDay()]}, ${d.getDate()} de ${MO[d.getMonth()]}`;$('#hdate').textContent=ds;$('#hdate2').textContent=ds;
  $('#ttl').textContent=TABS.find(x=>x[0]===tab)[1];const au=getAuth();$('#who').textContent=au?'Conectada como '+au.user:'';
  const sample=S.sample?`<div class="sample">${ic('idea')}<span>Você está vendo dados de exemplo para conhecer o app.</span><button data-act="clearSample">Começar do zero</button></div>`:'';
@@ -815,14 +816,17 @@ function vHabits(){
 
 /* ---------- ideas ---------- */
 let ideaArea='pessoal';
+const IAREA={pessoal:'Pessoal',faculdade:'Faculdade'};
+const iWant=()=>ui.filter==='trabalho'?'faculdade':ui.filter;
 function vIdeas(){
  const q=(ui.iq||'').toLowerCase();
- const l=S.ideas.filter(i=>(ui.filter==='todos'||!i.area||i.area===ui.filter)&&(!q||i.text.toLowerCase().includes(q))).sort((a,b)=>(b.pin-a.pin)||(b.at-a.at));
+ if(ui.filter==='trabalho')ideaArea='faculdade';else if(ui.filter==='pessoal')ideaArea='pessoal';
+ const l=S.ideas.filter(i=>(ui.filter==='todos'||(i.area||'pessoal')===iWant())&&(!q||i.text.toLowerCase().includes(q))).sort((a,b)=>(b.pin-a.pin)||(b.at-a.at));
  return `<form class="ideain" id="ideaF" data-key="idea"><textarea placeholder="Solta aqui o que tá na cabeça…" aria-label="Nova ideia" rows="2"></textarea>
- <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','trabalho'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${AREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>
+ <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>
  <div class="tools"><input type="search" id="iq" placeholder="Buscar nas ideias" value="${esc(ui.iq||'')}" aria-label="Buscar ideias"><span class="empty">${l.length} ${l.length===1?'ideia':'ideias'} · clique no texto para editar</span></div>
  <div class="ideas">${l.map(i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
-  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${AREA[i.area]}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Mudar cor">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button></div></article>`).join('')}</div>
+  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${IAREA[i.area]||''}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Mudar cor">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button></div></article>`).join('')}</div>
  ${l.length?'':'<p class="empty">Nenhuma ideia por aqui ainda.</p>'}`;
 }
 
@@ -1286,7 +1290,7 @@ const A={
  ipin:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);i.pin=!i.pin;save();render()},
  icolor:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id),c=['card','mus','tau','blk'];i.color=c[(c.indexOf(i.color||'card')+1)%c.length];save();render()},
  idel:b=>{keepUndo();S.ideas=S.ideas.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render();toast('Ideia apagada',undo)},
- itask:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);taskForm(null,{date:today(),area:i.area});setTimeout(()=>{const f=$('#f-title');if(f)f.value=i.text.split('\n')[0].slice(0,120)},0)},
+ itask:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);taskForm(null,{date:today(),area:'pessoal'});setTimeout(()=>{const f=$('#f-title');if(f)f.value=i.text.split('\n')[0].slice(0,120)},0)},
  wgot:b=>{const w=S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id);w.got=!w.got;save();render();if(w.got)toast('Conquistado!')},
  wedit:b=>wishForm(S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id)),
  wdel:b=>{keepUndo();S.wish=S.wish.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render();toast('Removido',undo)},
