@@ -431,6 +431,25 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .chip.col[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
 .mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .mact .sp{flex:1}
+/* data mostrada dentro do quadrado (dd/mm/aaaa) no toque */
+.dwrap{position:relative;min-width:0}
+.dwrap input{color:transparent;-webkit-text-fill-color:transparent}
+.dwrap .dshow{position:absolute;left:13px;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.dwrap .dshow.ph{color:var(--mute)}
+/* formulário de item cabendo numa tela só no celular */
+@media(max-width:600px){
+ #tf h2{font-size:20px;margin-bottom:8px}
+ #tf .fl{margin-bottom:9px;gap:4px}
+ #tf .fl>label,#tf .fl>span{font-size:12.5px}
+ #tf .fl input:not([type=checkbox]),#tf .fl select{height:42px;min-height:42px;padding-top:6px;padding-bottom:6px}
+ #tf .hint{display:none}
+ #tf .chips{gap:5px}
+ #tf .chip{min-height:32px;padding:0 10px;font-size:13.5px;gap:6px}
+ #tf textarea{min-height:46px;height:46px}
+ #tf .mact{margin-top:10px}
+ #tf .mact .btn{min-height:44px}
+ .md:has(#tf){padding:14px 16px calc(12px + env(safe-area-inset-bottom));max-height:100vh;max-height:100dvh}
+}
 .sett h3{font-size:calc(16px*var(--fs));font-weight:800;margin:22px 0 8px}
 .sett h3:first-of-type{margin-top:0}
 .sett p{margin:0 0 10px;font-size:calc(14px*var(--fs));color:var(--mute)}
@@ -1005,6 +1024,10 @@ function vDone(){
 function modal(html,onMount){
  $('#layer').innerHTML=`<div class="ov" data-ov><div class="md" role="dialog" aria-modal="true">${html}</div></div>`;
  const md=$('#layer .md');onMount&&onMount(md);
+ if(matchMedia('(pointer:coarse)').matches)md.querySelectorAll('input[type=date]').forEach(inp=>{
+  const w=document.createElement('div');w.className='dwrap';inp.before(w);w.append(inp);const sp=document.createElement('span');sp.className='dshow';w.append(sp);
+  const up=()=>{const v=inp.value;sp.textContent=v?v.split('-').reverse().join('/'):'Escolher';sp.classList.toggle('ph',!v)};
+  inp.addEventListener('input',up);inp.addEventListener('change',up);up()});
  const f=md.querySelector('input:not([type=hidden]),textarea');if(f&&matchMedia('(hover:hover)').matches)f.focus();
 }
 const close=()=>{$('#layer').innerHTML=''};
@@ -1032,7 +1055,7 @@ function taskForm(t,preset={}){
  <div class="row2"><div class="fl"><label for="f-end">Até (vários dias)</label><input id="f-end" type="date" name="end" value="${esc(t.end||'')}"><span class="hint">Para semana de provas, viagens, férias…</span></div>
  <div class="fl"><label for="f-rep">Repetir</label><select id="f-rep" name="rep">${Object.entries(REPS).map(([k,v])=>`<option value="${k}" ${t.rep===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
  <div class="fl"><label for="f-rem">Lembrete</label><select id="f-rem" name="remind">${Object.entries(REMS).map(([k,v])=>`<option value="${k}" ${String(t.remind??'')===k?'selected':''}>${v}</option>`).join('')}</select><span class="hint">Sem horário, o lembrete usa 9:00 do dia.</span></div>
- <div class="fl"><label for="f-notes">Notas</label><textarea id="f-notes" name="notes" rows="3">${esc(t.notes||'')}</textarea></div>
+ <div class="fl"><label for="f-notes">Notas</label><textarea id="f-notes" name="notes" rows="2" placeholder="Opcional">${esc(t.notes||'')}</textarea></div>
  <div class="mact">${isNew?'':`<button type="button" class="btn danger" id="tdel">${ic('trash')}Apagar</button><button type="button" class="btn ghost" id="tics" title="Baixa um arquivo .ics que o celular adiciona ao calendário">${ic('cal')}Pôr no calendário do celular</button>`}<span class="sp"></span><button class="btn">${ic('check')}Salvar</button></div></form>`,md=>{
   wireChips(md);
   md.querySelector('form').onsubmit=e=>{e.preventDefault();
