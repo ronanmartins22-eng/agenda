@@ -845,17 +845,13 @@ function vWish(){
 
 /* ---------- market ---------- */
 function vMarket(){
- const junto=(ui.mgroup||'junto')==='junto';
  const left=S.market.filter(m=>!m.done).length;
- const row=m=>`<div class="mrow${m.done?' done':''}" data-id="${m.id}"><button class="chk" data-act="mtog" aria-label="Marcar ${esc(m.name)}">${m.done?ic('check'):''}</button><span>${esc(m.name)}</span>${m.qty?`<small>${esc(m.qty)}</small>`:''}${junto&&m.cat?`<small class="mcat">${esc(m.cat)}</small>`:''}<button class="ib" data-act="mdel" aria-label="Remover">${ic('x')}</button></div>`;
+ const row=m=>`<div class="mrow${m.done?' done':''}" data-id="${m.id}"><button class="chk" data-act="mtog" aria-label="Marcar ${esc(m.name)}">${m.done?ic('check'):''}</button><span>${esc(m.name)}</span>${m.qty?`<small>${esc(m.qty)}</small>`:''}<button class="ib" data-act="mdel" aria-label="Remover">${ic('x')}</button></div>`;
  const sorted=l=>[...l].sort((a,b)=>a.done-b.done);
- let body;
- if(junto)body=S.market.length?`<div class="panel" style="max-width:720px"><div class="ph2"><h3>Tudo junto</h3><span>${left}/${S.market.length}</span></div>${sorted(S.market).map(row).join('')}</div>`:'<p class="empty">Lista vazia.</p>';
- else{const cats=[...MCATS,''];const groups=cats.map(c=>[c,S.market.filter(m=>(m.cat||'')===c)]).filter(g=>g[1].length);
-  body=`<div class="mk">${groups.map(([c,l])=>`<div class="panel"><div class="ph2"><h3>${c||'Sem seção'}</h3><span>${l.filter(m=>!m.done).length}/${l.length}</span></div>${sorted(l).map(row).join('')}</div>`).join('')||'<p class="empty">Lista vazia.</p>'}</div>`}
+ const body=S.market.length?`<div class="panel" style="max-width:720px"><div class="ph2"><h3>Itens</h3><span>${left}/${S.market.length}</span></div>${sorted(S.market).map(row).join('')}</div>`:'<p class="empty">Lista vazia.</p>';
  return `<div class="vbar"><h2>Lista de mercado</h2><span class="pill">${left} para comprar</span></div>
- <div class="tools"><div class="seg" role="group" aria-label="Organização da lista"><button data-act="mgroup" data-v="junto" aria-pressed="${junto}">Tudo junto</button><button data-act="mgroup" data-v="secao" aria-pressed="${!junto}">Por seção</button></div><span style="flex:1"></span><button class="btn ghost" data-act="mcopy">${ic('copy')}Copiar lista</button><button class="btn ghost" data-act="mclear">${ic('trash')}Limpar comprados</button></div>
- <form class="addrow" id="mkF" data-key="mk"><input class="grow" name="name" placeholder="Item (ex.: leite)" aria-label="Item" required autocomplete="off"><input name="qty" placeholder="Qtd." aria-label="Quantidade" style="flex:0 1 110px"><select name="cat" aria-label="Seção (opcional)"><option value="">Sem seção</option>${MCATS.map(c=>`<option ${c===ui.mcat?'selected':''}>${c}</option>`).join('')}</select><button class="btn">${ic('plus')}Adicionar</button></form>
+ <div class="tools"><span style="flex:1"></span><button class="btn ghost" data-act="mcopy">${ic('copy')}Copiar lista</button><button class="btn ghost" data-act="mclear">${ic('trash')}Limpar comprados</button></div>
+ <form class="addrow" id="mkF" data-key="mk"><input class="grow" name="name" placeholder="Item (ex.: leite)" aria-label="Item" required autocomplete="off"><input name="qty" placeholder="Qtd." aria-label="Quantidade" style="flex:0 1 110px"><button class="btn">${ic('plus')}Adicionar</button></form>
  ${body}`;
 }
 
@@ -1296,9 +1292,8 @@ const A={
  wdel:b=>{keepUndo();S.wish=S.wish.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render();toast('Removido',undo)},
  mtog:b=>{const m=S.market.find(x=>x.id===b.closest('[data-id]').dataset.id);m.done=!m.done;save();render()},
  mdel:b=>{S.market=S.market.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render()},
- mgroup:b=>{ui.mgroup=b.dataset.v;render()},
  mclear:()=>{keepUndo();const n=S.market.filter(m=>m.done).length;S.market=S.market.filter(m=>!m.done);save();render();toast(`${n} itens removidos`,undo)},
- mcopy:()=>{const it=m=>`• ${m.name}${m.qty?' ('+m.qty+')':''}`;const txt='Lista de mercado\n'+((ui.mgroup||'junto')==='junto'?'\n'+S.market.filter(m=>!m.done).map(it).join('\n'):[...MCATS,''].map(c=>{const l=S.market.filter(m=>(m.cat||'')===c&&!m.done);return l.length?`\n${c||'Sem seção'}\n`+l.map(it).join('\n'):''}).join(''));
+ mcopy:()=>{const it=m=>`• ${m.name}${m.qty?' ('+m.qty+')':''}`;const txt='Lista de mercado\n\n'+S.market.filter(m=>!m.done).map(it).join('\n');
   navigator.clipboard?.writeText(txt).then(()=>toast('Lista copiada — cole no WhatsApp')).catch(()=>toast('Não deu pra copiar aqui'))},
  pm:b=>{ui.pm=addM(ui.pm,+b.dataset.v);render()},
  ptog:b=>{const r=b.closest('[data-id]'),p=S.pays.find(x=>x.id===r.dataset.id);p.paid=p.paid||{};if(p.paid[r.dataset.m])delete p.paid[r.dataset.m];else p.paid[r.dataset.m]=1;save();render()},
@@ -1337,7 +1332,7 @@ document.addEventListener('submit',e=>{
  if(f.dataset.qa){const i=f.querySelector('input');if(i.value.trim())quick(i.value,f.dataset.qa,f.dataset.area);return}
  if(f.id==='ideaF'){const ta=f.querySelector('textarea'),v=ta.value.trim();if(!v)return;S.ideas.push({id:uid(),text:v,color:'card',pin:false,area:ideaArea,at:Date.now()});save();render();toast('Ideia guardada');return}
  if(f.id==='wishF'){const n=f.name.value.trim();if(!n)return;S.wish.push({id:uid(),name:n,price:money(f.price.value),link:f.link.value.trim(),prio:f.prio.value,got:false});save();render();$('#wishF input').focus();return}
- if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;ui.mcat=f.cat.value;S.market.push({id:uid(),name:n,qty:f.qty.value.trim(),cat:f.cat.value,done:false});save();render();$('#mkF input').focus()}
+ if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;S.market.push({id:uid(),name:n,qty:f.qty.value.trim(),done:false});save();render();$('#mkF input').focus()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='iq'){ui.iq=e.target.value;const p=e.target.selectionStart;render();const i=$('#iq');i.focus();i.setSelectionRange(p,p)}});
 document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-idea]');if(!el)return;const i=S.ideas.find(x=>x.id===el.dataset.idea);if(!i)return;const v=el.innerText.trim();if(!v){keepUndo();S.ideas=S.ideas.filter(x=>x!==i);save();render();toast('Ideia apagada',undo)}else if(v!==i.text){i.text=v;save()}});
