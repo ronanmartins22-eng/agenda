@@ -1,0 +1,1236 @@
+{
+ "n": 1,
+ "nome": "A Célula e a Fisiologia Geral",
+ "secoes": [
+  {
+   "nome": "Meio interno e homeostase",
+   "qs": [
+    {
+     "id": "c1-1",
+     "e": "Um estudante passa a manhã no sol de Manaus, bebe pouca água e almoça uma comida bem salgada. À tarde, um exame mostra sódio plasmático de 141 mEq/L (faixa normal: 135 a 145).",
+     "p": "Qual conceito explica essa estabilidade?",
+     "o": [
+      "Homeostase, que mantém cada variável do meio interno em um valor fixo",
+      "Feedback positivo, que amplifica a perda de sódio até o equilíbrio",
+      "Homeostase, que mantém as variáveis do meio interno em faixas estreitas",
+      "Difusão capilar, que impede a troca de sódio entre plasma e interstício"
+     ],
+     "c": 2,
+     "ex": "Homeostase é a manutenção de condições quase constantes no meio interno. Mesmo com calor, suor e pouca água, os rins, os hormônios e a sede ajustam entradas e saídas, e o sódio fica entre 135 e 145 mEq/L.",
+     "alt": [
+      "A ideia está quase certa, mas o \"valor fixo\" estraga: cada variável oscila dentro de uma faixa. Por isso se fala em condições quase constantes.",
+      "O feedback positivo amplifica a mudança e gera instabilidade; aqui aconteceu o contrário.",
+      null,
+      "O capilar deixa o sódio passar livremente. O que ele quase não deixa passar são as proteínas plasmáticas."
+     ],
+     "pg": 2
+    },
+    {
+     "id": "c1-2",
+     "e": "Um laboratório dosou íons em duas amostras de líquido corporal:\nAmostra 1: Na⁺ 142 mEq/L e K⁺ 4 mEq/L\nAmostra 2: Na⁺ 14 mEq/L e K⁺ 140 mEq/L",
+     "p": "A partir desses dados, é correto afirmar que:",
+     "o": [
+      "A amostra 1 é de líquido extracelular, rico em sódio, e a 2, de intracelular",
+      "A amostra 1 é de líquido intracelular, rico em sódio, e a 2, de extracelular",
+      "As duas são de líquido extracelular, uma do plasma e outra do interstício",
+      "As duas são de líquido intracelular, colhidas de tecidos diferentes"
+     ],
+     "c": 0,
+     "ex": "LEC: muito Na⁺, Cl⁻ e HCO₃⁻. LIC: muito K⁺, Mg²⁺ e fosfato. Quem mantém essa diferença são os transportes da membrana, e ela é a base do potencial de membrana e do impulso nervoso.",
+     "alt": [
+      null,
+      "Inverteu: o sódio alto é a marca do líquido de fora da célula.",
+      "Plasma e interstício trocam íons livremente e têm composição parecida. Uma diferença desse tamanho só existe através da membrana celular.",
+      "Nenhuma célula normal tem sódio de 142 e potássio de 4: esse é o padrão do LEC."
+     ],
+     "pg": 2
+    },
+    {
+     "id": "c1-3",
+     "tipo": "itens",
+     "p": "Sobre os líquidos do corpo e a homeostase, marque V ou F em cada afirmativa:",
+     "it": [
+      [
+       "A maior parte do líquido do corpo está dentro das células.",
+       true,
+       "O LIC é a maior parte; o LEC é cerca de um terço do total."
+      ],
+      [
+       "O plasma faz parte do líquido extracelular.",
+       true,
+       "O LEC inclui o plasma (dentro dos vasos) e o líquido intersticial (entre as células)."
+      ],
+      [
+       "\"Meio interno\" é o nome dado ao líquido de dentro das células.",
+       false,
+       "Meio interno é o LEC, onde todas as células vivem banhadas. \"Interno\" quer dizer interno ao corpo, não à célula."
+      ],
+      [
+       "O termo \"meio interno\" é de Claude Bernard, e \"homeostase\", de Walter Cannon.",
+       true,
+       "Bernard, no século XIX (milieu intérieur); Cannon, em 1929."
+      ],
+      [
+       "O H⁺ do sangue pode variar tanto quanto o sódio sem causar dano.",
+       false,
+       "O H⁺ varia menos de 5 nanomoles/L. O sódio varia pelo menos 1 milhão de vezes mais que isso."
+      ]
+     ],
+     "pg": 2
+    },
+    {
+     "id": "c1-4",
+     "e": "Um homem com insuficiência renal crônica faltou a duas sessões de hemodiálise. Chega ao pronto-socorro com fraqueza, e o exame mostra potássio plasmático de 8,8 mEq/L.",
+     "p": "O maior risco imediato para esse paciente é:",
+     "o": [
+      "Contração tetânica dos músculos do corpo",
+      "Paralisia por falta de potássio no sangue",
+      "Convulsões por falta de glicose no encéfalo",
+      "Depressão grave da função do coração"
+     ],
+     "c": 3,
+     "ex": "Potássio de 2 vezes ou mais o normal (cerca de 4,2 mEq/L) deprime gravemente o coração. Como o rim é a principal saída do excesso de K⁺, quem tem insuficiência renal e falta à diálise pode chegar a esse nível.",
+     "alt": [
+      "Tetania é o risco do cálcio muito baixo, que faz os nervos dispararem sozinhos.",
+      "Paralisia por nervos que não conduzem aparece no outro extremo: K⁺ abaixo de 1/3 do normal.",
+      "Isso é da hipoglicemia (abaixo da metade do normal); o caso não traz dado de glicose.",
+      null
+     ],
+     "pg": 4
+    },
+    {
+     "id": "c1-5",
+     "e": "Dois dias após a retirada total da tireoide, uma mulher tem formigamento ao redor da boca e contrações involuntárias e dolorosas nas mãos. Os exames mostram cálcio plasmático muito baixo, e a equipe suspeita de lesão das glândulas paratireoides.",
+     "p": "O que explica as contrações musculares dessa paciente?",
+     "o": [
+      "Com o cálcio muito baixo, os nervos deixam de conduzir",
+      "Com o cálcio muito baixo, os nervos disparam sozinhos",
+      "Com o cálcio muito alto, os músculos não conseguem relaxar",
+      "Com o sódio muito baixo, os músculos perdem o controle nervoso"
+     ],
+     "c": 1,
+     "ex": "Cálcio abaixo da metade do normal provoca contração tetânica, porque os nervos disparam espontaneamente. Além da apostila: a lesão das paratireoides é uma complicação conhecida da tireoidectomia, e sem paratormônio o cálcio do sangue cai.",
+     "alt": [
+      "É o efeito do potássio muito baixo, que leva à paralisia, não à contração.",
+      null,
+      "O cálcio dela está baixo, não alto. O paratormônio, que o elevaria, está em falta.",
+      "O quadro não traz alteração do sódio; as paratireoides regulam cálcio e fosfato."
+     ],
+     "pg": 4
+    },
+    {
+     "id": "c1-6",
+     "e": "Um paciente com doença renal passa a excretar mal o sal e a água. Nos meses seguintes, desenvolve hipertensão arterial.",
+     "p": "Sobre a hipertensão nesse caso, é correto afirmar que ela:",
+     "o": [
+      "Mostra que a homeostase parou de funcionar por causa da doença",
+      "Serve só de compensação, sem prejudicar outros órgãos com o tempo",
+      "Começa como compensação e, com o tempo, agrava a lesão renal",
+      "Surge sem relação com os rins, que não participam da pressão"
+     ],
+     "c": 2,
+     "ex": "Quando o rim perde a capacidade de excretar sal e água, a pressão sobe, e isso o ajuda a voltar a excretar o que entra. Funciona no curto prazo; no longo, a hipertensão lesa os rins e eleva ainda mais a pressão.",
+     "alt": [
+      "Esse é o erro clássico: na doença, a homeostase continua agindo e gera compensações.",
+      "Falta a segunda metade: no longo prazo, a pressão alta lesa órgãos, inclusive os rins.",
+      null,
+      "Os rins têm papel central: ao reter sal e água, a pressão sobe."
+     ],
+     "pg": 4
+    },
+    {
+     "id": "c1-7",
+     "p": "Assinale a alternativa que completa corretamente a frase:\n\"O produto mais abundante do metabolismo é ________, eliminado principalmente pelos ________; já a ureia é eliminada principalmente pelos ________.\"",
+     "o": [
+      "a creatinina; rins; pulmões",
+      "o CO₂; pulmões; rins",
+      "o CO₂; rins; pulmões",
+      "o ácido úrico; pulmões; rins"
+     ],
+     "c": 1,
+     "ex": "O CO₂ é o produto do metabolismo mais abundante e sai pelos pulmões. Os rins filtram o plasma, reabsorvem o que é útil e deixam sair ureia, creatinina e ácido úrico.",
+     "alt": [
+      "A creatinina sai pelos rins, mas não é o produto mais abundante, e a ureia não sai pelos pulmões.",
+      null,
+      "Acertou o produto, mas trocou os órgãos: o CO₂ sai no ar expirado, e a ureia, na urina.",
+      "O ácido úrico é pouco reabsorvido e sai na urina; não é volátil para sair pelos pulmões."
+     ],
+     "pg": 3
+    },
+    {
+     "id": "c1-8",
+     "p": "Associe o papel na homeostase ao sistema que o cumpre:\n1. Transportar e misturar o LEC\n2. Regular\n3. Proteger\n4. Trazer nutrientes\n\n(a) Tegumentar e imunológico\n(b) Circulatório\n(c) Respiratório e gastrointestinal\n(d) Nervoso e endócrino",
+     "o": [
+      "1-b, 2-a, 3-d, 4-c",
+      "1-c, 2-d, 3-a, 4-b",
+      "1-d, 2-b, 3-a, 4-c",
+      "1-b, 2-d, 3-a, 4-c"
+     ],
+     "c": 3,
+     "ex": "O circulatório leva e mistura; o respiratório e o gastrointestinal trazem; o nervoso e o endócrino regulam; a pele e o sistema imune protegem. O reprodutor mantém a \"homeostase da espécie\".",
+     "alt": [
+      "Trocou regular com proteger: quem regula são o nervoso e o endócrino.",
+      "Trocou os sistemas 1 e 4: quem mistura o LEC é a circulação; quem traz O₂ e alimento são o respiratório e o gastrointestinal.",
+      "O circulatório transporta; quem regula são o nervoso e o endócrino.",
+      null
+     ],
+     "pg": 3
+    },
+    {
+     "id": "c1-9",
+     "p": "Sobre a troca de líquido entre plasma e interstício, todas estão corretas, EXCETO:",
+     "o": [
+      "As proteínas plasmáticas atravessam o capilar tão bem quanto os íons",
+      "A troca acontece por difusão, pelo movimento aleatório das moléculas",
+      "Poucas células do corpo ficam a mais de 50 µm de um capilar",
+      "Em repouso, todo o sangue dá a volta no corpo cerca de 1 vez por minuto"
+     ],
+     "c": 0,
+     "ex": "Esta é a exceção pedida, por ser falsa. A parede capilar deixa passar quase tudo do plasma, menos as proteínas plasmáticas, que são grandes demais.",
+     "alt": [
+      null,
+      "É verdadeira: moléculas de água e solutos vão e voltam pela parede capilar por difusão.",
+      "É verdadeira: essa proximidade faz qualquer substância chegar à célula em segundos.",
+      "É verdadeira: no exercício intenso, pode chegar a 6 vezes por minuto."
+     ],
+     "pg": 3
+    },
+    {
+     "id": "c1-10",
+     "p": "Analise as asserções:\nI. O líquido extracelular tem composição parecida no corpo inteiro.\nPORQUE\nII. O sangue circula sem parar e troca líquido com o interstício nos capilares.",
+     "o": [
+      "As duas asserções são verdadeiras, e a segunda justifica a primeira.",
+      "As duas asserções são verdadeiras, mas a segunda não justifica a primeira.",
+      "A primeira asserção é verdadeira, e a segunda é falsa.",
+      "A primeira asserção é falsa, e a segunda é verdadeira."
+     ],
+     "c": 0,
+     "ex": "O LEC se move em dois estágios: o sangue circula pelos vasos, e o líquido troca entre plasma e interstício. É essa mistura constante que o deixa homogêneo.",
+     "alt": [
+      null,
+      "Há relação de causa: é a circulação somada à troca capilar que mistura o LEC.",
+      "A segunda é verdadeira: são justamente os dois estágios do movimento do LEC.",
+      "A primeira é verdadeira: por ser bem misturado, o LEC é homogêneo."
+     ],
+     "pg": 3
+    },
+    {
+     "id": "c1-11",
+     "e": "Um homem de 78 anos, com obesidade e perda de massa muscular, faz uma avaliação da composição corporal.",
+     "p": "Comparado ao homem jovem e magro de 70 kg usado como referência, espera-se que esse paciente tenha:",
+     "o": [
+      "Maior porcentagem de água corporal, por ter mais tecido adiposo",
+      "Menor porcentagem de água corporal, por ter menos músculo e mais gordura",
+      "A mesma porcentagem de água, pois ela é rigidamente controlada",
+      "Maior porcentagem de água corporal, por ter perdido massa muscular"
+     ],
+     "c": 1,
+     "ex": "A água é cerca de 60% do peso no homem jovem e magro, e cai com o envelhecimento e o ganho de gordura. Por isso os \"valores normais\" precisam ser lidos conforme a pessoa.",
+     "alt": [
+      "O tecido adiposo tem pouca água; quanto mais gordura, menor a porcentagem de água.",
+      null,
+      "Rigidamente controlados são o K⁺, o Ca²⁺ e o H⁺ do plasma. A água corporal varia com idade e composição do corpo.",
+      "O músculo é rico em água: perdê-lo diminui a porcentagem."
+     ],
+     "pg": 4
+    }
+   ]
+  },
+  {
+   "nome": "Sistemas de controle do corpo",
+   "qs": [
+    {
+     "id": "c1-12",
+     "e": "Uma jovem saudável levanta rápido da cama e sente uma tontura leve, que passa em poucos segundos. Ao ficar de pé, parte do sangue desceu para as pernas, e a pressão caiu por um instante.",
+     "p": "Nos segundos seguintes, o que faz a pressão voltar ao normal?",
+     "o": [
+      "Os barorreceptores disparam mais, e a atividade simpática aumenta",
+      "Os barorreceptores disparam menos, e a atividade simpática diminui",
+      "Os barorreceptores disparam mais, e a atividade simpática diminui",
+      "Os barorreceptores disparam menos, e a atividade simpática aumenta"
+     ],
+     "c": 3,
+     "ex": "A pressão cai, a parede das artérias estira menos e os barorreceptores disparam menos. O centro vasomotor, menos inibido, aumenta o simpático: há vasoconstrição e o coração bombeia mais. A resposta se opõe à queda, então é feedback negativo.",
+     "alt": [
+      "O simpático aumenta mesmo, mas porque os barorreceptores dispararam menos. Mais disparo inibiria o centro vasomotor.",
+      "Com menos simpático, os vasos dilatariam e a pressão cairia ainda mais.",
+      "Essa é a resposta à pressão alta, o inverso do que acontece aqui.",
+      null
+     ],
+     "pg": 6
+    },
+    {
+     "id": "c1-13",
+     "p": "Coloque na ordem a resposta a um aumento da pressão arterial:\nI. Diminui a atividade simpática para o coração e os vasos.\nII. A parede das artérias estira, e os barorreceptores disparam mais.\nIII. Os vasos dilatam, o coração bombeia menos, e a pressão cai.\nIV. O centro vasomotor é inibido no bulbo.",
+     "o": [
+      "II, I, IV, III",
+      "IV, II, I, III",
+      "II, IV, I, III",
+      "II, IV, III, I"
+     ],
+     "c": 2,
+     "ex": "Siga o circuito: sensor (II), centro (IV), via até os efetores (I) e resposta (III). Todo sistema de controle pode ser lido nessa ordem.",
+     "alt": [
+      "O simpático só diminui depois que o centro vasomotor é inibido.",
+      "O centro só é inibido depois de receber os impulsos dos barorreceptores.",
+      null,
+      "Os vasos dilatam por causa da queda do simpático, que precisa vir antes."
+     ],
+     "pg": 6
+    },
+    {
+     "id": "c1-14",
+     "e": "A pressão normal de um animal de laboratório é 100 mmHg. Uma infusão de sangue eleva a pressão para 180 mmHg quando o reflexo barorreceptor está bloqueado. Com o reflexo funcionando, a mesma infusão a eleva só para 120 mmHg.",
+     "p": "O ganho desse sistema de controle é:",
+     "o": [
+      "−3",
+      "+3",
+      "−4",
+      "−0,33"
+     ],
+     "c": 0,
+     "ex": "Correção = 120 − 180 = −60 mmHg. Erro que sobrou = 120 − 100 = +20 mmHg. Ganho = −60 ÷ 20 = −3. O sinal negativo indica feedback negativo.",
+     "alt": [
+      null,
+      "A conta está certa, mas o sinal não: a correção puxa no sentido contrário ao distúrbio, por isso é negativa.",
+      "Você usou −80: esse é o distúrbio total (180 − 100). A correção é só o que o sistema puxou de volta: 120 − 180 = −60.",
+      "A divisão foi invertida: é correção ÷ erro, e não erro ÷ correção."
+     ],
+     "pg": 7
+    },
+    {
+     "id": "c1-15",
+     "p": "O controle da pressão pelos barorreceptores tem ganho de cerca de −2, e o da temperatura no frio moderado, de cerca de −33. Isso significa que:",
+     "o": [
+      "O controle da pressão é mais eficaz, pois −2 é maior que −33",
+      "O controle da temperatura é instável, por ter ganho muito negativo",
+      "Os dois sistemas corrigem todo o distúrbio, em tempos diferentes",
+      "O controle da temperatura é mais eficaz, pois sobra menos erro"
+     ],
+     "c": 3,
+     "ex": "Quanto maior o ganho em módulo, menos erro sobra. Com ganho −2, o distúrbio chega a um terço do que seria sem controle; com −33, chega a uma fração bem menor.",
+     "alt": [
+      "O que conta é o tamanho do número, sem o sinal. O sinal só diz que o feedback é negativo.",
+      "Ganho negativo é sinal de estabilidade; instável é o feedback positivo.",
+      "Nenhum deles corrige 100%: sempre sobra algum erro.",
+      null
+     ],
+     "pg": 7
+    },
+    {
+     "id": "c1-16",
+     "e": "Dois adultos sofrem hemorragia em um acidente e demoram a receber atendimento. O paciente A perde cerca de 1 litro de sangue e se estabiliza. O paciente B perde cerca de 2 litros, e sua pressão cai cada vez mais.",
+     "p": "O que explica a diferença de evolução entre os dois?",
+     "o": [
+      "No paciente B, o feedback negativo agiu com força excessiva e derrubou a pressão",
+      "No paciente B, a queda do fluxo coronário enfraqueceu o coração em um ciclo vicioso",
+      "No paciente A, o feedback positivo recuperou o volume de sangue que foi perdido",
+      "No paciente A, os barorreceptores não perceberam a queda e pouparam o coração"
+     ],
+     "c": 1,
+     "ex": "Pressão baixa reduz o fluxo nas coronárias, o coração enfraquece, bombeia menos, e a pressão cai mais: feedback positivo. Com 1 litro perdido, o feedback negativo vence o ciclo; com 2 litros, sem tratamento, o ciclo pode levar à morte.",
+     "alt": [
+      "O feedback negativo tentou elevar a pressão. O problema é que ele não venceu o ciclo vicioso.",
+      null,
+      "O que recupera o paciente A é o feedback negativo; o positivo amplificaria a queda.",
+      "Eles perceberam, sim: a resposta deles faz parte da recuperação."
+     ],
+     "pg": 7
+    },
+    {
+     "id": "c1-17",
+     "e": "Durante o trabalho de parto, a cabeça do bebê estira o colo do útero. O estiramento provoca contrações mais fortes, que empurram o bebê e estiram ainda mais o colo.",
+     "p": "O controle descrito é um exemplo de:",
+     "o": [
+      "Feedback negativo, pois a resposta reduz o próprio estímulo",
+      "Controle antecipatório, pois a contração vem antes do estímulo",
+      "Feedback positivo, pois a resposta aumenta o próprio estímulo",
+      "Controle adaptativo, pois o útero corrige a contração seguinte"
+     ],
+     "c": 2,
+     "ex": "Estímulo gera resposta, e a resposta gera mais estímulo: essa é a assinatura do feedback positivo. Ele é útil aqui porque tem um ponto final, o nascimento.",
+     "alt": [
+      "A contração aumenta o estiramento em vez de reduzi-lo; só o nascimento encerra o ciclo.",
+      "A contração vem depois do estiramento, como resposta a ele.",
+      null,
+      "O adaptativo usa o resultado para corrigir erros de movimento; aqui há amplificação."
+     ],
+     "pg": 7
+    },
+    {
+     "id": "c1-18",
+     "tipo": "itens",
+     "p": "Sobre os tipos de feedback, marque V ou F em cada afirmativa:",
+     "it": [
+      [
+       "A maioria dos sistemas de controle do corpo usa feedback negativo.",
+       true,
+       "É a regra, e é o que dá estabilidade ao corpo."
+      ],
+      [
+       "No feedback negativo, a variável sempre diminui.",
+       false,
+       "Negativo quer dizer oposto à mudança: se a variável caiu, a resposta a faz subir."
+      ],
+      [
+       "A abertura dos canais de Na⁺ no potencial de ação é feedback positivo.",
+       true,
+       "O Na⁺ que entra muda o potencial e abre mais canais, que deixam entrar mais Na⁺."
+      ],
+      [
+       "O feedback positivo útil costuma fazer parte de um feedback negativo maior.",
+       true,
+       "A coagulação, por exemplo, é positiva, mas serve para manter o volume de sangue."
+      ],
+      [
+       "O feedback positivo leva a variável de volta ao ponto de referência.",
+       false,
+       "Ele afasta a variável do ponto de referência, e por isso tende à instabilidade."
+      ]
+     ],
+     "pg": 7
+    },
+    {
+     "id": "c1-19",
+     "e": "Um rapaz prende a respiração pelo maior tempo que consegue.",
+     "p": "Ao soltar o ar, o rapaz respira rápido e fundo por alguns instantes. Isso acontece porque:",
+     "o": [
+      "O CO₂ acumulado excitou o centro respiratório, e a ventilação o faz cair",
+      "O CO₂ acumulado inibiu o centro respiratório, e a ventilação o faz subir",
+      "O CO₂ baixo excitou o centro respiratório, e a ventilação o faz subir",
+      "O CO₂ acumulado iniciou um ciclo positivo, que aumenta o CO₂ do sangue"
+     ],
+     "c": 0,
+     "ex": "CO₂ acima do normal excita o centro respiratório, a ventilação aumenta, mais CO₂ sai, e o nível volta ao normal. Quando a causa some, a resposta também diminui.",
+     "alt": [
+      null,
+      "O CO₂ alto excita o centro respiratório. Se inibisse, ele respiraria menos.",
+      "Sem respirar, o CO₂ sobe. E ventilar mais elimina CO₂, não o aumenta.",
+      "A resposta reduz o CO₂, contrária à mudança inicial: é feedback negativo."
+     ],
+     "pg": 6
+    },
+    {
+     "id": "c1-20",
+     "e": "Uma pianista treina uma passagem muito rápida.\nMomento 1: os dedos se movem antes que haja tempo de o encéfalo receber a informação de cada nota.\nMomento 2: ao perceber que errou, ela ajusta o movimento na repetição seguinte.",
+     "p": "Os momentos 1 e 2 correspondem, respectivamente, a:",
+     "o": [
+      "Controle adaptativo e controle antecipatório",
+      "Controle antecipatório e controle adaptativo",
+      "Feedback positivo e controle antecipatório",
+      "Controle adaptativo e feedback positivo"
+     ],
+     "c": 1,
+     "ex": "Movimento rápido não dá tempo de esperar o sinal ir à periferia e voltar, então o encéfalo manda o comando antes (antecipatório). O resultado serve para ajustar a próxima tentativa (adaptativo, um feedback negativo atrasado).",
+     "alt": [
+      "Está invertido: o comando prévio é o antecipatório, e a correção para a próxima vez é o adaptativo.",
+      null,
+      "No momento 1 não há amplificação, e sim comando enviado antes do resultado.",
+      "No momento 2, o erro é corrigido; no feedback positivo, ele seria ampliado."
+     ],
+     "pg": 8
+    },
+    {
+     "id": "c1-21",
+     "tipo": "vf",
+     "p": "O termo \"feedback negativo\" indica que a resposta é prejudicial ao organismo.",
+     "c": 1,
+     "ex": "\"Negativo\" se refere ao sinal: a resposta é oposta à mudança inicial. É esse tipo de controle que mantém o corpo estável.",
+     "alt": [
+      "Não é julgamento de bom ou ruim. É o feedback negativo que protege pressão, CO₂, temperatura e muitas outras variáveis.",
+      null
+     ],
+     "pg": 7
+    },
+    {
+     "id": "c1-22",
+     "p": "No controle da pressão pelos barorreceptores, qual associação está correta?",
+     "o": [
+      "Sensor: o bulbo, que detecta diretamente o estiramento da artéria",
+      "Efetor: o barorreceptor, que contrai os vasos quando a pressão cai",
+      "Variável controlada: a atividade simpática, mantida sempre constante",
+      "Sinal de erro: diferença entre a pressão medida e o ponto de referência"
+     ],
+     "c": 3,
+     "ex": "As peças: variável controlada (pressão), sensor (barorreceptor), ponto de referência e comparação (bulbo), sinal de erro (a diferença) e efetores (coração e vasos).",
+     "alt": [
+      "O sensor é o barorreceptor, nas carótidas e no arco aórtico. O bulbo recebe e compara.",
+      "O barorreceptor só informa. Os efetores são o coração e os vasos, comandados pelo simpático.",
+      "A variável controlada é a pressão arterial. O simpático muda justamente para mantê-la.",
+      null
+     ],
+     "pg": 6
+    },
+    {
+     "id": "c1-23",
+     "e": "Um homem de 60 anos tem dor forte no peito. O cateterismo mostra um coágulo formado sobre uma placa aterosclerótica, fechando uma artéria coronária.",
+     "p": "Do ponto de vista dos sistemas de controle, esse infarto ilustra:",
+     "o": [
+      "Um feedback negativo que é útil no sangramento, mas parou de funcionar",
+      "Um controle antecipatório que previu um sangramento na coronária",
+      "Um feedback positivo que é útil no sangramento, mas agiu fora de controle",
+      "Um feedback positivo que é sempre nocivo e não tem função normal"
+     ],
+     "c": 2,
+     "ex": "Na coagulação, fatores ativados ativam outros fatores até fechar o vaso. Quando isso ocorre sobre uma placa aterosclerótica, forma-se um coágulo indesejado, que é o início da maioria dos infartos agudos do miocárdio.",
+     "alt": [
+      "A cascata em que um fator ativa outros é amplificação, ou seja, feedback positivo.",
+      "Antecipatório é o comando motor enviado pelo encéfalo; não se aplica à coagulação.",
+      null,
+      "Tem função: fechar o vaso lesado e, assim, manter o volume de sangue."
+     ],
+     "pg": 7
+    }
+   ]
+  },
+  {
+   "nome": "Membrana celular",
+   "qs": [
+    {
+     "id": "c1-24",
+     "p": "Por que o álcool entra rápido nas células nervosas, enquanto a glicose precisa de uma proteína transportadora?",
+     "o": [
+      "O álcool passa por canais de sódio, e a glicose não cabe nesses canais",
+      "O álcool entra por transporte ativo, e a glicose entra só por difusão",
+      "O álcool é hidrossolúvel, e a glicose se dissolve na bicamada lipídica",
+      "O álcool se dissolve na bicamada lipídica, e a glicose é hidrossolúvel"
+     ],
+     "c": 3,
+     "ex": "O meio da bicamada é hidrofóbico. O₂, CO₂ e álcool passam com facilidade; íons, glicose e ureia são barrados e dependem de proteínas.",
+     "alt": [
+      "O álcool não precisa de canal: atravessa a própria bicamada.",
+      "O álcool atravessa por difusão, sem gasto direto de ATP.",
+      "Está invertido: se a glicose se dissolvesse na bicamada, não precisaria de proteína.",
+      null
+     ],
+     "pg": 11
+    },
+    {
+     "id": "c1-25",
+     "e": "Em um experimento, pesquisadores montam vesículas artificiais feitas só de bicamada de fosfolipídios, sem nenhuma proteína, e as colocam em uma solução com várias substâncias.",
+     "p": "Qual dessas substâncias entraria com facilidade nessas vesículas?",
+     "o": [
+      "Glicose",
+      "Potássio",
+      "Oxigênio",
+      "Ureia"
+     ],
+     "c": 2,
+     "ex": "Sem proteínas, só resta o caminho da bicamada, aberto às substâncias lipossolúveis, como O₂ e CO₂. O experimento mostra que o transporte seletivo depende das proteínas.",
+     "alt": [
+      "É hidrossolúvel: sem proteína carreadora, quase não atravessa.",
+      "É um íon: precisa de canal ou de carreador, e a vesícula não tem proteínas.",
+      null,
+      "É hidrossolúvel, e o centro hidrofóbico da bicamada a barra."
+     ],
+     "pg": 11
+    },
+    {
+     "id": "c1-26",
+     "p": "Em massa, o principal componente da membrana celular é:",
+     "o": [
+      "Proteína, com cerca de 55%",
+      "Fosfolipídio, com cerca de 55%",
+      "Colesterol, com cerca de 25%",
+      "Carboidrato, com cerca de 13%"
+     ],
+     "c": 0,
+     "ex": "Proteínas 55%, fosfolipídios 25%, colesterol 13%, outros lipídios 4%, carboidratos 3%. A bicamada dá a estrutura; as proteínas dão a maior parte da massa e das funções.",
+     "alt": [
+      null,
+      "É a pegadinha: a estrutura é a bicamada lipídica, mas os fosfolipídios são cerca de 25% da massa.",
+      "O colesterol é cerca de 13% da massa.",
+      "Os carboidratos são só cerca de 3%, voltados para fora da célula."
+     ],
+     "pg": 10
+    },
+    {
+     "id": "c1-27",
+     "tipo": "itens",
+     "p": "Sobre as proteínas da membrana, marque V ou F em cada afirmativa:",
+     "it": [
+      [
+       "As proteínas integrais atravessam toda a espessura da membrana.",
+       true,
+       "Por isso podem formar canais, carreadores e receptores que ligam o lado de fora ao de dentro."
+      ],
+      [
+       "As proteínas periféricas são as que formam os canais iônicos.",
+       false,
+       "Canal precisa atravessar a membrana, então é proteína integral. A periférica fica em uma só face."
+      ],
+      [
+       "Algumas carreadoras transportam substâncias contra o gradiente.",
+       true,
+       "É o transporte ativo."
+      ],
+      [
+       "Os canais deixam passar qualquer íon, sem distinção.",
+       false,
+       "Os canais são seletivos."
+      ],
+      [
+       "As proteínas periféricas atuam quase só como enzimas ou controladoras do transporte pelos poros.",
+       true,
+       "Muitas ficam ligadas às proteínas integrais."
+      ]
+     ],
+     "pg": 11
+    },
+    {
+     "id": "c1-28",
+     "p": "Um hormônio peptídico, hidrossolúvel, chega a uma célula-alvo. Como ele costuma levar a sua mensagem para dentro dela?",
+     "o": [
+      "Dissolve-se na bicamada e se liga a receptores dentro do núcleo",
+      "Liga-se a uma proteína integral, que muda de forma e ativa sinais internos",
+      "Atravessa um canal iônico aberto e ativa enzimas no citosol",
+      "Liga-se ao colesterol, que transmite a mensagem para o citosol"
+     ],
+     "c": 1,
+     "ex": "O receptor é uma proteína integral: o hormônio se liga do lado de fora, a proteína muda de forma, e a parte interna, ou um segundo mensageiro, leva a informação adiante. O hormônio não precisa entrar.",
+     "alt": [
+      "Isso exigiria ser lipossolúvel. O peptídeo é barrado pela bicamada.",
+      null,
+      "Canais iônicos são seletivos para íons; um peptídeo não passa por eles.",
+      "O colesterol regula fluidez e permeabilidade; ele não é receptor."
+     ],
+     "pg": 11
+    },
+    {
+     "id": "c1-29",
+     "p": "Analise as asserções:\nI. Os fosfolipídios da membrana se organizam em uma bicamada.\nPORQUE\nII. As proteínas são o maior componente da membrana em massa.",
+     "o": [
+      "As duas asserções são verdadeiras, e a segunda justifica a primeira.",
+      "As duas asserções são verdadeiras, mas a segunda não justifica a primeira.",
+      "A primeira asserção é verdadeira, e a segunda é falsa.",
+      "A primeira asserção é falsa, e a segunda é verdadeira."
+     ],
+     "c": 1,
+     "ex": "As duas são verdadeiras, sem relação de causa. A bicamada se forma porque os fosfolipídios têm cabeça hidrofílica e caudas hidrofóbicas: as caudas fogem da água e se juntam no meio.",
+     "alt": [
+      "As duas são verdadeiras, mas a bicamada não se forma por causa das proteínas: ela vem do caráter anfipático dos fosfolipídios.",
+      null,
+      "A segunda é verdadeira: as proteínas são cerca de 55% da massa.",
+      "A primeira é verdadeira: a bicamada é a base de todas as membranas da célula."
+     ],
+     "pg": 10
+    },
+    {
+     "id": "c1-30",
+     "p": "O colesterol da membrana tem como papel principal:",
+     "o": [
+      "Formar os poros por onde passam a água e os íons",
+      "Servir de receptor para os hormônios peptídicos",
+      "Regular a fluidez e a permeabilidade da membrana",
+      "Fornecer energia para o transporte contra o gradiente"
+     ],
+     "c": 2,
+     "ex": "O colesterol fica dissolvido na bicamada e determina grande parte da fluidez da membrana, além do quanto ela deixa passar substâncias hidrossolúveis.",
+     "alt": [
+      "Os poros são formados por proteínas integrais.",
+      "Receptores são proteínas; parte do reconhecimento cabe aos carboidratos do glicocálice.",
+      null,
+      "A energia do transporte ativo vem do ATP, não do colesterol."
+     ],
+     "pg": 11
+    },
+    {
+     "id": "c1-31",
+     "tipo": "vf",
+     "p": "A bicamada lipídica com proteínas forma só a membrana que envolve a célula; as organelas têm outro tipo de parede.",
+     "c": 1,
+     "ex": "A mesma estrutura forma as membranas do núcleo, do retículo, das mitocôndrias, dos lisossomos e do Golgi. Isso permite que vesículas de uma se fundam com a outra.",
+     "alt": [
+      "Se fosse assim, uma vesícula do Golgi não poderia se fundir com a membrana celular na exocitose.",
+      null
+     ],
+     "pg": 11
+    }
+   ]
+  },
+  {
+   "nome": "Glicocálice",
+   "qs": [
+    {
+     "id": "c1-32",
+     "e": "Por erro de identificação, um paciente do grupo O recebe sangue do grupo A. Em minutos, tem febre, dor lombar e urina escura: seus anticorpos reagiram contra as hemácias transfundidas.",
+     "p": "Os antígenos que os anticorpos do receptor reconheceram fazem parte:",
+     "o": [
+      "Dos carboidratos da superfície da hemácia, no glicocálice",
+      "Dos fosfolipídios do interior da bicamada da hemácia",
+      "Das proteínas periféricas da face interna da membrana",
+      "Da hemoglobina dissolvida no citosol da hemácia"
+     ],
+     "c": 0,
+     "ex": "Os antígenos ABO são carboidratos da superfície das hemácias, um exemplo da função imunológica do glicocálice. Os carboidratos ficam sempre voltados para fora, por isso são reconhecidos.",
+     "alt": [
+      null,
+      "As caudas ficam escondidas no meio da membrana, sem contato com anticorpos do plasma.",
+      "Na face interna, estariam fora do alcance dos anticorpos do plasma.",
+      "A hemoglobina está dentro da célula; ela só escapa depois que a hemácia se rompe."
+     ],
+     "pg": 12
+    },
+    {
+     "id": "c1-33",
+     "tipo": "itens",
+     "p": "Sobre o glicocálice, marque V ou F em cada afirmativa:",
+     "it": [
+      [
+       "Fica voltado para o lado de fora da célula.",
+       true,
+       "As partes \"glico\" ficam sempre voltadas para o LEC."
+      ],
+      [
+       "Dá à superfície da célula carga predominantemente positiva.",
+       false,
+       "Muitos carboidratos são negativos, e a carga da superfície é negativa."
+      ],
+      [
+       "Ajuda a unir uma célula à outra.",
+       true,
+       "O glicocálice de uma célula se liga ao da vizinha."
+      ],
+      [
+       "Pode funcionar como receptor de hormônios, como a insulina.",
+       true,
+       "A ligação ativa proteínas internas e uma cascata de enzimas."
+      ],
+      [
+       "Seus carboidratos ficam soltos, sem ligação com proteínas ou lipídios.",
+       false,
+       "Quase sempre estão ligados: são glicoproteínas, glicolipídios e proteoglicanos."
+      ]
+     ],
+     "pg": 12
+    },
+    {
+     "id": "c1-34",
+     "p": "Se uma enzima removesse os carboidratos da superfície de uma célula em cultura, seria esperado que ela:",
+     "o": [
+      "Perdesse a bicamada lipídica e se desfizesse no meio de cultura",
+      "Ganhasse carga negativa e repelisse mais as células vizinhas",
+      "Deixasse passar íons livremente pelo centro da membrana",
+      "Perdesse carga negativa e aderisse pior às células vizinhas"
+     ],
+     "c": 3,
+     "ex": "Raciocine pela função: o glicocálice dá carga negativa, adesão, receptores e reconhecimento imune. Sem ele, essas quatro funções ficam prejudicadas, e a barreira lipídica permanece.",
+     "alt": [
+      "A bicamada é feita de lipídios e continuaria lá; os carboidratos são só cerca de 3% da membrana.",
+      "São os carboidratos que dão a carga negativa: sem eles, ela diminui.",
+      "A barreira aos íons é o centro hidrofóbico da bicamada, que não foi alterado.",
+      null
+     ],
+     "pg": 12
+    },
+    {
+     "id": "c1-35",
+     "p": "Associe a molécula à sua descrição:\n1. Glicoproteína\n2. Glicolipídio\n3. Proteoglicano\n\n(a) Carboidratos ligados a um pequeno eixo de proteína, presos frouxamente à superfície\n(b) Forma da maioria das proteínas integrais\n(c) Cerca de um décimo dos lipídios da membrana",
+     "o": [
+      "1-b, 2-c, 3-a",
+      "1-a, 2-c, 3-b",
+      "1-b, 2-a, 3-c",
+      "1-c, 2-b, 3-a"
+     ],
+     "c": 0,
+     "ex": "O nome ajuda: glicoproteína é proteína com carboidrato, e glicolipídio é lipídio com carboidrato. No proteoglicano, a maior parte é carboidrato, preso a um pequeno eixo de proteína.",
+     "alt": [
+      null,
+      "Trocou 1 com 3: o eixo de proteína com carboidratos é o proteoglicano.",
+      "Trocou 2 com 3: glicolipídio é lipídio com carboidrato, cerca de 1/10 dos lipídios.",
+      "Trocou 1 com 2: a maioria das proteínas integrais é glicoproteína."
+     ],
+     "pg": 12
+    }
+   ]
+  },
+  {
+   "nome": "Organelas citoplasmáticas e núcleo",
+   "qs": [
+    {
+     "id": "c1-36",
+     "p": "A ordem correta do caminho de uma enzima digestiva, da síntese até a saída da célula acinar do pâncreas, é:",
+     "o": [
+      "Golgi, vesícula de transporte, RE rugoso, vesícula secretora, exocitose",
+      "RE liso, vesícula secretora, Golgi, vesícula de transporte, exocitose",
+      "RE rugoso, lisossomo, Golgi, vesícula de transporte, exocitose",
+      "RE rugoso, vesícula de transporte, Golgi, vesícula secretora, exocitose"
+     ],
+     "c": 3,
+     "ex": "É uma linha de produção: o ribossomo do RE rugoso fabrica, a vesícula leva, o Golgi processa e empacota, a vesícula secretora guarda, e a exocitose libera quando entra Ca²⁺.",
+     "alt": [
+      "O Golgi recebe e processa o que o RE fez; a síntese vem antes, nos ribossomos.",
+      "O RE liso não tem ribossomos e não faz proteínas. A vesícula secretora sai do Golgi, no fim.",
+      "O lisossomo digere; não é etapa do caminho de secreção.",
+      null
+     ],
+     "pg": 13
+    },
+    {
+     "id": "c1-37",
+     "e": "Em um experimento, células secretoras recebem aminoácidos radioativos por um curto período. Depois, os pesquisadores acompanham onde estão as proteínas marcadas.",
+     "p": "Cerca de 20 minutos após a marcação, a maior concentração de proteínas radioativas deve estar no:",
+     "o": [
+      "RE rugoso",
+      "Complexo de Golgi",
+      "Líquido fora da célula",
+      "Nucléolo"
+     ],
+     "c": 1,
+     "ex": "O tempo segue a linha de produção: RE rugoso em 3 a 5 minutos, Golgi em cerca de 20 minutos, secreção em 1 a 2 horas.",
+     "alt": [
+      "Ali elas aparecem bem antes, em 3 a 5 minutos.",
+      null,
+      "A secreção leva de 1 a 2 horas.",
+      "O nucléolo acumula RNA e proteínas dos ribossomos; não faz parte do caminho de secreção."
+     ],
+     "pg": 13
+    },
+    {
+     "id": "c1-38",
+     "e": "Um paciente usa fenobarbital há meses, e a mesma dose passou a fazer menos efeito. Estudos com esse fármaco mostram que o uso contínuo aumenta, nos hepatócitos, a organela que inativa medicamentos.",
+     "p": "Qual organela aumentou nos hepatócitos e explica a perda de efeito do remédio?",
+     "o": [
+      "Retículo endoplasmático rugoso",
+      "Complexo de Golgi",
+      "Retículo endoplasmático liso",
+      "Mitocôndria"
+     ],
+     "c": 2,
+     "ex": "O RE liso tem enzimas que inativam fármacos por oxidação, hidrólise e conjugação. Além da apostila: o fenobarbital é o exemplo clássico de indutor dessas enzimas; com mais RE liso, o fígado o elimina mais rápido, e o efeito diminui.",
+     "alt": [
+      "O rugoso faz proteínas; a destoxificação de fármacos é do RE liso.",
+      "O Golgi processa e empacota secreções; não é o local principal da destoxificação de fármacos.",
+      null,
+      "Ela fornece ATP, mas as enzimas que inativam o fármaco estão sobretudo no RE liso."
+     ],
+     "pg": 13
+    },
+    {
+     "id": "c1-39",
+     "p": "As células do córtex da adrenal produzem hormônios esteroides, que são lipídios. Ao microscópio eletrônico, espera-se que elas tenham em abundância:",
+     "o": [
+      "RE rugoso",
+      "Lisossomos",
+      "RE liso",
+      "Peroxissomos"
+     ],
+     "c": 2,
+     "ex": "A forma acompanha a função: quem fabrica lipídio tem muito RE liso; quem exporta proteína tem muito RE rugoso e Golgi desenvolvido.",
+     "alt": [
+      "Seria o esperado em uma célula que exporta proteínas, como a acinar do pâncreas.",
+      "Eles digerem material; não sintetizam hormônios.",
+      null,
+      "Eles oxidam substâncias tóxicas e ácidos graxos longos; a síntese de lipídios é do RE liso."
+     ],
+     "pg": 13
+    },
+    {
+     "id": "c1-40",
+     "p": "Sobre o metabolismo do álcool no fígado, é correto afirmar que os peroxissomos:",
+     "o": [
+      "Digerem cerca de metade do álcool com as hidrolases vindas do Golgi",
+      "Convertem quase todo o álcool em glicogênio, com enzimas do RE liso",
+      "Produzem H₂O₂ como resíduo, que a célula não consegue aproveitar",
+      "Convertem cerca de metade do álcool em acetaldeído, com oxidases e H₂O₂"
+     ],
+     "c": 3,
+     "ex": "O peroxissomo forma peróxido de hidrogênio com suas oxidases e o usa, junto com a catalase, para oxidar substâncias tóxicas.",
+     "alt": [
+      "Hidrolases vindas do Golgi são do lisossomo. O peroxissomo usa oxidases e catalase.",
+      "O álcool é oxidado a acetaldeído, e não guardado como glicogênio.",
+      "A célula aproveita, sim: o H₂O₂ é usado para oxidar substâncias tóxicas, como o álcool.",
+      null
+     ],
+     "pg": 14
+    },
+    {
+     "id": "c1-41",
+     "e": "Um recém-nascido com hipotonia grave e convulsões recebe o diagnóstico de síndrome de Zellweger. O exame de sangue mostra acúmulo de ácidos graxos de cadeia muito longa.",
+     "p": "A organela que não funciona nessa doença é:",
+     "o": [
+      "O lisossomo",
+      "O peroxissomo",
+      "O RE rugoso",
+      "O complexo de Golgi"
+     ],
+     "c": 1,
+     "ex": "Os peroxissomos catabolizam ácidos graxos de cadeia longa. Além da apostila: na síndrome de Zellweger, a formação dos peroxissomos falha, e os ácidos graxos de cadeia muito longa se acumulam.",
+     "alt": [
+      "As doenças lisossômicas acumulam substratos das hidrolases; a quebra de ácidos graxos muito longos é do peroxissomo.",
+      null,
+      "Ele sintetiza proteínas; não quebra ácidos graxos.",
+      "Ele processa e empacota; não oxida ácidos graxos."
+     ],
+     "pg": 14
+    },
+    {
+     "id": "c1-42",
+     "tipo": "itens",
+     "p": "Lisossomo ou peroxissomo? Marque V ou F em cada afirmativa:",
+     "it": [
+      [
+       "O lisossomo se forma a partir do complexo de Golgi.",
+       true,
+       "Ele brota do Golgi, já com suas hidrolases."
+      ],
+      [
+       "O peroxissomo contém principalmente hidrolases.",
+       false,
+       "Hidrolases são do lisossomo. O peroxissomo tem oxidases e catalase."
+      ],
+      [
+       "O peroxissomo se forma por autorreplicação ou brotamento do RE liso.",
+       true,
+       "Essa origem é uma das duas diferenças principais em relação ao lisossomo."
+      ],
+      [
+       "Se a membrana do lisossomo se rompe, as enzimas podem digerir a própria célula.",
+       true,
+       "É a membrana que mantém essas enzimas isoladas."
+      ],
+      [
+       "O lisossomo digere só material que veio de fora da célula.",
+       false,
+       "Também digere estruturas danificadas da própria célula."
+      ]
+     ],
+     "pg": 14
+    },
+    {
+     "id": "c1-43",
+     "e": "Uma vítima de incêndio em local fechado inala fumaça com cianeto, que impede as mitocôndrias de usar o oxigênio. Ela perde a consciência em pouco tempo, mesmo com oxigênio no sangue.",
+     "p": "Por que a falta de uso do oxigênio pelas mitocôndrias é tão grave para a célula?",
+     "o": [
+      "Porque cerca de 95% do ATP vem delas, e a glicólise gera menos de 5%",
+      "Porque cerca de 95% do ATP vem da glicólise, que só funciona com O₂",
+      "Porque sem O₂ o DNA do núcleo para de comandar a síntese de enzimas",
+      "Porque sem O₂ o ácido pirúvico deixa de ser formado no citoplasma"
+     ],
+     "c": 0,
+     "ex": "O hidrogênio retirado dos nutrientes acaba se combinando com O₂, e a energia liberada nesse processo permite à ATP sintetase fazer ATP. Além da apostila: o cianeto bloqueia a cadeia respiratória, e coração e encéfalo sofrem primeiro por gastarem muita energia.",
+     "alt": [
+      null,
+      "A glicólise ocorre no citoplasma, não usa O₂ e gera menos de 5% do ATP.",
+      "O efeito imediato é a falta de energia, não a perda do comando genético.",
+      "O piruvato ainda se forma; o que para é o aproveitamento dele na mitocôndria."
+     ],
+     "pg": 14
+    },
+    {
+     "id": "c1-44",
+     "e": "Uma biópsia de metástase não deixa claro de onde veio o tumor. A imuno-histoquímica é positiva para queratina e negativa para desmina e neurofilamento.",
+     "p": "Esse resultado sugere que o tumor teve origem em:",
+     "o": [
+      "Músculo",
+      "Neurônio",
+      "Hemácia",
+      "Epitélio"
+     ],
+     "c": 3,
+     "ex": "Os filamentos intermediários mudam conforme o tipo de célula: queratina no epitélio, desmina no músculo, neurofilamento no neurônio. Além da apostila: os patologistas usam isso para descobrir a origem de tumores.",
+     "alt": [
+      "No músculo, o filamento intermediário típico é a desmina.",
+      "No neurônio, são os neurofilamentos.",
+      "A hemácia não tem queratina; esse filamento é típico das células epiteliais.",
+      null
+     ],
+     "pg": 15
+    },
+    {
+     "id": "c1-45",
+     "p": "A vincristina, usada contra alguns cânceres, impede a montagem dos microtúbulos. A consequência mais direta é:",
+     "o": [
+      "Falha da máquina contrátil formada por actina e miosina",
+      "Falha da bicamada, com entrada livre de íons na célula",
+      "Falha do fuso mitótico, com parada da divisão celular",
+      "Falha dos ribossomos, com parada da síntese de proteínas"
+     ],
+     "c": 2,
+     "ex": "Os microtúbulos, feitos de tubulina, formam o fuso mitótico, os cílios e os centríolos, e servem de trilho para as vesículas. Sem fuso, os cromossomos não se separam. A ação da vincristina vai além da apostila.",
+     "alt": [
+      "Essa máquina é feita de microfilamentos, e não de microtúbulos.",
+      "A bicamada é feita de lipídios e não depende da tubulina.",
+      null,
+      "Ribossomos são feitos de RNA e proteína, sem microtúbulos."
+     ],
+     "pg": 15
+    },
+    {
+     "id": "c1-46",
+     "p": "Uma célula que passa a sintetizar muita proteína tende a apresentar:",
+     "o": [
+      "Nucléolo maior, por formar mais componentes de ribossomos",
+      "Nucléolo menor, por enviar todo o seu DNA ao citoplasma",
+      "Membrana do nucléolo mais espessa, para reter mais ribossomos",
+      "Cromatina toda condensada, para ler os genes mais rapidamente"
+     ],
+     "c": 0,
+     "ex": "Mais proteína pede mais ribossomos. O nucléolo é um acúmulo de RNA e proteínas ribossômicas; ele cresce, e o RNA ribossômico sai pelos poros para formar ribossomos maduros no citoplasma.",
+     "alt": [
+      null,
+      "O DNA não sai do núcleo. O que sai é RNA, e o nucléolo cresce.",
+      "O nucléolo não tem membrana.",
+      "Condensada em cromossomos ela fica na mitose; os genes são lidos com a cromatina dispersa."
+     ],
+     "pg": 15
+    },
+    {
+     "id": "c1-47",
+     "tipo": "vf",
+     "p": "As mitocôndrias têm DNA próprio e podem se multiplicar quando a célula precisa de mais energia.",
+     "c": 0,
+     "ex": "São autorreplicativas. Por isso o músculo treinado tem mais mitocôndrias, e o cardiomiócito tem muito mais que o adipócito.",
+     "alt": [
+      null,
+      "A afirmativa está correta: o DNA próprio e a autorreplicação permitem aumentar o número conforme a demanda."
+     ],
+     "pg": 14
+    },
+    {
+     "id": "c1-48",
+     "p": "Uma célula do túbulo renal pode gastar até 80% do seu ATP em:",
+     "o": [
+      "Síntese de proteínas e de outros compostos",
+      "Transporte de substâncias pela membrana",
+      "Trabalho mecânico de contração",
+      "Movimento ameboide pelo tecido"
+     ],
+     "c": 1,
+     "ex": "O ATP tem três grandes usos: transporte pela membrana, síntese e trabalho mecânico. A célula tubular reabsorve muito sódio e outras substâncias, então quase todo o gasto dela é com transporte.",
+     "alt": [
+      "A síntese domina nas células em crescimento, onde chega a 75% do ATP.",
+      null,
+      "Esse uso é típico das células musculares.",
+      "É próprio de células como os leucócitos; a célula tubular fica fixa."
+     ],
+     "pg": 14
+    }
+   ]
+  },
+  {
+   "nome": "Endocitose e o destino do material ingerido",
+   "qs": [
+    {
+     "id": "c1-49",
+     "p": "Coloque na ordem o que acontece com uma bactéria que entra por um corte na pele:\nI. O lisossomo se funde à vesícula e libera hidrolases.\nII. Anticorpos se prendem à bactéria e se ligam ao receptor do macrófago.\nIII. O corpo residual é eliminado por exocitose.\nIV. A membrana envolve a bactéria em \"zíper\", e a vesícula se fecha.",
+     "o": [
+      "II, IV, I, III",
+      "IV, II, I, III",
+      "II, I, IV, III",
+      "II, IV, III, I"
+     ],
+     "c": 0,
+     "ex": "Opsonização, fechamento em zíper, vesícula digestiva, corpo residual e exocitose. Cada etapa prepara a seguinte.",
+     "alt": [
+      null,
+      "A ligação ao receptor vem antes: é ela que inicia o fechamento em zíper.",
+      "O lisossomo se funde a uma vesícula já formada.",
+      "O corpo residual é o que sobra da digestão, então vem depois do lisossomo."
+     ],
+     "pg": 17
+    },
+    {
+     "id": "c1-50",
+     "e": "Uma jovem de 19 anos tem colesterol LDL muito alto e história de infarto precoce na família. O teste genético mostra receptores de LDL defeituosos (hipercolesterolemia familiar).",
+     "p": "O defeito dessa doença compromete qual processo?",
+     "o": [
+      "Fagocitose de partículas grandes, com a ajuda de anticorpos",
+      "Difusão simples da LDL pela bicamada lipídica da membrana",
+      "Endocitose mediada por receptor, em invaginações recobertas de clatrina",
+      "Exocitose da LDL, que normalmente sai do fígado para o sangue"
+     ],
+     "c": 2,
+     "ex": "As macromoléculas se ligam a receptores concentrados em invaginações recobertas por clatrina e entram em vesículas. Além da apostila: na hipercolesterolemia familiar, o receptor de LDL falta ou funciona mal, e o colesterol sobe desde cedo.",
+     "alt": [
+      "A LDL é minúscula perto de uma bactéria e não precisa de anticorpo para entrar.",
+      "Uma partícula desse tamanho não atravessa a bicamada; ela entra em vesículas.",
+      null,
+      "O problema é a entrada: a LDL que não entra na célula se acumula no sangue."
+     ],
+     "pg": 17
+    },
+    {
+     "id": "c1-51",
+     "tipo": "itens",
+     "p": "Pinocitose e fagocitose: marque V ou F em cada afirmativa:",
+     "it": [
+      [
+       "A pinocitose ocorre na maioria das células, de forma contínua.",
+       true,
+       "Nos macrófagos ela é muito rápida: cerca de 3% da membrana vira vesícula por minuto."
+      ],
+      [
+       "A fagocitose é feita por todas as células do corpo.",
+       false,
+       "Só por algumas, principalmente macrófagos teciduais e alguns leucócitos."
+      ],
+      [
+       "A pinocitose depende de ATP e de Ca²⁺ no líquido extracelular.",
+       true,
+       "O ATP dá energia; o Ca²⁺ provavelmente atua nas proteínas contráteis que destacam a vesícula."
+      ],
+      [
+       "A maioria das proteínas entra na célula por pinocitose.",
+       true,
+       "É o único meio de entrada para a maioria das macromoléculas."
+      ],
+      [
+       "Opsonização é a digestão da bactéria dentro do lisossomo.",
+       false,
+       "Opsonização é a marcação da bactéria, por exemplo com anticorpos, que facilita a ligação ao fagócito."
+      ]
+     ],
+     "pg": 17
+    },
+    {
+     "id": "c1-52",
+     "e": "Em células mantidas com poucos nutrientes, observa-se que mitocôndrias velhas são envolvidas por uma membrana dupla e levadas aos lisossomos. As células continuam vivas.",
+     "p": "Esse processo é chamado de:",
+     "o": [
+      "Autólise, pois os lisossomos se rompem e digerem a célula",
+      "Autofagia, pois a célula recicla partes suas e continua viva",
+      "Fagocitose, pois a célula engloba partículas vindas de fora",
+      "Exocitose, pois a célula elimina as organelas inteiras no sangue"
+     ],
+     "c": 1,
+     "ex": "Na autofagia, o autofagossomo, de membrana dupla, envolve organelas velhas e se funde ao lisossomo; as moléculas voltam ao citosol. Ela ajuda a célula a sobreviver quando faltam nutrientes.",
+     "alt": [
+      "Na autólise há dano e ruptura dos lisossomos. Aqui a célula está viva, e o processo é controlado.",
+      null,
+      "O material digerido é da própria célula, não veio de fora.",
+      "As organelas são digeridas lá dentro, e os nutrientes são reaproveitados."
+     ],
+     "pg": 18
+    },
+    {
+     "id": "c1-53",
+     "p": "Nas semanas após o parto, o útero diminui e volta a um tamanho próximo do anterior à gravidez. Qual organela participa diretamente dessa regressão?",
+     "o": [
+      "Ribossomo",
+      "Complexo de Golgi",
+      "Nucléolo",
+      "Lisossomo"
+     ],
+     "c": 3,
+     "ex": "Os lisossomos participam da regressão dos tecidos: útero após a gravidez, músculo em inatividade prolongada e mama no fim da lactação.",
+     "alt": [
+      "Ele sintetiza proteínas; a regressão exige degradação.",
+      "Ele forma os lisossomos, mas quem digere o tecido são os lisossomos.",
+      "Ele se relaciona à formação de ribossomos, ligada ao crescimento.",
+      null
+     ],
+     "pg": 18
+    },
+    {
+     "id": "c1-54",
+     "e": "Um bebê que se desenvolvia bem começa, por volta dos 6 meses, a perder habilidades motoras. O diagnóstico é doença de Tay-Sachs: falta atividade da enzima hexosaminidase A, e um lipídio (gangliosídeo GM2) se acumula nos lisossomos dos neurônios.",
+     "p": "O que explica o acúmulo desse material dentro dos neurônios?",
+     "o": [
+      "Falta uma oxidase, e o peroxissomo não consegue formar H₂O₂",
+      "Falta clatrina, e o lipídio não consegue entrar nos neurônios",
+      "Sobra uma hidrolase, e o lisossomo digere os lipídios da membrana",
+      "Falta uma hidrolase, e o lisossomo não consegue digerir o lipídio"
+     ],
+     "c": 3,
+     "ex": "Cada hidrolase quebra um tipo de ligação. Se uma falta, o material que ela digeria se acumula no lisossomo. Além da apostila: a doença de Tay-Sachs é um exemplo de doença de depósito lisossômico.",
+     "alt": [
+      "Oxidases são do peroxissomo; a hexosaminidase é uma hidrolase do lisossomo.",
+      "Se o problema fosse de entrada, o lipídio não se acumularia lá dentro.",
+      "O exame mostra falta de atividade da enzima, não excesso.",
+      null
+     ],
+     "pg": 18
+    },
+    {
+     "id": "c1-55",
+     "p": "Os lisossomos têm recursos para matar bactérias. Todos os abaixo estão corretos, EXCETO:",
+     "o": [
+      "Catalase, que neutraliza o ácido e desliga as hidrolases",
+      "Lisozima, que dissolve a parede da bactéria",
+      "Lisoferrina, que sequestra o ferro necessário à bactéria",
+      "Meio ácido, que ativa as hidrolases e prejudica a bactéria"
+     ],
+     "c": 0,
+     "ex": "Esta é a exceção pedida. A catalase é enzima do peroxissomo e age sobre o H₂O₂. No lisossomo, o ácido precisa ser mantido, pois é ele que ativa as hidrolases.",
+     "alt": [
+      null,
+      "É um recurso verdadeiro do lisossomo.",
+      "É um recurso verdadeiro: sem ferro, a bactéria cresce mal.",
+      "É um recurso verdadeiro: o pH fica em torno de 5,0."
+     ],
+     "pg": 18
+    },
+    {
+     "id": "c1-56",
+     "p": "Uma célula secretora está cheia de vesículas prontas, mas um bloqueio experimental impede a entrada de Ca²⁺. O que se espera?",
+     "o": [
+      "Aumento da exocitose, pois o Ca²⁺ normalmente impede a fusão",
+      "Parada da síntese de proteínas no RE, pois ela só depende do Ca²⁺",
+      "Queda da exocitose, pois a fusão das vesículas é estimulada pelo Ca²⁺",
+      "Rompimento das vesículas, pois o Ca²⁺ mantém a membrana inteira"
+     ],
+     "c": 2,
+     "ex": "A entrada de Ca²⁺ é o gatilho mais comum da exocitose. Guarde esse princípio, porque ele volta na sinapse, na placa motora e na secreção de insulina.",
+     "alt": [
+      "É o contrário: na maioria dos casos, a entrada de Ca²⁺ estimula a fusão.",
+      "A síntese depende de ribossomos, RNA e ATP; o efeito direto aqui é na liberação.",
+      null,
+      "Nada indica ruptura: as vesículas ficam guardadas, à espera do sinal."
+     ],
+     "pg": 19
+    },
+    {
+     "id": "c1-57",
+     "p": "Neutrófilos saem do sangue e migram em direção a um foco de infecção, guiados por substâncias liberadas ali. Esse movimento dirigido é:",
+     "o": [
+      "Quimiotaxia negativa, com pseudópodes movidos por actina e miosina",
+      "Quimiotaxia positiva, com pseudópodes movidos por actina e miosina",
+      "Quimiotaxia positiva, com cílios movidos pelos microtúbulos",
+      "Difusão simples, com células levadas pelo movimento aleatório"
+     ],
+     "c": 1,
+     "ex": "No movimento ameboide, a membrana é formada na frente por exocitose e recolhida atrás por endocitose, enquanto a actina com miosina puxa a célula. A quimiotaxia dá a direção.",
+     "alt": [
+      "Na negativa, a célula se afasta da substância.",
+      null,
+      "O sentido está certo, mas leucócito anda por movimento ameboide, com pseudópodes, e não com cílios.",
+      "O movimento é ativo, gasta ATP e tem direção."
+     ],
+     "pg": 19
+    },
+    {
+     "id": "c1-58",
+     "tipo": "vf",
+     "p": "O corpo residual é o que sobra sem ser digerido na vesícula digestiva e sai da célula por exocitose.",
+     "c": 0,
+     "ex": "As moléculas pequenas (aminoácidos, glicose, fosfatos) vão para o citoplasma. O que não foi digerido fica no corpo residual e é expulso.",
+     "alt": [
+      null,
+      "A afirmativa está correta: é o fim do caminho que começa na endocitose."
+     ],
+     "pg": 18
+    },
+    {
+     "id": "c1-59",
+     "p": "Analise as asserções:\nI. A célula que faz muita endocitose precisa repor a sua membrana celular.\nPORQUE\nII. As hidrolases dos lisossomos digerem a membrana celular a cada endocitose.",
+     "o": [
+      "As duas asserções são verdadeiras, e a segunda justifica a primeira.",
+      "As duas asserções são verdadeiras, mas a segunda não justifica a primeira.",
+      "A primeira asserção é verdadeira, e a segunda é falsa.",
+      "A primeira asserção é falsa, e a segunda é verdadeira."
+     ],
+     "c": 2,
+     "ex": "A membrana precisa ser reposta porque cada vesícula leva um pedaço dela para dentro. Quem repõe são vesículas vindas do Golgi. As hidrolases ficam isoladas dentro do lisossomo e da vesícula digestiva.",
+     "alt": [
+      "A segunda é falsa: as hidrolases agem dentro da vesícula digestiva, isoladas por membrana.",
+      "A segunda não é verdadeira: a membrana é gasta ao formar a vesícula, e não digerida na superfície.",
+      null,
+      "A primeira é verdadeira: sem reposição, a área da membrana diminuiria."
+     ],
+     "pg": 18
+    }
+   ]
+  }
+ ]
+}

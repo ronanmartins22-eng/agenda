@@ -12,6 +12,11 @@ for (const f of arqs) {
   if (!cap) { erros.push(`${f}: fora do indice.json`); continue; }
   for (const q of d.secoes.flatMap(s => s.qs)) {
     const e = m => erros.push(`${f} ${q.id}: ${m}`), vf = q.tipo === 'vf', n = vf ? 2 : q.o?.length; total++;
+    if (q.tipo === 'itens') {
+      if (!new RegExp(`^c${d.n}-\\d+$`).test(q.id) || ids.has(q.id)) e('id inválido ou repetido'); ids.add(q.id);
+      if (!q.p || !(q.it?.length >= 3) || q.it.some(x => x.length !== 3 || typeof x[1] !== 'boolean' || !x[0] || !x[2])) e('itens incompletos');
+      continue;
+    }
     if (!new RegExp(`^c${d.n}-\\d+$`).test(q.id)) e('id inválido');
     if (ids.has(q.id)) e('id repetido'); ids.add(q.id);
     if (!q.p || !q.ex) e('falta pergunta ou explicação');

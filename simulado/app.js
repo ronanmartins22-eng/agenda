@@ -1,9 +1,8 @@
 (function(){
 'use strict';
 const CHAVE='simulado-guyton-v1', app=document.getElementById('app');
-const TEMAS={azul:'#16365f',vinho:'#3a1323',verde:'#0d3a20',roxo:'#2f2157',petroleo:'#0f3d47',terra:'#432a18'};
 let resp={}, indice=null, vez=0, obs=null;
-// resp: { "c9-3": {e: alternativa escolhida, ok: true/false} }. O id da questão nunca muda.
+// resp: { "c9-3": {e: alternativa escolhida (ou lista, nos itens V/F), ok: true/false} }. O id da questão nunca muda.
 try{resp=JSON.parse(localStorage.getItem(CHAVE)||'{}')||{}}catch(e){}
 function salvar(){
   try{localStorage.setItem(CHAVE,JSON.stringify(resp))}
@@ -16,16 +15,14 @@ function plural(n){return n+(n===1?' questão':' questões')}
 async function json(url){const r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error(url+' '+r.status);return r.json()}
 const arquivo=n=>'capitulos/cap-'+String(n).padStart(2,'0')+'.json';
 function feitasCap(n){const p='c'+n+'-';let f=0,ok=0;for(const k in resp)if(k.startsWith(p)){f++;if(resp[k].ok)ok++}return{f,ok}}
-function tema(t){t=TEMAS[t]?t:'azul';document.documentElement.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=TEMAS[t]}
 function barra(f,t){const b=el('div','barra'),i=el('i');i.style.width=(t?Math.min(100,f/t*100):0)+'%';b.append(i);return b}
-// pede um segundo toque antes de apagar
-function confirmar(b,fn){const txt=b.textContent;let t=null;b.addEventListener('click',()=>{
-  if(t){clearTimeout(t);t=null;b.textContent=txt;fn();return}
-  b.textContent='Confirmar?';t=setTimeout(()=>{t=null;b.textContent=txt},3000)})}
+// se o simulado estiver aberto em outra aba, uma não apaga o que a outra salvou
+addEventListener('storage',e=>{if(e.key===CHAVE&&e.newValue)try{resp=JSON.parse(e.newValue)}catch(x){}});
+const valido=e=>Number.isInteger(e)||(Array.isArray(e)&&e.length>0&&e.every(Number.isInteger));
 
 /* ===== início ===== */
 function inicio(){
-  tema('azul');document.title=indice.titulo;
+  document.title=indice.titulo;
   const box=el('div','inicio');
   box.append(el('h1',null,indice.titulo),el('p','sub',indice.sub));
   const caps=indice.partes.flatMap(p=>p.capitulos), prontos=caps.filter(c=>c.total);
@@ -49,14 +46,14 @@ function inicio(){
     s.append(h,g);box.append(s);
   });
   const d=el('div','dados'),bs=el('div');
-  d.append(el('p',null,'Suas respostas ficam salvas neste aparelho. Para levar para outro, baixe o backup aqui e importe lá.'));
+  d.append(el('p',null,'Suas respostas ficam salvas neste aparelho e só são apagadas quando você toca em Reiniciar (ou limpa os dados do navegador). Para levar para outro aparelho, baixe o backup aqui e importe lá.'));
   const inp=el('input');inp.type='file';inp.accept='.json,application/json';inp.hidden=true;
   inp.addEventListener('change',async()=>{
     const arq=inp.files[0];inp.value='';if(!arq)return;
     try{
       const b=JSON.parse(await arq.text());
       if(b.app!==CHAVE||!b.resp||typeof b.resp!=='object')throw 0;
-      for(const k in b.resp){const v=b.resp[k];if(/^c\d+-\d+$/.test(k)&&v&&Number.isInteger(v.e))resp[k]={e:v.e,ok:v.ok===true}}
+      for(const k in b.resp){const v=b.resp[k];if(/^c\d+-\d+$/.test(k)&&v&&valido(v.e))resp[k]={e:v.e,ok:v.ok===true}}
       salvar();rota();
     }catch(e){alert('Esse arquivo não é um backup do simulado.')}
   });
@@ -68,8 +65,8 @@ function inicio(){
 }
 
 /* ===== simulado (um capítulo ou uma parte inteira) ===== */
-function simulado(titulo,sub,grupos,cor){
-  tema(cor);document.title=titulo;
+function simulado(titulo,sub,grupos){
+  document.title=titulo;
   const wrap=el('div','wrap'),lado=el('aside'),main=el('main'),veu=el('div','veu');
   const fecharMapa=()=>wrap.classList.remove('aberto');veu.addEventListener('click',fecharMapa);
   lado.append(el('h2',null,'Mapa das questões'));
@@ -84,16 +81,15 @@ function simulado(titulo,sub,grupos,cor){
     const bl=el('div','grupo'),h=el('h3'),cont=el('span'),mapa=el('div','mapa');
     h.append(el('span',null,g.nome),cont);bl.append(h,mapa);lado.append(bl);
     const meus=[];
-    // múltipla escolha primeiro, verdadeiro ou falso depois
-    [...g.qs.filter(q=>q.tipo!=='vf'),...g.qs.filter(q=>q.tipo==='vf')].forEach(q=>{const c=questao(q,cards.length+1);cards.push(c);meus.push(c);main.append(c.no);mapa.append(c.pt)});
+    g.qs.forEach(q=>{const c=questao(q,cards.length+1);cards.push(c);meus.push(c);main.append(c.no);mapa.append(c.pt)});
     g.contar=()=>{cont.textContent=meus.filter(c=>c.feita()).length+'/'+meus.length};
   });
 
   function questao(q,num){
-    const vf=q.tipo==='vf',ops=vf?['Verdadeiro','Falso']:q.o,letras=vf?'VF':'ABCDE';
+    const vf=q.tipo==='vf',itens=q.tipo==='itens',ops=itens?[]:vf?['Verdadeiro','Falso']:q.o,letras=vf?'VF':'ABCDE';
     const no=el('section','q'),cab=el('div','cab'),ver=el('span','v');
-    const id=el('span');id.append(el('b',null,'Questão '+num),vf?' · Verdadeiro ou falso':'');cab.append(id,ver);
-    no.append(cab,el('p','perg',q.p));
+    const id=el('span');id.append(el('b',null,'Questão '+num),vf||itens?' · Verdadeiro ou falso':'');cab.append(id,ver);
+    no.append(cab);if(q.e)no.append(el('p','enun',q.e));no.append(el('p','perg',q.p));
     const pt=botao('pt',String(num),()=>{fecharMapa();ir(c)});
     const linhas=ops.map((txt,i)=>{
       const o=el('div','opc'),l=el('div','linha');
@@ -104,9 +100,24 @@ function simulado(titulo,sub,grupos,cor){
       if(!vf){x=botao('risca','✕',riscar);x.setAttribute('aria-label','Riscar a alternativa '+letras[i]);l.append(x)}
       o.append(l);no.append(o);return{o,a,x};
     });
+    // itens: cada afirmativa recebe V ou F, e a correção vem de uma vez
+    const marc=itens?q.it.map(()=>null):[],certa=e=>itens?q.it.every((x,i)=>e[i]===(x[1]?0:1)):e===q.c;
+    let corr=null;
+    const its=itens?q.it.map((x,i)=>{
+      const o=el('div','item'),l=el('div'),g=el('div','vf');
+      const bs=['V','F'].map((t,k)=>{const b=botao(null,t,()=>{marc[i]=k;pinta(k);const f=marc.filter(m=>m===null).length;corr.disabled=f>0;corr.textContent=f?'Corrigir (faltam '+f+')':'Corrigir'});b.setAttribute('aria-label',(k?'Falso':'Verdadeiro')+', item '+(i+1));b.setAttribute('aria-pressed','false');g.append(b);return b});
+      const pinta=k=>bs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
+      l.append(el('span',null,x[0]),g);o.append(l);no.append(o);return{o,bs,pinta};
+    }):[];
+    if(itens){corr=botao('btn pri corrigir','Corrigir (faltam '+q.it.length+')',()=>responder(marc.slice()));corr.disabled=true;no.append(corr)}
     function mostrar(e){
-      const ok=e===q.c;no.classList.add(ok?'ok':'er');pt.classList.add(ok?'ok':'er');
-      ver.textContent=ok?'✔ Você acertou':'✘ Você errou';
+      const ok=certa(e);no.classList.add(ok?'ok':'er');pt.classList.add(ok?'ok':'er');
+      ver.textContent=itens?(ok?'✔ ':'✘ ')+q.it.filter((x,i)=>e[i]===(x[1]?0:1)).length+' de '+q.it.length+' certos':ok?'✔ Você acertou':'✘ Você errou';
+      if(corr)corr.remove();
+      its.forEach((L,i)=>{
+        const x=q.it[i],bom=e[i]===(x[1]?0:1),j=el('div','just');L.pinta(e[i]);L.bs.forEach(b=>b.disabled=true);
+        L.o.classList.add(bom?'certo':'errado');j.append(el('b',null,bom?'✔ '+(x[1]?'Verdadeiro':'Falso'):'✘ Errou: é '+(x[1]?'verdadeiro':'falso')),x[2]);L.o.append(j);
+      });
       linhas.forEach((L,i)=>{
         L.a.disabled=true;if(L.x)L.x.hidden=true;L.o.classList.remove('riscado');
         L.o.classList.add(i===q.c?'certa':i===e?'sua':'outra');
@@ -114,11 +125,13 @@ function simulado(titulo,sub,grupos,cor){
         j.append(el('b',null,i===q.c?'✔ Correta':i===e?'✘ Sua resposta, incorreta':'✘ Incorreta'),i===q.c?q.ex:q.alt[i]);
         L.o.append(j);
       });
+      if(q.pg)no.append(el('p','pag','Para revisar: apostila, página '+q.pg));
     }
-    function responder(e){if(c.feita())return;resp[q.id]={e,ok:e===q.c};salvar();mostrar(e);atualizar()}
+    function responder(e){if(c.feita())return;resp[q.id]={e,ok:certa(e)};salvar();mostrar(e);atualizar()}
     const c={no,pt,id:q.id,feita:()=>!!resp[q.id]};
     const r=resp[q.id];
-    if(r){if(r.e>=0&&r.e<ops.length){r.ok=r.e===q.c;mostrar(r.e)}else delete resp[q.id]}
+    // só mostra resposta que combina com a questão; nunca apaga nada sozinho
+    if(r&&(itens?Array.isArray(r.e)&&r.e.length===q.it.length:r.e>=0&&r.e<ops.length)){r.ok=certa(r.e);mostrar(r.e)}
     return c;
   }
   function marcar(c){cards.forEach(k=>k.pt.classList.toggle('aqui',k===c))}
@@ -129,8 +142,7 @@ function simulado(titulo,sub,grupos,cor){
     bar.firstChild.style.width=(cards.length?f.length/cards.length*100:0)+'%';
     grupos.forEach(g=>g.contar());prox.disabled=f.length===cards.length;
   }
-  const ac=el('div','acoes'),prox=botao('btn pri','Próxima',()=>{const c=cards.find(k=>!k.feita());if(c){fecharMapa();ir(c)}}),re=el('button','btn','Reiniciar');
-  re.type='button';confirmar(re,()=>{cards.forEach(c=>delete resp[c.id]);salvar();rota()});
+  const ac=el('div','acoes'),prox=botao('btn pri','Próxima',()=>{const c=cards.find(k=>!k.feita());if(c){fecharMapa();ir(c)}}),re=botao('btn','Reiniciar',()=>{if(!confirm('Apagar todas as respostas de "'+titulo+'"? Não dá para desfazer.'))return;cards.forEach(c=>delete resp[c.id]);salvar();rota()});
   ac.append(prox,re);bar.after(ac);
   wrap.append(lado,veu,main,botao('btn abrir','☰ Mapa',()=>wrap.classList.add('aberto')));
   app.replaceChildren(wrap);atualizar();
@@ -147,12 +159,12 @@ async function rota(){
     if(tipo==='cap'){
       const parte=indice.partes.find(p=>p.capitulos.some(c=>String(c.n)===alvo&&c.total));
       if(parte){const d=await json(arquivo(alvo));if(minha!==vez)return;
-        simulado(d.n+'. '+d.nome,parte.nome,d.secoes.map(s=>({nome:s.nome,qs:s.qs})),parte.tema);scrollTo(0,0);return}
+        simulado(d.n+'. '+d.nome,parte.nome,d.secoes.map(s=>({nome:s.nome,qs:s.qs})));scrollTo(0,0);return}
     }
     if(tipo==='parte'){
       const parte=indice.partes.find(p=>p.id===alvo),caps=parte?parte.capitulos.filter(c=>c.total):[];
       if(caps.length){const ds=await Promise.all(caps.map(c=>json(arquivo(c.n))));if(minha!==vez)return;
-        simulado(parte.nome,caps.length===1?'1 capítulo':caps.length+' capítulos juntos',ds.map(d=>({nome:d.n+'. '+d.nome,qs:d.secoes.flatMap(s=>s.qs)})),parte.tema);scrollTo(0,0);return}
+        simulado(parte.nome,caps.length===1?'1 capítulo':caps.length+' capítulos juntos',ds.map(d=>({nome:d.n+'. '+d.nome,qs:d.secoes.flatMap(s=>s.qs)})));scrollTo(0,0);return}
     }
     if(minha!==vez)return;inicio();scrollTo(0,0);
   }catch(e){
@@ -162,5 +174,7 @@ async function rota(){
   }
 }
 addEventListener('hashchange',rota);rota();
+// pede ao navegador para não limpar as respostas quando faltar espaço
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();

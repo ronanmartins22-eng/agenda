@@ -1,5 +1,173 @@
 {
   "titulo": "Simulado Guyton",
-  "sub": "Fisiologia, capítulo por capítulo",
-  "partes": []
+  "sub": "Fisiologia, na ordem da apostila",
+  "partes": [
+    {
+      "id": "1",
+      "nome": "Unidade I · A Célula e a Fisiologia Geral",
+      "capitulos": [
+        {
+          "n": 1,
+          "nome": "A Célula e a Fisiologia Geral",
+          "total": 59
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "nome": "Unidade II · Membrana, Músculo Esquelético e Músculo Liso",
+      "capitulos": [
+        {
+          "n": 2,
+          "nome": "Fisiologia de Membrana: Transporte de Substâncias"
+        },
+        {
+          "n": 3,
+          "nome": "Músculo Esquelético: Contração, Energia e Junção Neuromuscular"
+        },
+        {
+          "n": 4,
+          "nome": "Músculo Liso: Contração, Cálcio e Controle Nervoso e Hormonal"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "nome": "Unidade III · Coração, Circulação e Pressão Arterial",
+      "capitulos": [
+        {
+          "n": 5,
+          "nome": "O Coração: Potencial de Ação, Excitação Rítmica, Ciclo Cardíaco e Regulação do Bombeamento"
+        },
+        {
+          "n": 6,
+          "nome": "Circulação: Pressão, Fluxo e Resistência; Controle Local e Humoral do Fluxo Sanguíneo"
+        },
+        {
+          "n": 7,
+          "nome": "Controle da Pressão Arterial: Regulação Nervosa e o Papel dos Rins"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "nome": "Unidade V · Líquidos Corporais e Rins",
+      "capitulos": [
+        {
+          "n": 8,
+          "nome": "Líquidos Corporais, Funções dos Rins, Formação da Urina e Micção"
+        },
+        {
+          "n": 9,
+          "nome": "Filtração Glomerular, Fluxo Sanguíneo Renal e Função Tubular"
+        },
+        {
+          "n": 10,
+          "nome": "Concentração da Urina, Regulação de Íons e Equilíbrio Ácido-Base"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "nome": "Unidade VII · Respiração",
+      "capitulos": [
+        {
+          "n": 11,
+          "nome": "Ventilação Pulmonar e Circulação Pulmonar"
+        },
+        {
+          "n": 12,
+          "nome": "Trocas Gasosas, Transporte de O₂ e CO₂ e Controle da Respiração"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "nome": "Unidade IX · Sistema Nervoso: Princípios Gerais e Sensibilidade",
+      "capitulos": [
+        {
+          "n": 13,
+          "nome": "Organização do Sistema Nervoso, Sinapses e Circuitos Neuronais"
+        },
+        {
+          "n": 14,
+          "nome": "Receptores Sensoriais, Sensações Táteis, Dor e Temperatura"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "nome": "Unidade X · Órgãos dos Sentidos",
+      "capitulos": [
+        {
+          "n": 15,
+          "nome": "A Visão: do Raio de Luz à Percepção"
+        },
+        {
+          "n": 16,
+          "nome": "Audição, Gustação e Olfação"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "nome": "Unidade XI · Neurofisiologia Motora e Integrativa",
+      "capitulos": [
+        {
+          "n": 17,
+          "nome": "A Medula Espinhal e os Reflexos"
+        },
+        {
+          "n": 18,
+          "nome": "Córtex Motor, Tronco Encefálico e Equilíbrio"
+        },
+        {
+          "n": 19,
+          "nome": "Cerebelo, Núcleos da Base, Córtex Cerebral e Memória"
+        },
+        {
+          "n": 20,
+          "nome": "Ativação Cerebral, Sistema Límbico, Sistema Autônomo, Liquor e Metabolismo Cerebral"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "nome": "Unidade XII · Fisiologia Gastrointestinal",
+      "capitulos": [
+        {
+          "n": 21,
+          "nome": "Motilidade e Controle do Trato Gastrointestinal"
+        },
+        {
+          "n": 22,
+          "nome": "Secreções do Trato Digestivo, Digestão e Absorção"
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "nome": "Unidade XIII · Endocrinologia e Metabolismo",
+      "capitulos": [
+        {
+          "n": 23,
+          "nome": "Princípios da Endocrinologia, Hipófise e Tireoide"
+        },
+        {
+          "n": 24,
+          "nome": "Adrenal, Insulina e Glucagon, Paratormônio e Calcitonina"
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "nome": "Unidade XIV · Reprodução",
+      "capitulos": [
+        {
+          "n": 25,
+          "nome": "Hormônios Sexuais Masculinos e Femininos e o Ciclo Sexual"
+        }
+      ]
+    }
+  ]
 }
