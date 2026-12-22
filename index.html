@@ -356,6 +356,23 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .wi .pr{font-size:calc(24px*var(--fs));font-weight:800}
 .wi .ft{display:flex;align-items:center;gap:4px;margin-top:auto}
 .wi.got{opacity:.6}
+/* cartão inteiro na cor da prioridade */
+.wi.alta{background:var(--mus);color:var(--on);border-color:var(--mus)}
+.wi.media{background:var(--blk);color:#F4F7F5;border-color:var(--blk)}
+:root[data-theme=dark] .wi.media{border-color:#3a3941}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wi.media{border-color:#3a3941}}
+.wi.baixa{background:color-mix(in srgb,var(--ink) 13%,var(--card));border-color:transparent}
+.wi .ib{color:inherit}
+.wi .wtop{display:flex;align-items:center;gap:8px}
+.wi .wgrip{margin-left:auto;touch-action:none;cursor:grab;padding:6px;margin:-6px -6px -6px auto;opacity:.75;display:grid}
+.wi .wgrip svg{width:22px;height:22px}
+.wi.ph{opacity:.35}
+.ogrip{touch-action:none;cursor:grab;display:grid;place-items:center;width:34px;height:34px;opacity:.6;flex:none;color:inherit}
+.ogrip svg{width:20px;height:20px}
+.idea.ph,.mrow.ph,.ac.ph,.goal.ph{opacity:.35}
+.wi .prio.prio{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit;border:0}
+.wi.media .btn.dark{background:rgba(255,255,255,.16);color:#F4F7F5}
+.wi.alta .btn.ghost,.wi.media .btn.ghost{color:inherit;border-color:currentColor}
 .wi.got h3{text-decoration:line-through}
 .prio{font-size:calc(12px*var(--fs));font-weight:700;padding:2px 9px;border-radius:99px;align-self:flex-start}
 .prio.alta{background:var(--mus);color:var(--on)}.prio.media{background:var(--soft)}.prio.baixa{border:1px solid var(--line);color:var(--mute)}
@@ -541,6 +558,7 @@ const IC={
  plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
  l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21a2 2 0 0 0 4 0"/>',
+ bars3:'<path d="M5 8h14M5 12h14M5 16h14"/>',
  grip:'<circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>',
  rep:'<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',
  pin:'<path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8"/>',
@@ -860,34 +878,44 @@ const iWant=()=>ui.filter==='trabalho'?'faculdade':ui.filter;
 function vIdeas(){
  const q=(ui.iq||'').toLowerCase();
  if(ui.filter==='trabalho')ideaArea='faculdade';else if(ui.filter==='pessoal')ideaArea='pessoal';
- const l=S.ideas.filter(i=>(ui.filter==='todos'||(i.area||'pessoal')===iWant())&&(!q||i.text.toLowerCase().includes(q))).sort((a,b)=>(b.pin-a.pin)||(b.at-a.at));
+ const l=S.ideas.filter(i=>(ui.filter==='todos'||(i.area||'pessoal')===iWant())&&(!q||i.text.toLowerCase().includes(q))).sort(ideaKey);
  return `<form class="ideain" id="ideaF" data-key="idea"><textarea placeholder="Solta aqui o que tá na cabeça…" aria-label="Nova ideia" rows="2"></textarea>
  <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>
  <div class="tools"><input type="search" id="iq" placeholder="Buscar nas ideias" value="${esc(ui.iq||'')}" aria-label="Buscar ideias"><span class="empty">${l.length} ${l.length===1?'ideia':'ideias'} · clique no texto para editar</span></div>
- <div class="ideas">${l.map(i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
-  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${IAREA[i.area]||''}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Mudar cor">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button></div></article>`).join('')}</div>
+ <div class="ideas" data-drop="ideas" data-kind="o" data-coll="ideas" data-free="1">${l.map(i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}" data-drag="o:ideas:${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
+  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${IAREA[i.area]||''}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Mudar cor">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`).join('')}</div>
  ${l.length?'':'<p class="empty">Nenhuma ideia por aqui ainda.</p>'}`;
 }
 
 /* ---------- wishlist ---------- */
+const WPO={alta:0,media:1,baixa:2};
+const oKey=(a,b)=>(a.order??1e9)-(b.order??1e9);
+const ideaKey=(a,b)=>(b.pin-a.pin)||((a.order??-a.at/1e3)-(b.order??-b.at/1e3));
+const minOrder=l=>l.reduce((m,x)=>Math.min(m,x.order??0),0);
+const OCOLL={
+ ideas:{list:()=>S.ideas,key:ideaKey,set:l=>S.ideas=l},
+ market:{list:()=>S.market,key:oKey,set:l=>S.market=l},
+ accts:{list:()=>S.wallet.accts,key:oKey,set:l=>S.wallet.accts=l},
+ goals:{list:()=>S.wallet.goals,key:oKey,set:l=>S.wallet.goals=l}};
+const wKey=w=>w.order!=null?w.order:(WPO[w.prio]??1)*1e6+(w.at||0)/1e7;
 function vWish(){
  const open=S.wish.filter(w=>!w.got),got=S.wish.filter(w=>w.got);
- const po={alta:0,media:1,baixa:2};open.sort((a,b)=>po[a.prio]-po[b.prio]);
+ open.sort((a,b)=>wKey(a)-wKey(b));
  const total=open.reduce((a,w)=>a+(+w.price||0),0);
- const c=w=>`<article class="wi${w.got?' got':''}" data-id="${w.id}"><span class="prio ${w.prio}">${{alta:'Quero muito',media:'Quero',baixa:'Um dia'}[w.prio]}</span><h3>${esc(w.name)}</h3><div class="pr">${w.price?brl(w.price):'—'}</div>
+ const c=w=>`<article class="wi ${w.prio||'media'}${w.got?' got':''}" data-id="${w.id}" ${w.got?'':`data-drag="w:${w.id}"`}><div class="wtop"><span class="prio ${w.prio}">${{alta:'Quero muito',media:'Quero',baixa:'Um dia'}[w.prio]}</span>${w.got?'':`<span class="grip wgrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span>`}</div><h3>${esc(w.name)}</h3><div class="pr">${w.price?brl(w.price):'—'}</div>
   <div class="ft"><button class="btn ${w.got?'ghost':'dark'}" data-act="wgot" style="min-height:40px">${ic('check')}${w.got?'Desfazer':'Comprei'}</button><span style="flex:1"></span>${w.link?`<a class="ib" href="${esc(/^https?:\/\//.test(w.link)?w.link:'https://'+w.link)}" target="_blank" rel="noopener" aria-label="Abrir link">${ic('link')}</a>`:''}${w.got?'':`<button class="ib" data-act="wgoal" aria-label="Virar meta na Carteira" title="Virar meta na Carteira">${ic('target')}</button>`}<button class="ib" data-act="wedit" aria-label="Editar">${ic('edit')}</button><button class="ib" data-act="wdel" aria-label="Apagar">${ic('trash')}</button></div></article>`;
  return `<div class="vbar"><h2>Wishlist</h2><span class="pill">${open.length} desejos · ${brl(total)}</span></div>
  <form class="addrow" id="wishF" data-key="wish"><input class="grow" name="name" placeholder="O que você quer?" aria-label="Item" required><input name="price" inputmode="decimal" placeholder="Preço (R$)" aria-label="Preço"><input name="link" placeholder="Link (opcional)" aria-label="Link"><select name="prio" aria-label="Prioridade"><option value="alta">Quero muito</option><option value="media" selected>Quero</option><option value="baixa">Um dia</option></select><button class="btn">${ic('plus')}Adicionar</button></form>
- <div class="wgrid">${open.map(c).join('')||'<p class="empty">Lista vazia. Adicione algo que você quer!</p>'}</div>
+ <div class="wgrid" data-drop="wish" data-kind="w" data-free="1">${open.map(c).join('')||'<p class="empty">Lista vazia. Adicione algo que você quer!</p>'}</div>
  ${got.length?`<h3 class="subh">Conquistados (${got.length})</h3><div class="wgrid">${got.map(c).join('')}</div>`:''}`;
 }
 
 /* ---------- market ---------- */
 function vMarket(){
  const left=S.market.filter(m=>!m.done).length;
- const row=m=>`<div class="mrow${m.done?' done':''}" data-id="${m.id}"><button class="chk" data-act="mtog" aria-label="Marcar ${esc(m.name)}">${m.done?ic('check'):''}</button><span>${esc(m.name)}</span>${m.qty?`<small>${esc(m.qty)}</small>`:''}<button class="ib" data-act="mdel" aria-label="Remover">${ic('x')}</button></div>`;
- const sorted=l=>[...l].sort((a,b)=>a.done-b.done);
- const body=S.market.length?`<div class="panel" style="max-width:720px"><div class="ph2"><h3>Itens</h3><span>${left}/${S.market.length}</span></div>${sorted(S.market).map(row).join('')}</div>`:'<p class="empty">Lista vazia.</p>';
+ const row=m=>`<div class="mrow${m.done?' done':''}" data-id="${m.id}" data-drag="o:market:${m.id}"><button class="chk" data-act="mtog" aria-label="Marcar ${esc(m.name)}">${m.done?ic('check'):''}</button><span>${esc(m.name)}</span>${m.qty?`<small>${esc(m.qty)}</small>`:''}<button class="ib" data-act="mdel" aria-label="Remover">${ic('x')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div>`;
+ const sorted=l=>[...l].sort((a,b)=>(a.done-b.done)||oKey(a,b));
+ const body=S.market.length?`<div class="panel" style="max-width:720px" data-drop="market" data-kind="o" data-coll="market"><div class="ph2"><h3>Itens</h3><span>${left}/${S.market.length}</span></div>${sorted(S.market).map(row).join('')}</div>`:'<p class="empty">Lista vazia.</p>';
  return `<div class="vbar"><h2>Lista de mercado</h2><span class="pill">${left} para comprar</span></div>
  <div class="tools"><span style="flex:1"></span><button class="btn ghost" data-act="mcopy">${ic('copy')}Copiar lista</button><button class="btn ghost" data-act="mclear">${ic('trash')}Limpar comprados</button></div>
  <form class="addrow" id="mkF" data-key="mk"><input class="grow" name="name" placeholder="Item (ex.: leite)" aria-label="Item" required autocomplete="off"><input name="qty" placeholder="Qtd." aria-label="Quantidade" style="flex:0 1 110px"><button class="btn">${ic('plus')}Adicionar</button></form>
@@ -937,7 +965,7 @@ const sgn=v=>v>0?'+':v<0?'−':'';
 function acBase(a){const m0=ym(today())+'-01';let v=null;for(const h of a.hist||[])if(h.d<m0)v=h.v;return v==null?(a.v0!=null?+a.v0:(a.hist&&a.hist[0])?+a.hist[0].v:+a.bal||0):+v}
 function setBal(a,b){a.bal=b;a.hist=a.hist||[];const t=today(),l=a.hist[a.hist.length-1];if(l&&l.d===t)l.v=b;else a.hist.push({d:t,v:b});if(a.hist.length>400)a.hist.splice(0,a.hist.length-400)}
 function vWallet(){
- const A=S.wallet.accts.filter(wIn),G=S.wallet.goals.filter(wIn),mo=MO[pd(today()).getMonth()];
+ const A=S.wallet.accts.filter(wIn).sort(oKey),G=S.wallet.goals.filter(wIn).sort(oKey),mo=MO[pd(today()).getMonth()];
  const tot=A.reduce((x,a)=>x+(+a.bal||0),0),vr=A.reduce((x,a)=>x+(+a.bal||0)-acBase(a),0);
  const gs=G.reduce((x,g)=>x+(+g.saved||0),0),gt=G.reduce((x,g)=>x+(+g.target||0),0);
  const pos=A.filter(a=>+a.bal>0).sort((x,y)=>y.bal-x.bal),pt=pos.reduce((x,a)=>x+ +a.bal,0);
@@ -946,13 +974,13 @@ function vWallet(){
  <div><span>Guardado nas metas</span><b>${wv(gs)}</b>${gt?`<div class="bar wgb"><i style="width:${Math.min(100,gs/gt*100)}%"></i></div><small class="wsm">${Math.round(gs/gt*100)}% de ${wv(gt)}</small>`:'<small class="wsm">Nenhuma meta ainda</small>'}</div></div>`;
  const dist=pt&&pos.length>1?`<div class="wdist" aria-hidden="true">${pos.map(a=>`<i style="flex:${+a.bal};background:${a.color}"></i>`).join('')}</div><div class="wleg">${pos.map(a=>`<span><i style="background:${a.color}"></i>${esc(a.name)} <b>${Math.round(a.bal/pt*100)}%</b></span>`).join('')}</div>`:'';
  const cards=A.map(a=>{const k=AK[a.kind]||AK.outro,ch=(+a.bal||0)-acBase(a),l=(a.hist||[]).slice(-1)[0];
-  return `<article class="ac" data-id="${a.id}" style="--ac:${a.color};--af:${hfg(a.color)}"><div class="ach"><span class="aci">${ic(k[1])}</span><div class="acn"><h3>${esc(a.name)}</h3><small>${[a.name.trim().toLowerCase()===k[0].toLowerCase()?'':k[0],ui.filter==='todos'&&a.area==='trabalho'?'Trabalho':''].filter(Boolean).join(' · ')}</small></div><button class="ib" data-act="aedit" aria-label="Editar ${esc(a.name)}">${ic('edit')}</button></div>
+  return `<article class="ac" data-id="${a.id}" data-drag="o:accts:${a.id}" style="--ac:${a.color};--af:${hfg(a.color)}"><div class="ach"><span class="aci">${ic(k[1])}</span><div class="acn"><h3>${esc(a.name)}</h3><small>${[a.name.trim().toLowerCase()===k[0].toLowerCase()?'':k[0],ui.filter==='todos'&&a.area==='trabalho'?'Trabalho':''].filter(Boolean).join(' · ')}</small></div><button class="ib" data-act="aedit" aria-label="Editar ${esc(a.name)}">${ic('edit')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div>
   <div class="acb">${wv(a.bal)}</div>
   <div class="acf"><small>${ch&&!ui.whide?`${sgn(ch)}${brl(Math.abs(ch))} em ${mo}<br>`:''}${l?`Atualizado ${l.d===today()?'hoje':'em '+dm(l.d)}`:''}</small><button class="btn acbtn" data-act="abal">Atualizar saldo</button></div></article>`}).join('');
  const goals=G.map(g=>{const tg=+g.target||0,sv=+g.saved||0,pc=tg?Math.min(100,sv/tg*100):0,left=Math.max(0,tg-sv);
   let plan='';if(left>0&&g.due){const n=(+g.due.slice(0,4)-+today().slice(0,4))*12+(+g.due.slice(5,7)-+today().slice(5,7));
    plan=g.due<today()?'O prazo já passou':n>0?`guarde ${wv(left/n)} por mês até ${MO[pd(g.due).getMonth()].slice(0,3)}/${g.due.slice(0,4)}`:'prazo: este mês'}
-  return `<article class="goal${pc>=100?' ok':''}" data-id="${g.id}" style="--gc:${g.color||'#FFC857'}"><div class="gh"><span class="gi">${ic('target')}</span><h3 data-act="gedit">${esc(g.name)}</h3><button class="ib" data-act="gedit" aria-label="Editar meta ${esc(g.name)}">${ic('edit')}</button></div>
+  return `<article class="goal${pc>=100?' ok':''}" data-id="${g.id}" data-drag="o:goals:${g.id}" style="--gc:${g.color||'#FFC857'}"><div class="gh"><span class="gi">${ic('target')}</span><h3 data-act="gedit">${esc(g.name)}</h3><button class="ib" data-act="gedit" aria-label="Editar meta ${esc(g.name)}">${ic('edit')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div>
   <div class="gv"><b>${wv(sv)}</b><span>de ${wv(tg)}</span><em>${Math.round(pc)}%</em></div>
   <div class="gbar"><i style="width:${pc}%"></i></div>
   <small class="gp">${pc>=100?'Meta batida! 🎉':`${ui.whide?'':`Faltam ${brl(left)}`}${plan?(ui.whide?cap(plan):' · '+plan):''}`}</small>
@@ -960,9 +988,9 @@ function vWallet(){
  return `<div class="vbar"><h2>Carteira</h2><button class="ib" data-act="whide" aria-label="${ui.whide?'Mostrar':'Esconder'} valores" title="${ui.whide?'Mostrar':'Esconder'} valores">${ic(ui.whide?'eyeoff':'eye')}</button><button class="btn ghost" data-act="newGoal">${ic('target')}Nova meta</button><button class="btn" data-act="newAcct">${ic('plus')}Novo lugar</button></div>
  ${sum}
  <h3 class="subh">Onde está guardado</h3>${dist}
- <div class="acgrid">${cards||'<p class="empty">Nenhum lugar ainda. Toque em “Novo lugar” e cadastre, por exemplo, sua conta do banco, a poupança e o dinheiro em mãos.</p>'}</div>
+ <div class="acgrid" data-drop="accts" data-kind="o" data-coll="accts" data-free="1">${cards||'<p class="empty">Nenhum lugar ainda. Toque em “Novo lugar” e cadastre, por exemplo, sua conta do banco, a poupança e o dinheiro em mãos.</p>'}</div>
  <h3 class="subh">Metas</h3>
- <div class="wgrid">${goals||'<p class="empty">Nenhuma meta ainda. Crie uma, como “Formatura” ou “Viagem”, e vá guardando aos poucos. Na Wishlist, o botão de alvo transforma um desejo em meta.</p>'}</div>
+ <div class="wgrid" data-drop="goals" data-kind="o" data-coll="goals" data-free="1">${goals||'<p class="empty">Nenhuma meta ainda. Crie uma, como “Formatura” ou “Viagem”, e vá guardando aos poucos. Na Wishlist, o botão de alvo transforma um desejo em meta.</p>'}</div>
  <p class="empty" style="margin-top:16px">Os valores são anotados por você e ficam só neste aparelho. O app não se conecta ao banco. O olhinho esconde os valores.</p>`;
 }
 const areaChips=v=>chips('area',[{v:'pessoal',n:'Pessoal',c:'var(--pers)',html:'<i></i>Pessoal'},{v:'trabalho',n:'Trabalho',c:'var(--work)',html:'<i></i>Trabalho'}],v==='trabalho'?'trabalho':'pessoal');
@@ -1280,18 +1308,26 @@ function startDrag(e){
 function moveDrag(x,y){
  drag.g.style.left=x-drag.ox+'px';drag.g.style.top=y-drag.oy+'px';
  const z=document.elementFromPoint(x,y)?.closest('[data-drop]');
- if(z&&(z.dataset.kind||'t')===drag.id[0]){
+ if(z&&(z.dataset.kind||'t')===drag.id[0]&&(drag.id[0]!=='o'||z.dataset.coll===drag.id.split(':')[1])){
   const list=z.classList.contains('hlist')?z:(z.querySelector('.list')||z);
   const items=[...list.children].filter(n=>n.dataset&&n.dataset.drag&&n!==drag.el);
-  const after=items.find(n=>{const r=n.getBoundingClientRect();return y<r.top+r.height/2});
+  let after;
+  if(z.dataset.free){let best=null,bd=1e9;items.forEach(n=>{const r=n.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot(x-cx,y-cy);if(d<bd){bd=d;best=[n,r,cx,cy]}});
+   if(best){const [n,r,cx,cy]=best,bef=Math.abs(y-cy)>r.height/4?y<cy:x<cx;after=bef?n:items[items.indexOf(n)+1]}}
+  else after=items.find(n=>{const r=n.getBoundingClientRect();return y<r.top+r.height/2});
   if(after){if(after.previousElementSibling!==drag.el)list.insertBefore(drag.el,after)}else if(list.lastElementChild!==drag.el){const em=list.querySelector(':scope>.empty');em&&em.remove();list.append(drag.el)}
  }
- if(y<90)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14);
+ if(y<70)scrollBy(0,-14);else if(y>innerHeight-70)scrollBy(0,14);
  const w=drag.el.closest('.week')||$('.week');if(w&&w.scrollWidth>w.clientWidth){const r=w.getBoundingClientRect();if(x<r.left+50)w.scrollLeft-=14;else if(x>r.right-50)w.scrollLeft+=14}
 }
 function endDrag(){
  drag.g.remove();document.body.classList.remove('dragging','lift');drag.el.classList.remove('ph');
  const z=drag.el.closest('[data-drop]');if(!z){render();return}
+ if(drag.id[0]==='o'){const [,coll]=drag.id.split(':'),C=OCOLL[coll];if(!C){render();return}
+  const ids=$$(`[data-drag^="o:${coll}:"]`).map(n=>n.dataset.drag.split(':')[2]);
+  const full=C.list().slice().sort(C.key),shown=full.filter(x=>ids.includes(x.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));let k=0;
+  const out=full.map(x=>ids.includes(x.id)?shown[k++]:x);out.forEach((x,i)=>x.order=i);C.set(out);save();render();return}
+ if(drag.id[0]==='w'){const ids=$$('[data-drag^="w:"]').map(n=>n.dataset.drag.slice(2));ids.forEach((id,i)=>{const w=S.wish.find(x=>x.id===id);if(w)w.order=i});save();render();return}
  if(drag.id[0]==='h'){const h=S.habits.find(x=>x.id===drag.el.dataset.id);if(h&&z.dataset.area)h.area=z.dataset.area;
   const ids=$$('[data-drag^="h:"]').map(n=>n.dataset.id),shown=S.habits.filter(x=>ids.includes(x.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));let k=0;
   S.habits=S.habits.map(x=>ids.includes(x.id)?shown[k++]:x);save();render();return}
@@ -1375,9 +1411,9 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('submit',e=>{
  const f=e.target;if(f.closest('#layer'))return;e.preventDefault();
  if(f.dataset.qa){const i=f.querySelector('input');if(i.value.trim())quick(i.value,f.dataset.qa,f.dataset.area);return}
- if(f.id==='ideaF'){const ta=f.querySelector('textarea'),v=ta.value.trim();if(!v)return;S.ideas.push({id:uid(),text:v,color:'card',pin:false,area:ideaArea,at:Date.now()});save();render();toast('Ideia guardada');return}
- if(f.id==='wishF'){const n=f.name.value.trim();if(!n)return;S.wish.push({id:uid(),name:n,price:money(f.price.value),link:f.link.value.trim(),prio:f.prio.value,got:false});save();render();$('#wishF input').focus();return}
- if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;S.market.push({id:uid(),name:n,qty:f.qty.value.trim(),done:false});save();render();$('#mkF input').focus()}
+ if(f.id==='ideaF'){const ta=f.querySelector('textarea'),v=ta.value.trim();if(!v)return;S.ideas.push({id:uid(),text:v,color:'card',pin:false,area:ideaArea,at:Date.now(),order:S.ideas.some(x=>x.order!=null)?minOrder(S.ideas)-1:undefined});save();render();toast('Ideia guardada');return}
+ if(f.id==='wishF'){const n=f.name.value.trim();if(!n)return;{const it={id:uid(),name:n,price:money(f.price.value),link:f.link.value.trim(),prio:f.prio.value,got:false,at:Date.now()};const op=S.wish.filter(w=>!w.got).sort((a,b)=>wKey(a)-wKey(b));if(op.some(w=>w.order!=null)){let k=-1;op.forEach((w,i)=>{if(WPO[w.prio]<=WPO[it.prio])k=i});op.splice(k+1,0,it);op.forEach((w,i)=>w.order=i)}S.wish.push(it)}save();render();$('#wishF input').focus();return}
+ if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;S.market.push({id:uid(),name:n,qty:f.qty.value.trim(),done:false,order:S.market.some(x=>x.order!=null)?S.market.reduce((m,x)=>Math.max(m,x.order??-1),-1)+1:undefined});save();render();$('#mkF input').focus()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='iq'){ui.iq=e.target.value;const p=e.target.selectionStart;render();const i=$('#iq');i.focus();i.setSelectionRange(p,p)}});
 document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-idea]');if(!el)return;const i=S.ideas.find(x=>x.id===el.dataset.idea);if(!i)return;const v=el.innerText.trim();if(!v){keepUndo();S.ideas=S.ideas.filter(x=>x!==i);save();render();toast('Ideia apagada',undo)}else if(v!==i.text){i.text=v;save()}});
