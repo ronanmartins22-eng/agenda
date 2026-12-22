@@ -363,6 +363,14 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wi.media{border-color:#3a3941}}
 .wi.baixa{background:color-mix(in srgb,var(--ink) 13%,var(--card));border-color:transparent}
 .wi .ib{color:inherit}
+.wi{gap:6px;padding:14px 16px}
+.wi .ft{gap:2px}
+.wi .ft .ib{width:36px;height:36px}
+.wi .ft .ib svg{width:19px;height:19px}
+.wbuy{width:38px;height:38px;border-radius:50%;border:0;background:var(--blk);color:#F4F7F5;display:grid;place-items:center;flex:none;margin-right:4px}
+.wbuy svg{width:20px;height:20px}
+.wi.media .wbuy{background:rgba(255,255,255,.18)}
+.wundo{min-height:36px;padding:0 12px;font-size:calc(13px*var(--fs))}
 .wi .wtop{display:flex;align-items:center;gap:8px}
 .wi .wgrip{margin-left:auto;touch-action:none;cursor:grab;padding:6px;margin:-6px -6px -6px auto;opacity:.75;display:grid}
 .wi .wgrip svg{width:22px;height:22px}
@@ -902,8 +910,8 @@ function vWish(){
  const open=S.wish.filter(w=>!w.got),got=S.wish.filter(w=>w.got);
  open.sort((a,b)=>wKey(a)-wKey(b));
  const total=open.reduce((a,w)=>a+(+w.price||0),0);
- const c=w=>`<article class="wi ${w.prio||'media'}${w.got?' got':''}" data-id="${w.id}" ${w.got?'':`data-drag="w:${w.id}"`}><div class="wtop"><span class="prio ${w.prio}">${{alta:'Quero muito',media:'Quero',baixa:'Um dia'}[w.prio]}</span>${w.got?'':`<span class="grip wgrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span>`}</div><h3>${esc(w.name)}</h3><div class="pr">${w.price?brl(w.price):'—'}</div>
-  <div class="ft"><button class="btn ${w.got?'ghost':'dark'}" data-act="wgot" style="min-height:40px">${ic('check')}${w.got?'Desfazer':'Comprei'}</button><span style="flex:1"></span>${w.link?`<a class="ib" href="${esc(/^https?:\/\//.test(w.link)?w.link:'https://'+w.link)}" target="_blank" rel="noopener" aria-label="Abrir link">${ic('link')}</a>`:''}${w.got?'':`<button class="ib" data-act="wgoal" aria-label="Virar meta na Carteira" title="Virar meta na Carteira">${ic('target')}</button>`}<button class="ib" data-act="wedit" aria-label="Editar">${ic('edit')}</button><button class="ib" data-act="wdel" aria-label="Apagar">${ic('trash')}</button></div></article>`;
+ const c=w=>`<article class="wi ${w.prio||'media'}${w.got?' got':''}" data-id="${w.id}" ${w.got?'':`data-drag="w:${w.id}"`}><div class="wtop"><span class="prio ${w.prio}">${{alta:'Quero muito',media:'Quero',baixa:'Um dia'}[w.prio]}</span>${w.got?'':`<span class="grip wgrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span>`}</div><h3>${esc(w.name)}</h3>
+  <div class="ft"><div class="pr">${w.price?brl(w.price):'—'}</div><span style="flex:1"></span>${w.got?`<button class="btn ghost wundo" data-act="wgot">Desfazer</button>`:`<button class="wbuy" data-act="wgot" aria-label="Comprei" title="Comprei">${ic('check')}</button>`}${w.link?`<a class="ib" href="${esc(/^https?:\/\//.test(w.link)?w.link:'https://'+w.link)}" target="_blank" rel="noopener" aria-label="Abrir link">${ic('link')}</a>`:''}${w.got?'':`<button class="ib" data-act="wgoal" aria-label="Virar meta na Carteira" title="Virar meta na Carteira">${ic('target')}</button>`}<button class="ib" data-act="wedit" aria-label="Editar">${ic('edit')}</button><button class="ib" data-act="wdel" aria-label="Apagar">${ic('trash')}</button></div></article>`;
  return `<div class="vbar"><h2>Wishlist</h2><span class="pill">${open.length} desejos · ${brl(total)}</span></div>
  <form class="addrow" id="wishF" data-key="wish"><input class="grow" name="name" placeholder="O que você quer?" aria-label="Item" required><input name="price" inputmode="decimal" placeholder="Preço (R$)" aria-label="Preço"><input name="link" placeholder="Link (opcional)" aria-label="Link"><select name="prio" aria-label="Prioridade"><option value="alta">Quero muito</option><option value="media" selected>Quero</option><option value="baixa">Um dia</option></select><button class="btn">${ic('plus')}Adicionar</button></form>
  <div class="wgrid" data-drop="wish" data-kind="w" data-free="1">${open.map(c).join('')||'<p class="empty">Lista vazia. Adicione algo que você quer!</p>'}</div>
