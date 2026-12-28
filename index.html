@@ -335,8 +335,8 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .ideas{columns:270px;column-gap:14px}
 .idea{break-inside:avoid;margin-bottom:14px;border-radius:18px;padding:16px 16px 8px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .idea.c-mus{background:var(--mus);color:var(--on);border-color:var(--mus)}
-.idea.c-tau{background:var(--tau);color:#F4F7F5;border-color:var(--tau)}
-.idea.c-blk{background:var(--blk);color:#F4F7F5;border-color:var(--blk)}
+/* ideias: só duas cores — prioridade (cor do tema) e normal (cinza) */
+.idea.c-card,.idea.c-tau,.idea.c-blk{background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink);border-color:transparent}
 .itx{white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(16px*var(--fs));outline:0;min-height:24px;border-radius:6px}
 .itx:focus{box-shadow:0 0 0 2px var(--mus)}
 .ifoot{display:flex;align-items:center;gap:2px;font-size:calc(12px*var(--fs));opacity:.75}
@@ -921,7 +921,7 @@ function vIdeas(){
  <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>
  <div class="tools"><input type="search" id="iq" placeholder="Buscar nas ideias" value="${esc(ui.iq||'')}" aria-label="Buscar ideias"><span class="empty">${l.length} ${l.length===1?'ideia':'ideias'} · clique no texto para editar</span></div>
  <div class="ideas" data-drop="ideas" data-kind="o" data-coll="ideas" data-free="1">${l.map(i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}" data-drag="o:ideas:${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
-  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${IAREA[i.area]||''}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Mudar cor">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`).join('')}</div>
+  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${IAREA[i.area]||''}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Prioridade" title="Prioridade (amarelo) ou normal (cinza)">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`).join('')}</div>
  ${l.length?'':'<p class="empty">Nenhuma ideia por aqui ainda.</p>'}`;
 }
 
@@ -1417,7 +1417,7 @@ const A={
  editHabit:b=>habitForm(S.habits.find(x=>x.id===b.closest('[data-id]').dataset.id)),
  ideaArea:b=>{ideaArea=b.dataset.v;$$('[data-act=ideaArea]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
  ipin:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);i.pin=!i.pin;save();render()},
- icolor:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id),c=['card','mus','tau','blk'];i.color=c[(c.indexOf(i.color||'card')+1)%c.length];save();render()},
+ icolor:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);i.color=i.color==='mus'?'card':'mus';save();render();toast(i.color==='mus'?'Marcada como prioridade':'Ideia normal')},
  idel:b=>{keepUndo();S.ideas=S.ideas.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render();toast('Ideia apagada',undo)},
  itask:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);taskForm(null,{date:today(),area:'pessoal'});setTimeout(()=>{const f=$('#f-title');if(f)f.value=i.text.split('\n')[0].slice(0,120)},0)},
  wgot:b=>{if(b.closest('a'))return;const w=S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id);w.got=!w.got;save();render();if(w.got)toast('Conquistado!')},
