@@ -1594,7 +1594,15 @@ function changeAuth(){
 }
 function start(){
  $('#login').hidden=true;$('#login').innerHTML='';started=true;persist();
- const h=location.hash.slice(1);tab=TABS.some(t=>t[0]===h)?h:'agenda';render();toToday();
+ // app aberto do zero: sempre começa na Agenda, semana de hoje, no topo.
+ // se só recarregou rapidinho (mesma sessão), volta para onde estava.
+ let warm=false;try{warm=sessionStorage.getItem('ma.warm')==='1'}catch(e){}
+ if(!warm){ui.view='semana';ui.filter='todos';ui.cur=today();ui.sel=today();saveUI();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+ try{sessionStorage.setItem('ma.warm','1')}catch(e){}
+ const h=location.hash.slice(1);tab=TABS.some(t=>t[0]===h)?h:'agenda';render();
+ let y=0;try{y=+sessionStorage.getItem('ma.y')||0}catch(e){}
+ if(warm&&y)requestAnimationFrame(()=>scrollTo(0,y));else{scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0))}
+ addEventListener('pagehide',()=>{try{sessionStorage.setItem('ma.y',String(scrollY))}catch(e){}});
  setTimeout(tick,1500);
 }
 
