@@ -452,7 +452,10 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .mrow:last-child{border:0}
 .panel.note{padding:8px 16px}
 .panel.note>.empty{padding:10px 0}
-.igrp{margin-bottom:8px}.igrp .subh small{color:var(--mute);font-weight:700;margin-left:4px}
+.igrp{margin-bottom:8px}
+.igrp .subh{font-size:calc(22px*var(--fs));font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.igrp .subh::before{content:'';width:5px;height:.95em;border-radius:3px;background:var(--mus)}
+.igrp .subh small{font-size:calc(13px*var(--fs));color:var(--mute);font-weight:700;background:color-mix(in srgb,var(--ink) 8%,var(--card));padding:2px 9px;border-radius:99px}
 .ideas .idrop{border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;break-inside:avoid}
 .mrow span.ogrip{flex:none;font-weight:400}
 .mrow .ogrip{opacity:.5}
