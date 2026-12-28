@@ -452,6 +452,8 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .mrow:last-child{border:0}
 .panel.note{padding:8px 16px}
 .panel.note>.empty{padding:10px 0}
+.igrp{margin-bottom:8px}.igrp .subh small{color:var(--mute);font-weight:700;margin-left:4px}
+.ideas .idrop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;break-inside:avoid}
 .mrow span.ogrip{flex:none;font-weight:400}
 .mrow .ogrip{opacity:.5}
 .irow span{cursor:pointer}
@@ -799,7 +801,7 @@ function render(){
  const c=counts();
  $('#tabs').innerHTML=TABS.map(([k,n,i])=>`<a href="#${k}" ${tab===k?'aria-current="page"':''}>${ic(i)}${n}${c[k]!==undefined&&c[k]!==''&&c[k]!==0?`<small>${c[k]}</small>`:''}</a>`).join('');
  $$('#filter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ui.filter));
- {const b3=$('#filter [data-v=trabalho]');if(b3)b3.textContent=tab==='ideias'?'Faculdade':'Trabalho'}
+ {const b3=$('#filter [data-v=trabalho]');if(b3)b3.textContent='Trabalho';const fz=$('#filter');if(fz)fz.style.display=tab==='ideias'?'none':''}
  const d=pd(today()),ds=`${WDL[d.getDay()]}, ${d.getDate()} de ${MO[d.getMonth()]}`;$('#hdate').textContent=ds;$('#hdate2').textContent=ds;
  $('#ttl').textContent=TABS.find(x=>x[0]===tab)[1];const au=getAuth();$('#who').textContent=au?'Conectada como '+au.user:'';
  const sample=S.sample?`<div class="sample">${ic('idea')}<span>Você está vendo dados de exemplo para conhecer o app.</span><button data-act="clearSample">Começar do zero</button></div>`:'';
@@ -955,14 +957,15 @@ const IAREA={pessoal:'Pessoal',faculdade:'Faculdade'};
 const iWant=()=>ui.filter==='trabalho'?'faculdade':ui.filter;
 function vIdeas(){
  const q=(ui.iq||'').toLowerCase();
- if(ui.filter==='trabalho')ideaArea='faculdade';else if(ui.filter==='pessoal')ideaArea='pessoal';
- const l=S.ideas.filter(i=>(ui.filter==='todos'||(i.area||'pessoal')===iWant())&&(!q||i.text.toLowerCase().includes(q))).sort(ideaKey);
- return `<form class="ideain" id="ideaF" data-key="idea"><textarea placeholder="Solta aqui o que tá na cabeça…" aria-label="Nova ideia" rows="2"></textarea>
- <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>
- <div class="tools"><input type="search" id="iq" placeholder="Buscar nas ideias" value="${esc(ui.iq||'')}" aria-label="Buscar ideias"><span class="empty">${l.length} ${l.length===1?'ideia':'ideias'} · clique no texto para editar</span></div>
- <div class="ideas" data-drop="ideas" data-kind="o" data-coll="ideas" data-free="1">${l.map(i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}" data-drag="o:ideas:${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
-  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time>${i.area?`<span class="atag">${IAREA[i.area]||''}</span>`:''}<button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Prioridade" title="Prioridade (amarelo) ou normal (cinza)">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`).join('')}</div>
- ${l.length?'':'<p class="empty">Nenhuma ideia por aqui ainda.</p>'}`;
+ const l=S.ideas.filter(i=>!q||i.text.toLowerCase().includes(q)).sort(ideaKey);
+ const card=i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}" data-drag="o:ideas:${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
+  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time><button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Prioridade" title="Prioridade (amarelo) ou normal (cinza)">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`;
+ const grp=a=>{const g=l.filter(i=>(i.area||'pessoal')===a);return `<div class="igrp"><h3 class="subh">${IAREA[a]} <small>${g.length}</small></h3><div class="ideas" data-drop="ideas-${a}" data-kind="o" data-coll="ideas" data-area="${a}" data-free="1">${g.map(card).join('')||`<p class="empty idrop">${q?'Nada encontrado aqui.':'Arraste uma ideia para cá.'}</p>`}</div></div>`};
+ const F=`<form class="ideain" id="ideaF" data-key="idea"><textarea placeholder="Solta aqui o que tá na cabeça…" aria-label="Nova ideia" rows="2"></textarea>
+ <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>`;
+ return F+`
+ <div class="tools"><input type="search" id="iq" placeholder="Buscar nas ideias" value="${esc(ui.iq||'')}" aria-label="Buscar ideias"><span class="empty">${l.length} ${l.length===1?'ideia':'ideias'} · segure ≡ e arraste para Pessoal ou Faculdade</span></div>
+ ${grp('pessoal')}${grp('faculdade')}`;
 }
 
 /* ---------- wishlist ---------- */
@@ -1418,7 +1421,8 @@ function endDrag(){
  if(drag.id[0]==='o'){const [,coll]=drag.id.split(':'),C=OCOLL[coll];if(!C){render();return}
   const ids=$$(`[data-drag^="o:${coll}:"]`).map(n=>n.dataset.drag.split(':')[2]);
   const full=C.list().slice().sort(C.key),shown=full.filter(x=>ids.includes(x.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));let k=0;
-  const out=full.map(x=>ids.includes(x.id)?shown[k++]:x);out.forEach((x,i)=>x.order=i);C.set(out);save();render();return}
+  const out=full.map(x=>ids.includes(x.id)?shown[k++]:x);out.forEach((x,i)=>x.order=i);
+  {const zz=drag.el.closest('[data-drop]'),it=C.list().find(x=>x.id===drag.id.split(':')[2]);if(zz&&zz.dataset.area&&it&&it.area!==zz.dataset.area){it.area=zz.dataset.area;toast('Ideia movida para '+(IAREA[it.area]||it.area))}}C.set(out);save();render();return}
  if(drag.id[0]==='w'){const ids=$$('[data-drag^="w:"]').map(n=>n.dataset.drag.slice(2));ids.forEach((id,i)=>{const w=S.wish.find(x=>x.id===id);if(w)w.order=i});save();render();return}
  if(drag.id[0]==='h'){const h=S.habits.find(x=>x.id===drag.el.dataset.id);if(h&&z.dataset.area)h.area=z.dataset.area;
   const ids=$$('[data-drag^="h:"]').map(n=>n.dataset.id),shown=S.habits.filter(x=>ids.includes(x.id)).sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));let k=0;
