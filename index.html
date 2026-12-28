@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--fs:.9;color-scheme:light;--bg:#F4F7F5;--card:#fff;--ink:#1C1C1C;--mute:#6c6876;--line:#e1e4e2;--soft:#eaedeb;--work:#474350;--pers:#FFC857;--mus:#FFC857;--tau:#474350;--blk:#1C1C1C;--hero:#474350;--on:#1C1C1C;--prova:#E4572E;--shadow:0 1px 2px rgba(28,28,28,.06),0 6px 20px rgba(28,28,28,.05)}
+:root{--fs:.9;color-scheme:light;--bg:#F4F7F5;--card:#fff;--ink:#1C1C1C;--mute:#6c6876;--line:#e1e4e2;--soft:#eaedeb;--work:#474350;--pers:#FFC857;--mus:#FFC857;--tau:#474350;--blk:#1C1C1C;--hero:#474350;--on:#1C1C1C;--prova:#FF3B30;--shadow:0 1px 2px rgba(28,28,28,.06),0 6px 20px rgba(28,28,28,.05)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#131315;--card:#1e1d22;--ink:#F4F7F5;--mute:#a8a3b3;--line:#2d2b33;--soft:#29272f;--work:#a59dbd;--shadow:none}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#131315;--card:#1e1d22;--ink:#F4F7F5;--mute:#a8a3b3;--line:#2d2b33;--soft:#29272f;--work:#a59dbd;--shadow:none}
 :root[data-pal=oceano]{--mus:#5AAEEA;--pers:#5AAEEA;--on:#0B1F3A;--tau:#16365E;--hero:#0F2A4A;--blk:#0B1F3A;--work:#1E4C80}
@@ -26,7 +26,7 @@
 :root[data-pal=noite]{--mus:#3D8BFF;--pers:#3D8BFF;--on:#ffffff;--tau:#1F2530;--hero:#111418;--blk:#0B0C0F;--work:#2E3A4C}
 @media(prefers-color-scheme:dark){:root[data-pal=noite]:not([data-theme=light]){--work:#8FA8C8;--hero:#1B2230}}
 :root[data-pal=noite][data-theme=dark]{--work:#8FA8C8;--hero:#1B2230}
-:root[data-pal=vinho]{--mus:#E8506B;--pers:#E8506B;--on:#ffffff;--tau:#7A1F33;--hero:#5C1424;--blk:#3A0B16;--work:#8E2A3C;--prova:#F0932B}
+:root[data-pal=vinho]{--mus:#E8506B;--pers:#E8506B;--on:#ffffff;--tau:#7A1F33;--hero:#5C1424;--blk:#3A0B16;--work:#8E2A3C}
 @media(prefers-color-scheme:dark){:root[data-pal=vinho]:not([data-theme=light]){--work:#E895A3;--hero:#6E1A2C}}
 :root[data-pal=vinho][data-theme=dark]{--work:#E895A3;--hero:#6E1A2C}
 :root[data-pal=lavanda]{--mus:#B79CF2;--pers:#B79CF2;--on:#1E1433;--tau:#4A3577;--hero:#3B2A63;--blk:#22173A;--work:#5B4490}
@@ -666,14 +666,14 @@ const hfg=c=>(HCOLORS.find(x=>x[0]===c)||HCOLORS[0])[1];
 
 const TYPES={
  tarefa:{n:'Tarefa',c:null},
- compromisso:{n:'Compromisso',c:'#8E7CC3'},
+ compromisso:{n:'Compromisso',c:'#5AC8FA'},
  prova:{n:'Prova',c:'var(--prova)'},
- aps:{n:'APS / entrega',c:'#3E8E9E'},
- evento:{n:'Evento',c:'#D96C9A'},
- lembrete:{n:'Lembrete',c:'#6B9AC4'}
+ aps:{n:'APS / entrega',c:'#FF9500'},
+ evento:{n:'Evento',c:'#AF52DE'},
+ lembrete:{n:'Lembrete',c:'#34C759'}
 };
 const areaC=a=>a==='trabalho'?'var(--work)':'var(--pers)';
-const tcol=t=>TYPES[t.type]?.c||areaC(t.area);
+const tcol=t=>TYPES[t.type]?.c||(t.area==='trabalho'?'var(--work)':'#FFCC00');
 const AREA={pessoal:'Pessoal',trabalho:'Trabalho'};
 const REPS={none:'Não repete',daily:'Todo dia',weekdays:'Dias úteis (seg–sex)',weekly:'Toda semana',monthly:'Todo mês'};
 const REMS={'':'Sem lembrete','0':'Na hora','10':'10 min antes','30':'30 min antes','60':'1 hora antes','120':'2 horas antes','1440':'1 dia antes','2880':'2 dias antes'};
@@ -917,7 +917,7 @@ function vMonth(){
   cells+=`<div class="cell${[0,6].includes(pd(d).getDay())?' we':''}${ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="list">${items.slice(0,4).map(mi).join('')}</div>${items.length>4?`<span class="more m4">+${items.length-4}</span>`:''}${items.length>3?`<span class="more m3">+${items.length-3}</span>`:''}</div>`;
  }
  return `<div class="mhead">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<div>${x}</div>`).join('')}</div><div class="month lite${ui.mdots?' dots':''}">${cells}</div>
- <div class="keys">${Object.entries(TYPES).map(([k,v])=>`<span style="--tc:${v.c||'var(--pers)'}"><i></i>${k==='tarefa'?'Tarefa pessoal':v.n}</span>`).join('')}<span style="--tc:var(--work)"><i></i>Tarefa de trabalho</span></div>
+ <div class="keys">${Object.entries(TYPES).map(([k,v])=>`<span style="--tc:${v.c||'#FFCC00'}"><i></i>${k==='tarefa'?'Tarefa pessoal':v.n}</span>`).join('')}<span style="--tc:var(--work)"><i></i>Tarefa de trabalho</span></div>
  ${selDay()}`;
 }
 function selDay(){const sd=pd(ui.sel),so=occ(ui.sel);
@@ -1181,7 +1181,7 @@ function taskForm(t,preset={}){
  modal(`<form id="tf"><h2>${isNew?'Novo item':'Editar'}<button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></h2>
  <div class="fl"><label for="f-title">O quê?</label><input id="f-title" name="title" value="${esc(t.title)}" placeholder="Ex.: Prova de Anatomia" required></div>
  <div class="fl"><span>Área</span>${chips('area',[{v:'pessoal',n:'Pessoal',c:'var(--pers)',html:'<i></i>Pessoal'},{v:'trabalho',n:'Trabalho',c:'var(--work)',html:'<i></i>Trabalho'}],t.area)}</div>
- <div class="fl"><span>Tipo (define a cor no calendário)</span>${chips('type',Object.entries(TYPES).map(([k,v])=>({v:k,n:v.n,c:v.c||'var(--pers)',html:`<i></i>${v.n}`})),t.type)}</div>
+ <div class="fl"><span>Tipo (define a cor no calendário)</span>${chips('type',Object.entries(TYPES).map(([k,v])=>({v:k,n:v.n,c:v.c||'#FFCC00',html:`<i></i>${v.n}`})),t.type)}</div>
  <div class="row2"><div class="fl"><label for="f-date">Data</label><input id="f-date" type="date" name="date" value="${esc(t.date)}" required></div><div class="fl"><label for="f-time">Horário</label><input id="f-time" type="time" name="time" value="${esc(t.time||'')}"></div></div>
  <div class="row2"><div class="fl"><label for="f-end">Até (vários dias)</label><input id="f-end" type="date" name="end" value="${esc(t.end||'')}"><span class="hint">Para semana de provas, viagens, férias…</span></div>
  <div class="fl"><label for="f-rep">Repetir</label><select id="f-rep" name="rep">${Object.entries(REPS).map(([k,v])=>`<option value="${k}" ${t.rep===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
