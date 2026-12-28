@@ -357,6 +357,8 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .ideain textarea{background:transparent;border:0;color:#F4F7F5;font-size:max(16px,calc(20px*var(--fs)));font-weight:600;min-height:80px;padding:4px}
 .ideain textarea::placeholder{color:#8f8a99}
 .ideain .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ideain .row{justify-content:flex-start}.ideain .row .btn{margin-left:auto}
+.ipri .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}.ipri .dot.g{background:#9a96a3}.ipri .dot.y{background:var(--mus)}
 .ideain .seg{background:#2c2b31}.ideain .seg button{color:#bdb8c7}.ideain .seg button[aria-pressed=true]{background:var(--tau);color:#fff}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
 .tools input{max-width:320px}
@@ -955,17 +957,17 @@ function vHabits(){
 }
 
 /* ---------- ideas ---------- */
-let ideaArea='pessoal';
+let ideaArea='pessoal',ideaPri=false;
 const IAREA={pessoal:'Pessoal',faculdade:'Faculdade'};
 const iWant=()=>ui.filter==='trabalho'?'faculdade':ui.filter;
 function vIdeas(){
  const q=(ui.iq||'').toLowerCase();
  const l=S.ideas.filter(i=>!q||i.text.toLowerCase().includes(q)).sort(ideaKey);
  const card=i=>`<article class="idea c-${i.color||'card'}" data-id="${i.id}" data-drag="o:ideas:${i.id}"><div class="itx" contenteditable="true" data-idea="${i.id}" spellcheck="true">${esc(i.text)}</div>
-  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time><button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="icolor" aria-label="Prioridade" title="Prioridade (amarelo) ou normal (cinza)">${ic('drop2')}</button><button class="ib" data-act="itask" aria-label="Virar tarefa">${ic('cal')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`;
+  <div class="ifoot"><time>${new Date(i.at).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</time><button class="ib${i.pin?' on':''}" data-act="ipin" aria-label="Fixar">${ic('pin')}</button><button class="ib" data-act="idel" aria-label="Apagar">${ic('trash')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div></article>`;
  const grp=a=>{const g=l.filter(i=>(i.area||'pessoal')===a);return `<div class="igrp"><h3 class="subh">${IAREA[a]} <small>${g.length}</small></h3><div class="ideas" data-drop="ideas-${a}" data-kind="o" data-coll="ideas" data-area="${a}" data-free="1">${g.map(card).join('')||`<p class="empty idrop">${q?'Nada encontrado aqui.':'Arraste uma ideia para cá.'}</p>`}</div></div>`};
  const F=`<form class="ideain" id="ideaF" data-key="idea"><textarea placeholder="Solta aqui o que tá na cabeça…" aria-label="Nova ideia" rows="2"></textarea>
- <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>`;
+ <div class="row"><div class="seg" role="group" aria-label="Área da ideia">${['pessoal','faculdade'].map(a=>`<button type="button" data-act="ideaArea" data-v="${a}" aria-pressed="${ideaArea===a}">${IAREA[a]}</button>`).join('')}</div><div class="seg ipri" role="group" aria-label="Cor da ideia"><button type="button" data-act="ideaPri" data-v="0" aria-pressed="${!ideaPri}"><i class="dot g"></i>Normal</button><button type="button" data-act="ideaPri" data-v="1" aria-pressed="${ideaPri}"><i class="dot y"></i>Prioridade</button></div><button class="btn">${ic('plus')}Guardar ideia</button></div></form>`;
  return F+`
  <div class="tools"><input type="search" id="iq" placeholder="Buscar nas ideias" value="${esc(ui.iq||'')}" aria-label="Buscar ideias"><span class="empty">${l.length} ${l.length===1?'ideia':'ideias'} · segure ≡ e arraste para Pessoal ou Faculdade</span></div>
  ${grp('pessoal')}${grp('faculdade')}`;
@@ -1472,6 +1474,7 @@ const A={
  hab:b=>{const h=S.habits.find(x=>x.id===b.closest('[data-id]').dataset.id),d=b.dataset.d;if(h.log[d])delete h.log[d];else h.log[d]=1;save();render()},
  newHabit:()=>habitForm(),
  editHabit:b=>habitForm(S.habits.find(x=>x.id===b.closest('[data-id]').dataset.id)),
+ ideaPri:b=>{ideaPri=b.dataset.v==='1';$$('[data-act=ideaPri]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
  ideaArea:b=>{ideaArea=b.dataset.v;$$('[data-act=ideaArea]').forEach(x=>x.setAttribute('aria-pressed',x===b))},
  ipin:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);i.pin=!i.pin;save();render()},
  icolor:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);i.color=i.color==='mus'?'card':'mus';save();render();toast(i.color==='mus'?'Marcada como prioridade':'Ideia normal')},
@@ -1521,7 +1524,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('submit',e=>{
  const f=e.target;if(f.closest('#layer'))return;e.preventDefault();
  if(f.dataset.qa){const i=f.querySelector('input');if(i.value.trim())quick(i.value,f.dataset.qa,f.dataset.area);return}
- if(f.id==='ideaF'){const ta=f.querySelector('textarea'),v=ta.value.trim();if(!v)return;S.ideas.push({id:uid(),text:v,color:'card',pin:false,area:ideaArea,at:Date.now(),order:S.ideas.some(x=>x.order!=null)?minOrder(S.ideas)-1:undefined});save();render();toast('Ideia guardada');return}
+ if(f.id==='ideaF'){const ta=f.querySelector('textarea'),v=ta.value.trim();if(!v)return;S.ideas.push({id:uid(),text:v,color:ideaPri?'mus':'card',pin:false,area:ideaArea,at:Date.now(),order:S.ideas.some(x=>x.order!=null)?minOrder(S.ideas)-1:undefined});save();render();toast('Ideia guardada');return}
  if(f.id==='wishF'){const n=f.name.value.trim();if(!n)return;{const it={id:uid(),name:n,price:money(f.price.value),link:f.link.value.trim(),prio:f.prio.value,got:false,at:Date.now()};const op=S.wish.filter(w=>!w.got).sort((a,b)=>wKey(a)-wKey(b));if(op.some(w=>w.order!=null)){let k=-1;op.forEach((w,i)=>{if(WPO[w.prio]<=WPO[it.prio])k=i});op.splice(k+1,0,it);op.forEach((w,i)=>w.order=i)}S.wish.push(it)}save();render();$('#wishF input').focus();return}
  if(f.id==='incF'){const n=f.name.value.trim();if(!n)return;const l=S.wallet.incomes||(S.wallet.incomes=[]);l.push({id:uid(),name:n,val:money(f.val.value),order:l.reduce((m,x)=>Math.max(m,x.order??-1),-1)+1});save();render();$('#incF input').focus();return}
  if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;S.market.push({id:uid(),name:n,qty:'',done:false,order:S.market.some(x=>x.order!=null)?S.market.reduce((m,x)=>Math.max(m,x.order??-1),-1)+1:undefined});save();render();$('#mkF input').focus()}
