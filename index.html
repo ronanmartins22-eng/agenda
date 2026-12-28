@@ -263,6 +263,34 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .month.wk .cell .n{margin-bottom:6px}
 .month.wk .cell .list{gap:5px}
 .month.wk .mi{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3;overflow-wrap:anywhere}
+.mhd{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.mhd h2{font-size:calc(clamp(26px,3vw,34px)*var(--fs));font-weight:800;letter-spacing:-.02em;margin-right:auto;line-height:1.1}
+.mhd h2 small{font-size:1em;font-weight:700;color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.mar{display:flex;gap:6px;align-items:center}
+.ib.rnd{border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.mchips span{font-size:calc(12px*var(--fs));font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);display:inline-flex;gap:6px;align-items:center}
+.mchips i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mvb{gap:8px}
+/* mês com visual leve */
+.month.lite{border:0;box-shadow:none;background:transparent;border-radius:0;overflow:visible}
+.month.lite .cell{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:transparent}
+.month.lite .cell.we{background:color-mix(in srgb,var(--work) 7%,transparent)}
+.month.lite .cell.out{background:transparent}
+.month.lite .cell.out .n{color:color-mix(in srgb,var(--mute) 55%,transparent)}
+.month.lite .cell.out .mi{opacity:.45}
+.month.lite .cell .n{align-self:center;min-width:24px;height:24px;line-height:24px;text-align:center;padding:0 4px;font-weight:600}
+.month.lite .cell.today .n{background:var(--ink);color:var(--card);font-weight:800}
+.month.lite .cell.sel{box-shadow:none}
+.month.lite .cell.sel .n{box-shadow:0 0 0 2px var(--mus)}
+.month.lite .cell.sel::after{top:2px;right:1px;width:14px;height:14px;line-height:14px;font-size:12px}
+.month.lite .mi{background:color-mix(in srgb,var(--tc) 15%,transparent);border-left:3px solid var(--tc);border-radius:3px;padding-left:4px}
+.month.lite .mi.tm::before{display:none}
+/* modo pontinhos */
+.month.dots .cell{min-height:58px;align-items:center;padding:6px 2px;gap:4px}
+.mdots{display:flex;gap:3px;justify-content:center;flex-wrap:wrap;max-width:40px}
+.mdots i{width:6px;height:6px;border-radius:50%;background:var(--tc)}
+.mdots i.d{opacity:.35}
 .keys{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 2px 0;font-size:calc(13px*var(--fs));color:var(--mute)}
 .keys span{display:inline-flex;align-items:center;gap:6px}
 .keys i{width:10px;height:10px;border-radius:3px;background:var(--tc)}
@@ -800,6 +828,17 @@ function vAgenda(){
  else if(ui.view==='semana'){const s=mon(cur);navLab=`${f2(s)} – ${f2(add(s,6))}`;inNow=T0>=s&&T0<=add(s,6)}
  else{navLab=cap(MO[d.getMonth()])+(d.getFullYear()!==pd(T0).getFullYear()?' '+d.getFullYear():'');inNow=ym(cur)===ym(T0)}
  const body=ui.view==='dia'?vDay():ui.view==='mes'?vMonth():vWeek();
+ const segV=`<div class="seg" role="group" aria-label="Visualização">${[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(([k,n])=>`<button data-act="view" data-v="${k}" aria-pressed="${ui.view===k}">${n}</button>`).join('')}</div>`;
+ if(ui.view==='mes'){
+  const m=ym(cur),seen=new Set(),cnt={all:0,prova:0,evento:0,aps:0};
+  for(let i=1;i<=dim(m);i++)occ(`${m}-${pad(i)}`).forEach(o=>{if(seen.has(o.t.id))return;seen.add(o.t.id);cnt.all++;if(cnt[o.t.type]!=null)cnt[o.t.type]++});
+  const pl=(n,a,b)=>`${n} ${n===1?a:b}`;
+  const chipsM=[`<span>${pl(cnt.all,'item','itens')} no mês</span>`,cnt.prova?`<span style="--c:var(--prova)"><i></i>${pl(cnt.prova,'prova','provas')}</span>`:'',cnt.evento?`<span style="--c:${TYPES.evento.c}"><i></i>${pl(cnt.evento,'evento','eventos')}</span>`:'',cnt.aps?`<span style="--c:${TYPES.aps.c}"><i></i>${pl(cnt.aps,'entrega','entregas')}</span>`:''].join('');
+  return `<div class="ag"><aside class="side">${hero()}${habMini()}</aside><section>
+  <div class="mhd"><h2>${cap(MO[d.getMonth()])} <small>${d.getFullYear()}</small></h2><div class="mar">${inNow?'':`<button class="btn navtoday" data-act="goToday">Hoje</button>`}<button class="ib rnd" data-act="step" data-v="-1" aria-label="Mês anterior">${ic('l')}</button><button class="ib rnd" data-act="step" data-v="1" aria-label="Próximo mês">${ic('r')}</button></div></div>
+  <div class="mchips">${chipsM}</div>
+  <div class="vbar mvb">${segV}<div class="seg" role="group" aria-label="Jeito de mostrar o mês"><button data-act="mdots" data-v="0" aria-pressed="${!ui.mdots}">Detalhado</button><button data-act="mdots" data-v="1" aria-pressed="${!!ui.mdots}">Pontinhos</button></div></div>${body}</section></div>`;
+ }
  return `<div class="ag"><aside class="side">${hero()}${habMini()}</aside><section>
   <div class="vbar"><h2>${title}</h2>
    <div class="seg" role="group" aria-label="Visualização">${[['dia','Dia'],['semana','Semana'],['mes','Mês']].map(([k,n])=>`<button data-act="view" data-v="${k}" aria-pressed="${ui.view===k}">${n}</button>`).join('')}</div>
@@ -874,9 +913,10 @@ function vMonth(){
  for(let i=0;i<weeks*7;i++){
   const d=add(start,i),os=occ(d);
   const items=[...os.filter(o=>!o.t.time),...os.filter(o=>o.t.time).sort((a,b)=>a.t.time.localeCompare(b.t.time))];
+  if(ui.mdots){cells+=`<div class="cell${[0,6].includes(pd(d).getDay())?' we':''}${ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="mdots">${items.slice(0,5).map(o=>`<i class="${o.done?'d':''}" style="--tc:${tcol(o.t)}"></i>`).join('')}</div></div>`;continue}
   cells+=`<div class="cell${[0,6].includes(pd(d).getDay())?' we':''}${ym(d)!==m?' out':''}${d===t?' today':''}${d===ui.sel?' sel':''}" data-drop="${d}" data-act="pick" data-d="${d}" role="button" tabindex="0" aria-label="${pd(d).getDate()} de ${MO[pd(d).getMonth()]}, ${os.length} itens"><span class="n">${pd(d).getDate()}</span><div class="list">${items.slice(0,4).map(mi).join('')}</div>${items.length>4?`<span class="more m4">+${items.length-4}</span>`:''}${items.length>3?`<span class="more m3">+${items.length-3}</span>`:''}</div>`;
  }
- return `<div class="mhead">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<div>${x}</div>`).join('')}</div><div class="month">${cells}</div>
+ return `<div class="mhead">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(x=>`<div>${x}</div>`).join('')}</div><div class="month lite${ui.mdots?' dots':''}">${cells}</div>
  <div class="keys">${Object.entries(TYPES).map(([k,v])=>`<span style="--tc:${v.c||'var(--pers)'}"><i></i>${k==='tarefa'?'Tarefa pessoal':v.n}</span>`).join('')}<span style="--tc:var(--work)"><i></i>Tarefa de trabalho</span></div>
  ${selDay()}`;
 }
@@ -1395,6 +1435,15 @@ function endDrag(){
  save();render();
 }
 
+/* ---------- deslizar para mudar o mês ---------- */
+let sw=null;
+document.addEventListener('touchstart',e=>{sw=null;if(tab!=='agenda'||ui.view!=='mes'||e.touches.length>1)return;if(!e.target.closest('.month'))return;sw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}},{passive:true});
+document.addEventListener('touchend',e=>{if(!sw)return;const s0=sw;sw=null;if(drag)return;const t=e.changedTouches[0],dx=t.clientX-s0.x,dy=t.clientY-s0.y;
+ if(Math.abs(dx)<55||Math.abs(dy)>Math.abs(dx)*.7||Date.now()-s0.t>900)return;suppress=true;setTimeout(()=>suppress=false,400);monthSlide(dx<0?1:-1)},{passive:true});
+function monthSlide(n){const m=$('.month');if(m){m.style.transition='transform .16s ease,opacity .16s';m.style.transform=`translateX(${-n*30}%)`;m.style.opacity='0'}
+ setTimeout(()=>{ui.cur=addM(ym(ui.cur),n)+'-01';ui.sel=ui.cur;render();const k=$('.month');if(!k)return;k.style.transition='none';k.style.transform=`translateX(${n*30}%)`;k.style.opacity='0';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{k.style.transition='transform .2s ease,opacity .2s';k.style.transform='';k.style.opacity=''}))},150)}
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{if(suppress){e.stopPropagation();e.preventDefault();suppress=false}},true);
 const A={
@@ -1402,6 +1451,7 @@ const A={
  filterDay:b=>{ui.filter=ui.filter===b.dataset.v?'todos':b.dataset.v;ui.view='dia';ui.cur=today();render()},
  view:b=>{ui.view=b.dataset.v;if(ui.view==='mes')ui.sel=ui.cur;render();toToday()},
  step:b=>{const n=+b.dataset.v;if(ui.view==='dia')ui.cur=add(ui.cur,n);else if(ui.view==='semana'){ui.cur=add(ui.cur,7*n);ui.sel=add(ui.sel,7*n)}else{ui.cur=addM(ym(ui.cur),n)+'-01';ui.sel=ui.cur}render()},
+ mdots:b=>{ui.mdots=b.dataset.v==='1';render()},
  goToday:()=>{ui.cur=today();ui.sel=today();render();toToday()},
  pick:b=>{if(b.dataset.d===ui.sel&&b.classList.contains('cell')){taskForm(null,{date:b.dataset.d});return}ui.sel=b.dataset.d;ui.cur=b.dataset.d;render.free=1;render();setTimeout(()=>{const s=$('.seldays');if(s&&s.getBoundingClientRect().top>innerHeight-120)s.scrollIntoView({behavior:'smooth',block:'nearest'})},0)},
  tog:b=>{const h=b.closest('[data-id]'),t=S.tasks.find(x=>x.id===h.dataset.id);if(!t)return;toggle(t,h.dataset.d);save();render()},
