@@ -422,6 +422,30 @@ body.lift .dragghost{transform:scale(1.06) rotate(-1deg);box-shadow:0 10px 24px 
 .mk .panel{padding:14px 16px}
 .mrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .mrow:last-child{border:0}
+.panel.note{padding:8px 16px}
+.panel.note>.empty{padding:10px 0}
+.mrow span.ogrip{flex:none;font-weight:400}
+.mrow .ogrip{opacity:.5}
+.irow span{cursor:pointer}
+.irow b{font-weight:800;white-space:nowrap}
+.itot{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;border-top:2px solid var(--line);font-weight:800}
+.itot span{color:var(--mute);font-size:calc(13px*var(--fs))}
+.wlist,.wgot{display:grid;gap:6px;padding:8px 0}
+.wgot{border-top:1px solid var(--line)}
+.wgot>small{color:var(--mute);font-weight:700;font-size:calc(12px*var(--fs))}
+.wrow{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink);min-height:46px}
+.wrow.pri{background:var(--mus);color:var(--on)}
+.wrow .chk{--c:currentColor}
+.wrow.done .chk{background:currentColor}
+.wrow.done .chk svg{color:var(--card)}
+.wrow.pri.done .chk svg{color:var(--mus)}
+.wrow .wn{flex:1;font-weight:600;overflow-wrap:anywhere;cursor:pointer;line-height:1.3}
+.wrow .wlk{display:inline-grid;vertical-align:-3px;opacity:.7}.wrow .wlk svg{width:15px;height:15px}
+.wrow .wp{font-weight:800;white-space:nowrap;font-size:calc(14px*var(--fs))}
+.wrow .ib{width:34px;height:34px;opacity:.65;color:inherit}
+.wrow .ogrip{width:30px;height:34px}
+.wrow.done{opacity:.55}.wrow.done .wn{text-decoration:line-through}
+.wrow.ph{opacity:.35}
 .mrow .chk{--c:var(--ink)}
 .mrow span{flex:1;font-weight:600;overflow-wrap:anywhere}
 .mrow small{color:var(--mute);font-weight:600}
@@ -629,10 +653,10 @@ const MCATS=['Hortifruti','Açougue e peixaria','Padaria','Laticínios e frios',
 
 /* ---------- state ---------- */
 const K='minha-agenda.v1',KU='minha-agenda.ui';
-const DEF=()=>({v:1,tasks:[],habits:[],ideas:[],wish:[],market:[],pays:[],wallet:{accts:[],goals:[]},notified:{},set:{habTime:'21:00',payDays:1,defRemind:'30'},sample:false});
+const DEF=()=>({v:1,tasks:[],habits:[],ideas:[],wish:[],market:[],pays:[],wallet:{accts:[],goals:[],incomes:[]},notified:{},set:{habTime:'21:00',payDays:1,defRemind:'30'},sample:false});
 let S,ui,started=false;
 function load(){
- try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.tasks)){const d=DEF();(s.pays||[]).forEach(p=>{if(!p.since)p.since=ym(today())});s.wallet=Object.assign({accts:[],goals:[]},s.wallet||{});(s.ideas||[]).forEach(i=>{if(i.area==='trabalho')i.area='faculdade'});return Object.assign(d,s,{set:Object.assign(d.set,s.set||{})})}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.tasks)){const d=DEF();(s.pays||[]).forEach(p=>{if(!p.since)p.since=ym(today())});s.wallet=Object.assign({accts:[],goals:[],incomes:[]},s.wallet||{});(s.ideas||[]).forEach(i=>{if(i.area==='trabalho')i.area='faculdade'});return Object.assign(d,s,{set:Object.assign(d.set,s.set||{})})}}catch(e){}
  return seed();
 }
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(K,j)}catch(e){}clearTimeout(save.t);save.t=setTimeout(()=>idb('readwrite',st=>st.put(j,'state')).catch(()=>{}),400)}
@@ -735,7 +759,7 @@ function quick(text,d,area){
 }
 
 /* ---------- render: shell ---------- */
-const TABS=[['agenda','Agenda','agenda'],['pagamentos','Pagamentos','money'],['carteira','Carteira','wallet'],['habitos','Hábitos','habit'],['ideias','Ideias','idea'],['wishlist','Wishlist','heart'],['mercado','Mercado','cart'],['concluidas','Concluídas','done']];
+const TABS=[['agenda','Agenda','agenda'],['pagamentos','Pagamentos','money'],['carteira','Carteira','wallet'],['habitos','Hábitos','habit'],['ideias','Ideias','idea'],['wishlist','Wishlist','heart'],['mercado','Mercado','cart']];
 let tab='agenda';
 function counts(){
  const t=today();
@@ -902,7 +926,7 @@ function vIdeas(){
 }
 
 /* ---------- wishlist ---------- */
-const WPO={alta:0,media:1,baixa:2};
+const WPO={alta:0,media:1,baixa:1};
 const oKey=(a,b)=>(a.order??1e9)-(b.order??1e9);
 const ideaKey=(a,b)=>(b.pin-a.pin)||((a.order??-a.at/1e3)-(b.order??-b.at/1e3));
 const minOrder=l=>l.reduce((m,x)=>Math.min(m,x.order??0),0);
@@ -910,18 +934,18 @@ const OCOLL={
  ideas:{list:()=>S.ideas,key:ideaKey,set:l=>S.ideas=l},
  market:{list:()=>S.market,key:oKey,set:l=>S.market=l},
  accts:{list:()=>S.wallet.accts,key:oKey,set:l=>S.wallet.accts=l},
+ incomes:{list:()=>S.wallet.incomes,key:oKey,set:l=>S.wallet.incomes=l},
  goals:{list:()=>S.wallet.goals,key:oKey,set:l=>S.wallet.goals=l}};
 const wKey=w=>w.order!=null?w.order:(WPO[w.prio]??1)*1e6+(w.at||0)/1e7;
 function vWish(){
- const open=S.wish.filter(w=>!w.got),got=S.wish.filter(w=>w.got);
- open.sort((a,b)=>wKey(a)-wKey(b));
+ const open=S.wish.filter(w=>!w.got).sort((a,b)=>wKey(a)-wKey(b)),got=S.wish.filter(w=>w.got);
  const total=open.reduce((a,w)=>a+(+w.price||0),0);
- const c=w=>`<article class="wi ${w.prio||'media'}${w.got?' got':''}" data-id="${w.id}" ${w.got?'':`data-drag="w:${w.id}"`}><div class="wtop"><span class="prio ${w.prio}">${{alta:'Quero muito',media:'Quero',baixa:'Um dia'}[w.prio]}</span>${w.got?'':`<span class="grip wgrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span>`}</div><h3>${esc(w.name)}</h3>
-  <div class="ft"><div class="pr">${w.price?brl(w.price):'—'}</div><span style="flex:1"></span>${w.got?`<button class="btn ghost wundo" data-act="wgot">Desfazer</button>`:`<button class="wbuy" data-act="wgot" aria-label="Comprei" title="Comprei">${ic('check')}</button>`}${w.link?`<a class="ib" href="${esc(/^https?:\/\//.test(w.link)?w.link:'https://'+w.link)}" target="_blank" rel="noopener" aria-label="Abrir link">${ic('link')}</a>`:''}${w.got?'':`<button class="ib" data-act="wgoal" aria-label="Virar meta na Carteira" title="Virar meta na Carteira">${ic('target')}</button>`}<button class="ib" data-act="wedit" aria-label="Editar">${ic('edit')}</button><button class="ib" data-act="wdel" aria-label="Apagar">${ic('trash')}</button></div></article>`;
+ const row=w=>{const pr=w.prio==='alta';return `<div class="wrow${pr?' pri':''}${w.got?' done':''}" data-id="${w.id}" ${w.got?'':`data-drag="w:${w.id}"`}><button class="chk" data-act="wgot" aria-label="${w.got?'Desmarcar':'Marcar como comprado'} ${esc(w.name)}">${w.got?ic('check'):''}</button><span class="wn" data-act="wedit">${esc(w.name)}${w.link?` <a href="${esc(/^https?:\/\//.test(w.link)?w.link:'https://'+w.link)}" target="_blank" rel="noopener" class="wlk" aria-label="Abrir link">${ic('link')}</a>`:''}</span>${w.price?`<b class="wp">${brl(w.price)}</b>`:''}<button class="ib" data-act="wedit" aria-label="Editar">${ic('edit')}</button>${w.got?`<button class="ib" data-act="wdel" aria-label="Apagar">${ic('x')}</button>`:`<span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span>`}</div>`};
  return `<div class="vbar"><h2>Wishlist</h2><span class="pill">${open.length} desejos · ${brl(total)}</span></div>
- <form class="addrow" id="wishF" data-key="wish"><input class="grow" name="name" placeholder="O que você quer?" aria-label="Item" required><input name="price" inputmode="decimal" placeholder="Preço (R$)" aria-label="Preço"><input name="link" placeholder="Link (opcional)" aria-label="Link"><select name="prio" aria-label="Prioridade"><option value="alta">Quero muito</option><option value="media" selected>Quero</option><option value="baixa">Um dia</option></select><button class="btn">${ic('plus')}Adicionar</button></form>
- <div class="wgrid" data-drop="wish" data-kind="w" data-free="1">${open.map(c).join('')||'<p class="empty">Lista vazia. Adicione algo que você quer!</p>'}</div>
- ${got.length?`<h3 class="subh">Conquistados (${got.length})</h3><div class="wgrid">${got.map(c).join('')}</div>`:''}`;
+ <form class="addrow" id="wishF" data-key="wish"><input class="grow" name="name" placeholder="Item" aria-label="Item" required autocomplete="off"><input name="price" inputmode="decimal" placeholder="R$" aria-label="Preço" style="flex:0 1 110px"><select name="prio" aria-label="Prioridade" style="flex:0 1 150px"><option value="media" selected>Normal</option><option value="alta">Prioridade</option></select><input type="hidden" name="link" value=""><button class="btn">${ic('plus')}Adicionar</button></form>
+ <div class="panel note" style="max-width:720px"><div class="wlist" data-drop="wish" data-kind="w">${open.map(row).join('')||'<p class="empty">Lista vazia. Adicione algo que você quer!</p>'}</div>
+ ${got.length?`<div class="wgot"><small>Comprados (${got.length})</small>${got.map(row).join('')}</div>`:''}</div>
+ <div class="keys"><span style="--tc:var(--mus)"><i></i>Prioridade</span><span style="--tc:color-mix(in srgb,var(--ink) 18%,var(--card))"><i></i>Normal</span><span>Toque no nome para editar · segure ≡ para mudar a ordem</span></div>`;
 }
 
 /* ---------- market ---------- */
@@ -929,10 +953,10 @@ function vMarket(){
  const left=S.market.filter(m=>!m.done).length;
  const row=m=>`<div class="mrow${m.done?' done':''}" data-id="${m.id}" data-drag="o:market:${m.id}"><button class="chk" data-act="mtog" aria-label="Marcar ${esc(m.name)}">${m.done?ic('check'):''}</button><span>${esc(m.name)}</span>${m.qty?`<small>${esc(m.qty)}</small>`:''}<button class="ib" data-act="mdel" aria-label="Remover">${ic('x')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div>`;
  const sorted=l=>[...l].sort((a,b)=>(a.done-b.done)||oKey(a,b));
- const body=S.market.length?`<div class="panel" style="max-width:720px" data-drop="market" data-kind="o" data-coll="market"><div class="ph2"><h3>Itens</h3><span>${left}/${S.market.length}</span></div>${sorted(S.market).map(row).join('')}</div>`:'<p class="empty">Lista vazia.</p>';
- return `<div class="vbar"><h2>Lista de mercado</h2><span class="pill">${left} para comprar</span></div>
+ const body=S.market.length?`<div class="panel note" style="max-width:720px" data-drop="market" data-kind="o" data-coll="market">${sorted(S.market).map(row).join('')}</div>`:'<p class="empty">Lista vazia.</p>';
+ return `<div class="vbar"><h2>Mercado</h2><span class="pill">${left} para comprar</span></div>
  <div class="tools"><span style="flex:1"></span><button class="btn ghost" data-act="mcopy">${ic('copy')}Copiar lista</button><button class="btn ghost" data-act="mclear">${ic('trash')}Limpar comprados</button></div>
- <form class="addrow" id="mkF" data-key="mk"><input class="grow" name="name" placeholder="Item (ex.: leite)" aria-label="Item" required autocomplete="off"><input name="qty" placeholder="Qtd." aria-label="Quantidade" style="flex:0 1 110px"><button class="btn">${ic('plus')}Adicionar</button></form>
+ <form class="addrow" id="mkF" data-key="mk"><input class="grow" name="name" placeholder="Item" aria-label="Item" required autocomplete="off" enterkeyhint="done"><button class="btn">${ic('plus')}Adicionar</button></form>
  ${body}`;
 }
 
@@ -982,8 +1006,12 @@ function vWallet(){
  const A=S.wallet.accts.filter(wIn).sort(oKey),G=S.wallet.goals.filter(wIn).sort(oKey),mo=MO[pd(today()).getMonth()];
  const tot=A.reduce((x,a)=>x+(+a.bal||0),0),vr=A.reduce((x,a)=>x+(+a.bal||0)-acBase(a),0);
  const gs=G.reduce((x,g)=>x+(+g.saved||0),0),gt=G.reduce((x,g)=>x+(+g.target||0),0);
+ const I=(S.wallet.incomes||[]).slice().sort(oKey),it=I.reduce((x,r)=>x+(+r.val||0),0);
+ const inc=`<h3 class="subh">Minhas rendas</h3><div class="panel note" style="max-width:720px"><div data-drop="incomes" data-kind="o" data-coll="incomes">${I.map(r=>`<div class="mrow irow" data-id="${r.id}" data-drag="o:incomes:${r.id}"><span data-act="iedit">${esc(r.name)}</span><b>${wv(r.val)}</b><button class="ib" data-act="iedit" aria-label="Editar ${esc(r.name)}">${ic('edit')}</button><span class="grip ogrip" title="Arraste para mudar a ordem" aria-label="Arrastar">${ic('bars3')}</span></div>`).join('')||'<p class="empty">Anote de onde vem seu dinheiro todo mês: salário, extra, bolsa…</p>'}</div>
+ ${I.length?`<div class="itot"><span>Total por mês</span><b>${wv(it)}</b></div>`:''}
+ <form class="addrow" id="incF" data-key="inc" style="margin:10px 0 0"><input class="grow" name="name" placeholder="Ex.: Salário" aria-label="Nome da renda" required autocomplete="off"><input name="val" inputmode="decimal" placeholder="R$" aria-label="Valor por mês" style="flex:0 1 120px"><button class="btn">${ic('plus')}Adicionar</button></form></div>`;
  const pos=A.filter(a=>+a.bal>0).sort((x,y)=>y.bal-x.bal),pt=pos.reduce((x,a)=>x+ +a.bal,0);
- const sum=`<div class="sum"><div><span>Total que você tem</span><b>${wv(tot)}</b><small class="wsm">${A.length?`em ${A.length} ${A.length>1?'lugares':'lugar'}`:'Cadastre onde seu dinheiro está'}</small></div>
+ const sum=`<div class="sum"><div><span>Renda por mês</span><b>${wv(it)}</b><small class="wsm">${I.length?`${I.length} ${I.length>1?'fontes':'fonte'} de renda`:'Anote suas rendas abaixo'}</small></div><div><span>Total que você tem</span><b>${wv(tot)}</b><small class="wsm">${A.length?`em ${A.length} ${A.length>1?'lugares':'lugar'}`:'Cadastre onde seu dinheiro está'}</small></div>
  <div><span>Mudou em ${mo}</span><b style="color:${ui.whide?'inherit':vr>0?'#2f8f5b':vr<0?'#d2452a':'inherit'}">${ui.whide?'•••':(vr?sgn(vr)+brl(Math.abs(vr)):'R$ 0,00')}</b><small class="wsm">comparado ao começo do mês</small></div>
  <div><span>Guardado nas metas</span><b>${wv(gs)}</b>${gt?`<div class="bar wgb"><i style="width:${Math.min(100,gs/gt*100)}%"></i></div><small class="wsm">${Math.round(gs/gt*100)}% de ${wv(gt)}</small>`:'<small class="wsm">Nenhuma meta ainda</small>'}</div></div>`;
  const dist=pt&&pos.length>1?`<div class="wdist" aria-hidden="true">${pos.map(a=>`<i style="flex:${+a.bal};background:${a.color}"></i>`).join('')}</div><div class="wleg">${pos.map(a=>`<span><i style="background:${a.color}"></i>${esc(a.name)} <b>${Math.round(a.bal/pt*100)}%</b></span>`).join('')}</div>`:'';
@@ -1001,6 +1029,7 @@ function vWallet(){
   <div class="gft"><button class="btn dark" data-act="gadd">${ic('plus')}Guardar</button><button class="btn ghost" data-act="gsub">Tirar</button></div></article>`}).join('');
  return `<div class="vbar"><h2>Carteira</h2><button class="ib" data-act="whide" aria-label="${ui.whide?'Mostrar':'Esconder'} valores" title="${ui.whide?'Mostrar':'Esconder'} valores">${ic(ui.whide?'eyeoff':'eye')}</button><button class="btn ghost" data-act="newGoal">${ic('target')}Nova meta</button><button class="btn" data-act="newAcct">${ic('plus')}Novo lugar</button></div>
  ${sum}
+ ${inc}
  <h3 class="subh">Onde está guardado</h3>${dist}
  <div class="acgrid" data-drop="accts" data-kind="o" data-coll="accts" data-free="1">${cards||'<p class="empty">Nenhum lugar ainda. Toque em “Novo lugar” e cadastre, por exemplo, sua conta do banco, a poupança e o dinheiro em mãos.</p>'}</div>
  <h3 class="subh">Metas</h3>
@@ -1179,13 +1208,22 @@ function payForm(p){
   if(!isNew)md.querySelector('#pdel').onclick=()=>confirmBox(`Apagar a conta “${p.name}”?`,()=>{S.pays=S.pays.filter(x=>x!==p);save();render()});
  });
 }
+function incForm(r){
+ modal(`<form><h2>Editar renda<button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></h2>
+ <div class="row2"><div class="fl"><label for="i-n">Nome</label><input id="i-n" name="name" value="${esc(r.name)}" required></div><div class="fl"><label for="i-v">Valor por mês (R$)</label><input id="i-v" name="val" inputmode="decimal" value="${vIn(r.val)}"></div></div>
+ <div class="mact"><button type="button" class="btn danger" id="idel">${ic('trash')}Apagar</button><span class="sp"></span><button class="btn">${ic('check')}Salvar</button></div></form>`,md=>{
+  md.querySelector('form').onsubmit=e=>{e.preventDefault();r.name=fv(md,'name')||r.name;r.val=money(fv(md,'val'));save();close();render()};
+  md.querySelector('#idel').onclick=()=>{keepUndo();S.wallet.incomes=S.wallet.incomes.filter(x=>x!==r);save();close();render();toast('Renda apagada',undo)};
+ });
+}
 function wishForm(w){
  modal(`<form><h2>Editar desejo<button type="button" class="ib" data-act="close" aria-label="Fechar">${ic('x')}</button></h2>
  <div class="fl"><label for="w-n">Item</label><input id="w-n" name="name" value="${esc(w.name)}" required></div>
  <div class="row2"><div class="fl"><label for="w-p">Preço (R$)</label><input id="w-p" name="price" inputmode="decimal" value="${esc(w.price||'')}"></div><div class="fl"><label for="w-l">Link</label><input id="w-l" name="link" value="${esc(w.link||'')}"></div></div>
- <div class="fl"><span>Prioridade</span>${chips('prio',[{v:'alta',n:'Quero muito'},{v:'media',n:'Quero'},{v:'baixa',n:'Um dia'}],w.prio)}</div>
- <div class="mact"><span class="sp"></span><button class="btn">${ic('check')}Salvar</button></div></form>`,md=>{
-  wireChips(md);md.querySelector('form').onsubmit=e=>{e.preventDefault();Object.assign(w,{name:fv(md,'name')||w.name,price:money(fv(md,'price')),link:fv(md,'link'),prio:fv(md,'prio')});save();close();render()};
+ <div class="fl"><span>Prioridade</span>${chips('prio',[{v:'alta',n:'Prioridade'},{v:'media',n:'Normal'}],w.prio==='alta'?'alta':'media')}</div>
+ <div class="mact"><button type="button" class="btn danger" id="wdel2">${ic('trash')}Apagar</button><button type="button" class="btn ghost" id="wgoal2">${ic('target')}Virar meta</button><span class="sp"></span><button class="btn">${ic('check')}Salvar</button></div></form>`,md=>{
+  wireChips(md);md.querySelector('#wdel2').onclick=()=>{keepUndo();S.wish=S.wish.filter(x=>x!==w);save();close();render();toast('Removido',undo)};
+  md.querySelector('#wgoal2').onclick=()=>{close();goalForm(null,{name:w.name,target:w.price||''})};md.querySelector('form').onsubmit=e=>{e.preventDefault();Object.assign(w,{name:fv(md,'name')||w.name,price:money(fv(md,'price')),link:fv(md,'link'),prio:fv(md,'prio')});save();close();render()};
  });
 }
 const money=s=>{s=String(s||'').trim();if(!s)return 0;if(/,/.test(s))s=s.replace(/\./g,'').replace(',','.');return parseFloat(s)||0};
@@ -1382,8 +1420,8 @@ const A={
  icolor:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id),c=['card','mus','tau','blk'];i.color=c[(c.indexOf(i.color||'card')+1)%c.length];save();render()},
  idel:b=>{keepUndo();S.ideas=S.ideas.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render();toast('Ideia apagada',undo)},
  itask:b=>{const i=S.ideas.find(x=>x.id===b.closest('[data-id]').dataset.id);taskForm(null,{date:today(),area:'pessoal'});setTimeout(()=>{const f=$('#f-title');if(f)f.value=i.text.split('\n')[0].slice(0,120)},0)},
- wgot:b=>{const w=S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id);w.got=!w.got;save();render();if(w.got)toast('Conquistado!')},
- wedit:b=>wishForm(S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id)),
+ wgot:b=>{if(b.closest('a'))return;const w=S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id);w.got=!w.got;save();render();if(w.got)toast('Conquistado!')},
+ wedit:(b,e)=>{if(e&&e.target.closest('a'))return;return wishForm(S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id))},
  wdel:b=>{keepUndo();S.wish=S.wish.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render();toast('Removido',undo)},
  mtog:b=>{const m=S.market.find(x=>x.id===b.closest('[data-id]').dataset.id);m.done=!m.done;save();render()},
  mdel:b=>{S.market=S.market.filter(x=>x.id!==b.closest('[data-id]').dataset.id);save();render()},
@@ -1401,6 +1439,7 @@ const A={
  gedit:b=>goalForm(S.wallet.goals.find(x=>x.id===b.closest('[data-id]').dataset.id)),
  gadd:b=>gMove(S.wallet.goals.find(x=>x.id===b.closest('[data-id]').dataset.id),1),
  gsub:b=>gMove(S.wallet.goals.find(x=>x.id===b.closest('[data-id]').dataset.id),-1),
+ iedit:b=>{const r=S.wallet.incomes.find(x=>x.id===b.closest('[data-id]').dataset.id);r&&incForm(r)},
  wgoal:b=>{const w=S.wish.find(x=>x.id===b.closest('[data-id]').dataset.id);goalForm(null,{name:w.name,target:w.price||''})},
  askNotif:async()=>{if(!('Notification' in window)){toast('Este navegador não suporta notificações. No iPhone, instale na Tela de Início.');return}const r=await Notification.requestPermission();toast(r==='granted'?'Notificações ativadas!':'Permissão não concedida');settings()},
  testNotif:()=>notify('Minha agenda','Tudo certo! Os lembretes vão chegar assim.','test'+Date.now()),
@@ -1427,7 +1466,8 @@ document.addEventListener('submit',e=>{
  if(f.dataset.qa){const i=f.querySelector('input');if(i.value.trim())quick(i.value,f.dataset.qa,f.dataset.area);return}
  if(f.id==='ideaF'){const ta=f.querySelector('textarea'),v=ta.value.trim();if(!v)return;S.ideas.push({id:uid(),text:v,color:'card',pin:false,area:ideaArea,at:Date.now(),order:S.ideas.some(x=>x.order!=null)?minOrder(S.ideas)-1:undefined});save();render();toast('Ideia guardada');return}
  if(f.id==='wishF'){const n=f.name.value.trim();if(!n)return;{const it={id:uid(),name:n,price:money(f.price.value),link:f.link.value.trim(),prio:f.prio.value,got:false,at:Date.now()};const op=S.wish.filter(w=>!w.got).sort((a,b)=>wKey(a)-wKey(b));if(op.some(w=>w.order!=null)){let k=-1;op.forEach((w,i)=>{if(WPO[w.prio]<=WPO[it.prio])k=i});op.splice(k+1,0,it);op.forEach((w,i)=>w.order=i)}S.wish.push(it)}save();render();$('#wishF input').focus();return}
- if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;S.market.push({id:uid(),name:n,qty:f.qty.value.trim(),done:false,order:S.market.some(x=>x.order!=null)?S.market.reduce((m,x)=>Math.max(m,x.order??-1),-1)+1:undefined});save();render();$('#mkF input').focus()}
+ if(f.id==='incF'){const n=f.name.value.trim();if(!n)return;const l=S.wallet.incomes||(S.wallet.incomes=[]);l.push({id:uid(),name:n,val:money(f.val.value),order:l.reduce((m,x)=>Math.max(m,x.order??-1),-1)+1});save();render();$('#incF input').focus();return}
+ if(f.id==='mkF'){const n=f.name.value.trim();if(!n)return;S.market.push({id:uid(),name:n,qty:'',done:false,order:S.market.some(x=>x.order!=null)?S.market.reduce((m,x)=>Math.max(m,x.order??-1),-1)+1:undefined});save();render();$('#mkF input').focus()}
 });
 document.addEventListener('input',e=>{if(e.target.id==='iq'){ui.iq=e.target.value;const p=e.target.selectionStart;render();const i=$('#iq');i.focus();i.setSelectionRange(p,p)}});
 document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('[data-idea]');if(!el)return;const i=S.ideas.find(x=>x.id===el.dataset.idea);if(!i)return;const v=el.innerText.trim();if(!v){keepUndo();S.ideas=S.ideas.filter(x=>x!==i);save();render();toast('Ideia apagada',undo)}else if(v!==i.text){i.text=v;save()}});
